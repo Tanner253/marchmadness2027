@@ -42,7 +42,7 @@ Then search the copy for `marchmadness2027`, `MADNESS`, the main coin CA and the
 
 | File | What it holds |
 | --- | --- |
-| `src/app/globals.css` | Colour tokens (paper, ink, hoop, volt, cobalt, one per group), the graph-paper background, utility classes (`panel`, `press`, `hl`, `hatch`, `draw`), keyframes, reduced-motion rules |
+| `src/app/globals.css` | Colour tokens (night, plate, edge, line, snow, royal, sky, one per group), the royal-glow background, type rules (italic condensed capitals for `font-display`), utility classes (`panel`, `press`, `hl`, `hatch`, `dashes`, `draw`), keyframes, reduced-motion rules |
 | `src/components/PageHero.tsx`, `ui.tsx`, `SectionTitle.tsx` | Shared look |
 | `src/components/home/TheField.tsx` | The self-drawing bracket on the home page |
 | `src/components/BurnCelebration.tsx` | What plays when a burn lands |

@@ -57,8 +57,8 @@ const GLYPHS: Record<BadgeKey, React.ReactNode> = {
 export default function BadgeIcon({ k, lit, size = 28 }: { k: BadgeKey; lit: boolean; size?: number }) {
   return (
     <svg viewBox="0 0 24 28" width={size} height={(size * 28) / 24} aria-hidden="true" className={lit ? "" : "opacity-25 grayscale"}>
-      <path d="M2 1h20v17c0 4-5 7.5-10 9-5-1.5-10-5-10-9z" fill="var(--color-card)" stroke="var(--color-ink)" strokeWidth="1.8" />
-      <g fill="none" stroke={lit ? "var(--color-hoop-deep)" : "var(--color-ink)"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2 1h20v17c0 4-5 7.5-10 9-5-1.5-10-5-10-9z" fill="var(--color-plate)" stroke="var(--color-snow)" strokeWidth="1.8" />
+      <g fill="none" stroke={lit ? "var(--color-sky)" : "var(--color-snow)"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         {GLYPHS[k]}
       </g>
     </svg>

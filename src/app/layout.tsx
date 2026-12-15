@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist, Geist_Mono, Permanent_Marker } from "next/font/google";
+import { Archivo, Geist, Geist_Mono } from "next/font/google";
 import BurnCelebration from "@/components/BurnCelebration";
 import Footer from "@/components/Footer";
 import { GameProvider } from "@/components/game/GameProvider";
@@ -12,10 +12,9 @@ import { share } from "@/lib/og";
 import { ENTERED_SCRIPT } from "@/lib/splash";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz", "wdth"], variable: "--ff-display" });
+const display = Archivo({ subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"], variable: "--ff-display" });
 const sans = Geist({ subsets: ["latin"], variable: "--ff-sans" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--ff-mono" });
-const hand = Permanent_Marker({ weight: "400", subsets: ["latin"], variable: "--ff-hand" });
 
 const description = `The 2027 tournament on-chain. One memecoin per title contender, all feeding $${SITE.ticker} on the road to the ${SITE.gameName}. Exclusively on pump.fun.`;
 
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
   ...share(`${SITE.name} | $${SITE.ticker}`, description),
 };
 
-export const viewport: Viewport = { themeColor: "#f5f0e6", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#0a0b0d", colorScheme: "dark" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -34,11 +33,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: ENTERED_SCRIPT }} />
       </head>
-      <body className={`${display.variable} ${sans.variable} ${mono.variable} ${hand.variable} font-sans antialiased`}>
+      <body className={`${display.variable} ${sans.variable} ${mono.variable} font-sans antialiased`}>
         <MarketProvider>
           <GameProvider>
             {DEMO && (
-              <div className="border-b-2 border-ink bg-volt px-4 py-1.5 text-center font-narrow text-sm font-bold uppercase tracking-[0.08em] text-ink">
+              <div className="border-b-2 border-edge bg-royal px-4 py-1.5 text-center font-narrow text-sm font-bold uppercase tracking-[0.08em] text-snow">
                 Preview mode · demo numbers, not real market data
               </div>
             )}

@@ -63,30 +63,30 @@ export default function Pickem() {
     <div>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="font-display font-extrabold text-[clamp(34px,5vw,62px)] leading-none">Pick&apos;em</h2>
-          <p className="mt-2 max-w-xl text-ink/75">Call the two teams in the national championship game and who wins it. Share your picks and watch them score as the tournament plays out.</p>
+          <h2 className="font-display font-black text-[clamp(34px,5vw,62px)] leading-none">Pick&apos;em</h2>
+          <p className="mt-2 max-w-xl text-snow/75">Call the two teams in the national championship game and who wins it. Share your picks and watch them score as the tournament plays out.</p>
         </div>
         {shared && (
-          <button type="button" onClick={makeOwn} className="rounded-md border-2 border-ink px-4 py-2 font-narrow font-bold uppercase tracking-[0.06em] hover:bg-ink hover:text-card">
+          <button type="button" onClick={makeOwn} className="rounded-md border-2 border-edge px-4 py-2 font-narrow font-bold uppercase tracking-[0.06em] hover:bg-plate-2 hover:text-snow">
             Make your own →
           </button>
         )}
       </div>
 
-      <div className="mb-5 rounded-md border border-ink bg-card px-4 py-3 font-narrow font-bold uppercase tracking-[0.06em]">
+      <div className="mb-5 rounded-md border border-edge bg-plate px-4 py-3 font-narrow font-bold uppercase tracking-[0.06em]">
         {BALLOT.prize ? (
           <>
-            <span className="text-hoop-deep">
+            <span className="text-sky">
               {BALLOT.prize.winners} winners × {BALLOT.prize.solEach} SOL
             </span>
-            <span className="ml-2 text-ink/80">{BALLOT.prize.rules}</span>
+            <span className="ml-2 text-snow/80">{BALLOT.prize.rules}</span>
           </>
         ) : (
-          <span className="text-ink/80">Giveaways for the best picks are announced on our socials.</span>
+          <span className="text-snow/80">Giveaways for the best picks are announced on our socials.</span>
         )}
       </div>
 
-      {shared && <div className="mb-4 rounded-sm bg-hoop px-4 py-2 font-narrow text-sm font-bold uppercase tracking-[0.06em] text-ink">Shared picks · read only</div>}
+      {shared && <div className="mb-4 rounded-sm bg-royal px-4 py-2 font-narrow text-sm font-bold uppercase tracking-[0.06em] text-snow">Shared picks · read only</div>}
 
       <div className="grid gap-4 md:grid-cols-3">
         {SLOTS.map((s) => {
@@ -98,29 +98,29 @@ export default function Pickem() {
               type="button"
               disabled={!!shared}
               onClick={() => setPicking(s.key)}
-              className={`relative flex min-h-[210px] flex-col items-center justify-center gap-3 overflow-hidden rounded-3xl p-4 text-center transition ${
-                s.key === "W" ? "border-2 border-ink bg-volt shadow-hard" : "panel"
+              className={`relative flex min-h-[210px] flex-col items-center justify-center gap-3 overflow-hidden rounded-xl p-4 text-center transition ${
+                s.key === "W" ? "border-2 border-edge bg-royal shadow-hard" : "panel"
               } ${shared ? "cursor-default" : "hover:-translate-y-1"}`}
-              style={c ? { background: `linear-gradient(160deg, color-mix(in srgb, ${c.color} 35%, var(--color-card)), var(--color-card) 70%)` } : undefined}
+              style={c ? { background: `linear-gradient(160deg, color-mix(in srgb, ${c.color} 35%, var(--color-plate)), var(--color-plate) 70%)` } : undefined}
             >
-              <span className="font-narrow text-xs font-bold uppercase tracking-[0.1em] text-hoop-deep">{s.label}</span>
+              <span className={`font-narrow text-xs font-bold uppercase tracking-[0.1em] ${s.key === "W" && !c ? "text-snow" : "text-sky"}`}>{s.label}</span>
               {c ? (
                 <>
                   <TeamBadge c={c} size={80} />
-                  <span className="font-display font-extrabold text-2xl leading-tight tracking-[-0.03em]">{c.name}</span>
+                  <span className="font-display font-black text-2xl leading-tight tracking-[-0.01em]">{c.name}</span>
                 </>
               ) : (
                 <>
                   {s.key === "W" ? (
                     <Badge size={70} />
                   ) : (
-                    <span className="flex h-[80px] w-[80px] items-center justify-center rounded-full border-2 border-dashed border-ink font-display font-extrabold text-3xl text-ink/55">?</span>
+                    <span className="flex h-[80px] w-[80px] items-center justify-center rounded-full border-2 border-dashed border-edge font-display font-black text-3xl text-snow/55">?</span>
                   )}
-                  <span className="font-narrow font-bold uppercase tracking-[0.06em] text-ink/60">{shared ? "No pick" : "Tap to pick"}</span>
+                  <span className="font-narrow font-bold uppercase tracking-[0.06em] text-snow/60">{shared ? "No pick" : "Tap to pick"}</span>
                 </>
               )}
               {verdict && (
-                <span className={`absolute right-2 top-2 rounded-sm px-2 py-0.5 font-narrow text-xs font-bold uppercase ${verdict === "right" ? "bg-up text-card" : "bg-down text-card"}`}>
+                <span className={`absolute right-2 top-2 rounded-sm px-2 py-0.5 font-narrow text-xs font-bold uppercase ${verdict === "right" ? "bg-up text-snow" : "bg-down text-snow"}`}>
                   {verdict === "right" ? "✓ Called it" : "✗ Missed"}
                 </span>
               )}
@@ -130,10 +130,10 @@ export default function Pickem() {
       </div>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
-        <div className="rounded-lg border-2 border-ink bg-card px-4 py-3">
-          <div className="font-narrow text-xs font-bold uppercase tracking-[0.1em] text-ink/60">Picks vs reality</div>
-          <div className="font-display font-extrabold text-2xl tracking-[-0.03em]">{score.decided ? `${score.right}/${score.decided} calls right so far` : "Nothing decided yet"}</div>
-          <p className="mt-1 text-sm text-ink/60">Calls are scored only once the tournament decides them: the finalists at the Final Four on Apr 3, the champion on Apr 5, 2027.</p>
+        <div className="rounded-lg border-2 border-edge bg-plate px-4 py-3">
+          <div className="font-narrow text-xs font-bold uppercase tracking-[0.1em] text-snow/60">Picks vs reality</div>
+          <div className="font-display font-black text-2xl tracking-[-0.01em]">{score.decided ? `${score.right}/${score.decided} calls right so far` : "Nothing decided yet"}</div>
+          <p className="mt-1 text-sm text-snow/60">Calls are scored only once the tournament decides them: the finalists at the Final Four on Apr 3, the champion on Apr 5, 2027.</p>
         </div>
         {complete && (
           <div className="flex flex-wrap gap-2">
@@ -146,7 +146,7 @@ export default function Pickem() {
                   setTimeout(() => setCopied(false), 1800);
                 } catch {}
               }}
-              className="rounded-md bg-hoop px-4 py-3 font-narrow font-bold uppercase tracking-[0.06em] text-ink shadow-hard-sm"
+              className="rounded-md bg-royal px-4 py-3 font-narrow font-bold uppercase tracking-[0.06em] text-snow shadow-hard-sm"
             >
               <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>
             </button>
@@ -154,7 +154,7 @@ export default function Pickem() {
               href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(tweet)}&url=${encodeURIComponent(link)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-md bg-card border-2 border-ink px-4 py-3 font-narrow font-bold uppercase tracking-[0.06em] text-ink"
+              className="flex items-center gap-2 rounded-md bg-plate border-2 border-edge px-4 py-3 font-narrow font-bold uppercase tracking-[0.06em] text-snow"
             >
               <IconX /> Share on X
             </a>
@@ -166,8 +166,8 @@ export default function Pickem() {
       {complete && champ && !shared && (
         <div className="mt-8 flex flex-col items-center justify-center gap-4 text-center sm:flex-row sm:text-left">
           <Stub size={180} className="shrink-0 -rotate-6 drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)]" />
-          <p className="font-display font-extrabold text-[clamp(28px,4vw,44px)] leading-tight tracking-[-0.03em]">
-            The <span className="text-hoop-deep">{champ.name}</span> win it all
+          <p className="font-display font-black text-[clamp(28px,4vw,44px)] leading-tight tracking-[-0.01em]">
+            The <span className="text-sky">{champ.name}</span> win it all
           </p>
         </div>
       )}
@@ -184,7 +184,7 @@ function NativeShare({ text, url }: { text: string; url: string }) {
   useEffect(() => setCan(typeof navigator.share === "function"), []);
   if (!can) return null;
   return (
-    <button type="button" onClick={() => navigator.share({ text, url }).catch(() => {})} className="rounded-md bg-card border-2 border-ink px-4 py-3 font-narrow font-bold uppercase tracking-[0.06em] text-ink">
+    <button type="button" onClick={() => navigator.share({ text, url }).catch(() => {})} className="rounded-md bg-plate border-2 border-edge px-4 py-3 font-narrow font-bold uppercase tracking-[0.06em] text-snow">
       Share…
     </button>
   );
@@ -212,7 +212,7 @@ function Picker({ slot, ballot, onClose, onPick }: { slot: Slot; ballot: B; onCl
 
   const title = SLOTS.find((s) => s.key === slot)!.label;
   return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-ink/80 p-3 backdrop-blur-sm sm:items-center" onClick={onClose}>
+    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-night/80 p-3 backdrop-blur-sm sm:items-center" onClick={onClose}>
       <div
         ref={panel}
         role="dialog"
@@ -221,13 +221,13 @@ function Picker({ slot, ballot, onClose, onPick }: { slot: Slot; ballot: B; onCl
         onClick={(e) => e.stopPropagation()}
         className="panel flex max-h-[85vh] w-full max-w-[560px] flex-col overflow-hidden rounded-xl"
       >
-        <div className="flex items-center justify-between border-b border-ink/15 px-4 py-3">
-          <span className="font-display font-extrabold text-2xl tracking-[-0.03em]">Pick the {title}</span>
-          <button type="button" onClick={onClose} aria-label="Close" className="px-2 py-1 font-display font-extrabold text-xl text-ink/70 hover:text-ink">
+        <div className="flex items-center justify-between border-b border-edge px-4 py-3">
+          <span className="font-display font-black text-2xl tracking-[-0.01em]">Pick the {title}</span>
+          <button type="button" onClick={onClose} aria-label="Close" className="px-2 py-1 font-display font-black text-xl text-snow/70 hover:text-snow">
             ✕
           </button>
         </div>
-        {slot === "W" && finalists.size < 2 && <p className="border-b border-ink/15 px-4 py-2 text-sm text-hoop-deep">Pick both finalists first, then choose between them.</p>}
+        {slot === "W" && finalists.size < 2 && <p className="border-b border-edge px-4 py-2 text-sm text-sky">Pick both finalists first, then choose between them.</p>}
         <ul className="overflow-y-auto p-2">
           {options.map((r) => (
             <li key={r.id}>
@@ -238,8 +238,8 @@ function Picker({ slot, ballot, onClose, onPick }: { slot: Slot; ballot: B; onCl
                   onPick(r.id);
                   onClose();
                 }}
-                className={`flex w-full items-center gap-3 rounded-md px-3 py-2 text-left transition hover:bg-volt disabled:cursor-not-allowed disabled:opacity-40 ${
-                  ballot[slot] === r.id ? "bg-volt/40 outline outline-2 outline-ink" : ""
+                className={`flex w-full items-center gap-3 rounded-md px-3 py-2 text-left transition hover:bg-royal disabled:cursor-not-allowed disabled:opacity-40 ${
+                  ballot[slot] === r.id ? "bg-royal/40 outline outline-2 outline-sky" : ""
                 }`}
               >
                 <TeamBadge c={r} size={40} />
@@ -250,7 +250,7 @@ function Picker({ slot, ballot, onClose, onPick }: { slot: Slot; ballot: B; onCl
                     {!isAlive(r) && " · Out"}
                   </span>
                 </span>
-                <span className="text-hoop-deep font-mono text-sm">{fmtOdds(r.odds)}</span>
+                <span className="text-sky font-mono text-sm">{fmtOdds(r.odds)}</span>
               </button>
             </li>
           ))}

@@ -86,4 +86,4 @@ export function fmtDate(iso: string, withYear = false) {
 }
 
 export const changeColor = (n: number | null | undefined) =>
-  !isNum(n) || n === 0 ? "text-ink/50" : n > 0 ? "text-up" : "text-down";
+  !isNum(n) || n === 0 ? "text-snow/50" : n > 0 ? "text-up" : "text-down";

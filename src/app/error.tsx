@@ -8,7 +8,7 @@ export default function Error({ reset }: { error: Error; reset: () => void }) {
       <button
         type="button"
         onClick={reset}
-        className="mt-8 rounded-md bg-hoop px-6 py-3 font-narrow text-lg font-bold uppercase tracking-[0.06em] text-ink shadow-hard hover:-translate-y-0.5"
+        className="mt-8 rounded-md bg-royal px-6 py-3 font-narrow text-lg font-bold uppercase tracking-[0.06em] text-snow shadow-hard hover:-translate-y-0.5"
       >
         Retry
       </button>

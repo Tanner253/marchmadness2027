@@ -14,9 +14,9 @@ export default function Countdown({ to }: { to: string }) {
   return (
     <div className="flex gap-2">
       {cells.map((c) => (
-        <div key={c.unit} className="min-w-[58px] rounded-lg border-2 border-ink bg-card px-2 py-1.5 text-center">
-          <div className="font-display text-2xl font-extrabold leading-none tracking-[-0.03em] tabular-nums">{c.v}</div>
-          <div className="mt-1 font-narrow text-[12px] font-bold uppercase tracking-[0.08em] text-ink/60">{c.unit}</div>
+        <div key={c.unit} className="min-w-[58px] rounded-lg border-2 border-edge bg-plate px-2 py-1.5 text-center">
+          <div className="font-display text-2xl font-black leading-none tracking-[-0.01em] tabular-nums">{c.v}</div>
+          <div className="mt-1 font-narrow text-[12px] font-bold uppercase tracking-[0.08em] text-snow/60">{c.unit}</div>
         </div>
       ))}
     </div>

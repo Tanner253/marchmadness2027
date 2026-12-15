@@ -66,7 +66,7 @@ function Lines({ seen }: { seen: boolean }) {
     [460, F, "f"] as const,
   ];
   const lines = (
-    <g fill="none" stroke="var(--color-ink)" strokeWidth="2.5" strokeLinejoin="round">
+    <g fill="none" stroke="var(--color-royal)" strokeWidth="3.5" strokeLinejoin="miter">
       {half}
     </g>
   );
@@ -74,7 +74,7 @@ function Lines({ seen }: { seen: boolean }) {
     <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" aria-hidden="true">
       {lines}
       <g transform={`translate(${W} 0) scale(-1 1)`}>{lines}</g>
-      <g fontFamily="var(--ff-hand)" fontSize="20" fill="rgb(20 21 28 / 0.22)" textAnchor="middle">
+      <g fontFamily="var(--ff-hand)" fontSize="20" fill="rgb(243 245 247 / 0.22)" textAnchor="middle">
         {marks.flatMap(([x, y, k]) =>
           [x, W - x].map((cx, i) => (
             <text key={k + i} x={cx} y={y - 7} className={seen ? "animate-rise" : "opacity-0"}>
@@ -90,21 +90,21 @@ function Lines({ seen }: { seen: boolean }) {
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
 function Slot({ s, right }: { s: Seeded | null; right?: boolean }) {
-  if (!s) return <div className="hatch h-full rounded-lg border-2 border-dashed border-ink/40" />;
+  if (!s) return <div className="hatch h-full rounded-lg border-2 border-dashed border-edge" />;
   const { r, seed } = s;
   const out = !isAlive(r);
   return (
     <Link
       href={`/teams/#${r.id}`}
       title={r.name}
-      className={`group flex h-full min-w-0 items-center gap-1.5 rounded-lg border-2 border-ink bg-card px-1.5 shadow-hard-sm transition hover:-translate-y-0.5 hover:bg-volt ${
+      className={`group flex h-full min-w-0 items-center gap-1.5 rounded-lg border-2 border-edge bg-plate px-1.5 shadow-hard-sm transition hover:-translate-y-0.5 hover:bg-royal ${
         right ? "flex-row-reverse text-right" : ""
       } ${out ? "opacity-45" : ""}`}
     >
-      <span className={`w-6 shrink-0 rounded-md text-center font-mono text-[11px] font-bold leading-5 ${seed <= 4 ? "bg-ink text-volt" : "bg-paper-2"}`}>{seed}</span>
+      <span className={`w-6 shrink-0 rounded-md text-center font-mono text-[11px] font-bold leading-5 ${seed <= 4 ? "bg-royal text-snow" : "bg-night-2"}`}>{seed}</span>
       <TeamBadge c={r} size={24} dim={false} />
       <span className={`min-w-0 flex-1 truncate text-[13px] font-semibold ${out ? "line-through" : ""}`}>{r.school}</span>
-      <span className="shrink-0 font-mono text-[11px] tabular-nums text-ink/55">{fmtOdds(r.odds)}</span>
+      <span className="shrink-0 font-mono text-[11px] tabular-nums text-snow/55">{fmtOdds(r.odds)}</span>
     </Link>
   );
 }
@@ -112,11 +112,11 @@ function Slot({ s, right }: { s: Seeded | null; right?: boolean }) {
 function Champion() {
   const w = winner();
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-ink bg-volt p-3 text-center shadow-hard">
+    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-lg border-2 border-edge bg-royal p-3 text-center shadow-hard">
       <span className="font-narrow text-[13px] font-bold uppercase tracking-[0.1em]">Champion</span>
-      {w ? <TeamBadge c={w} size={64} /> : <Badge size={64} className="-rotate-6" />}
-      <span className="font-display text-lg font-extrabold leading-tight tracking-[-0.03em]">{w ? w.name : "Who wins it all?"}</span>
-      <span className="font-mono text-[11px] text-ink/60">Apr 5, 2027 · Ford Field</span>
+      {w ? <TeamBadge c={w} size={64} /> : <Badge size={64} />}
+      <span className="font-display text-lg font-black leading-tight tracking-[-0.01em]">{w ? w.name : "Who wins it all?"}</span>
+      <span className="font-mono text-[11px] text-snow/60">Apr 5, 2027 · Ford Field</span>
     </div>
   );
 }
@@ -127,7 +127,7 @@ export default function TheField() {
   const col = (x: number, label: string) => (
     <span
       key={label + x}
-      className="absolute -top-9 -translate-x-1/2 rounded-full border-2 border-ink bg-card px-2.5 py-0.5 font-mono text-[11px] font-bold"
+      className="absolute -top-9 -translate-x-1/2 rounded-full border-2 border-edge bg-plate px-2.5 py-0.5 font-mono text-[11px] font-bold"
       style={{ left: pct(x, W) }}
     >
       {label}
@@ -135,7 +135,7 @@ export default function TheField() {
   );
 
   return (
-    <section className="border-b-2 border-ink py-14 sm:py-20">
+    <section className="border-b-2 border-edge py-14 sm:py-20">
       <Wrap>
         <SectionTitle
           kicker="The field"
@@ -144,7 +144,7 @@ export default function TheField() {
               16 coins. <span className="hl">One champion.</span>
             </>
           }
-          aside={<p className="max-w-xs font-hand text-lg leading-snug text-hoop-deep">seeded by title odds, just for fun. the real bracket drops on Selection Sunday, Mar 14</p>}
+          aside={<p className="max-w-xs font-hand text-lg leading-snug text-sky">seeded by title odds, just for fun. the real bracket drops on Selection Sunday, Mar 14</p>}
         />
 
         {/* Desktop: the full bracket. */}
@@ -186,14 +186,14 @@ export default function TheField() {
         {/* Mobile & tablet: the eight opening matchups, then the champion. */}
         <div className="grid gap-3 sm:grid-cols-2 lg:hidden">
           {[...left, ...right].reduce<(Seeded | null)[][]>((acc, s, i) => (i % 2 ? (acc[acc.length - 1].push(s), acc) : [...acc, [s]]), []).map((pair, i) => (
-            <div key={i} className="relative grid gap-1.5 rounded-2xl border-2 border-ink bg-paper-2 p-2 pr-8">
+            <div key={i} className="relative grid gap-1.5 rounded-lg border-2 border-edge bg-night-2 p-2 pr-8">
               <div className="h-11">
                 <Slot s={pair[0]} />
               </div>
               <div className="h-11">
                 <Slot s={pair[1]} />
               </div>
-              <span aria-hidden="true" className="absolute right-2 top-1/2 -translate-y-1/2 font-hand text-xl text-ink/40">
+              <span aria-hidden="true" className="absolute right-2 top-1/2 -translate-y-1/2 font-hand text-xl text-snow/40">
                 vs
               </span>
             </div>

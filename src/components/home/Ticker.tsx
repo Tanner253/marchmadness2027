@@ -51,12 +51,12 @@ export default function Ticker() {
     now === null ? "--:--" : new Date(now).toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" });
 
   return (
-    <div className="relative flex h-11 items-stretch overflow-hidden border-b-2 border-ink bg-volt text-[14px] font-semibold">
-      <div className="relative z-10 flex shrink-0 items-center gap-2 border-r-2 border-ink bg-ink px-4 font-narrow text-[15px] font-bold uppercase tracking-[0.06em] text-volt">
-        <LiveDot color="var(--color-hoop)" />
+    <div className="relative flex h-11 items-stretch overflow-hidden border-b border-edge bg-night-2 text-[14px] font-semibold">
+      <div className="relative z-10 flex shrink-0 items-center gap-2 bg-royal px-4 font-narrow text-[15px] font-bold uppercase tracking-[0.1em] text-snow">
+        <LiveDot color="var(--color-snow)" />
         Live
       </div>
-      <div className="relative z-10 hidden shrink-0 items-center border-r-2 border-ink bg-hoop px-4 font-narrow text-[15px] font-bold uppercase tracking-[0.04em] md:flex">
+      <div className="relative z-10 hidden shrink-0 items-center border-r border-edge bg-plate-2 px-4 font-narrow text-[15px] font-bold uppercase tracking-[0.1em] text-sky md:flex">
         Around the bracket
       </div>
       <div className="group relative min-w-0 flex-1 overflow-hidden" aria-hidden="true">
@@ -65,8 +65,8 @@ export default function Ticker() {
           <div className="flex">{items}</div>
         </div>
       </div>
-      <div className="relative z-10 hidden shrink-0 items-center gap-1 border-l-2 border-ink bg-card px-4 font-mono text-[13px] tabular-nums sm:flex">
-        {clock} <span className="font-bold text-hoop-deep">ET</span>
+      <div className="relative z-10 hidden shrink-0 items-center gap-1 border-l border-edge bg-plate px-4 font-mono text-[13px] tabular-nums sm:flex">
+        {clock} <span className="font-bold text-sky">ET</span>
       </div>
       <span className="sr-only">Live updates from the 2026–27 season and Polymarket title odds.</span>
     </div>
@@ -76,7 +76,7 @@ export default function Ticker() {
 function Headline({ children }: { children: React.ReactNode }) {
   return (
     <span className="flex items-center gap-2 whitespace-nowrap px-5">
-      <span className="rounded-full border-2 border-ink bg-card px-2 font-narrow text-[12px] font-bold uppercase">Update</span>
+      <span className="bg-royal px-2 font-narrow text-[12px] font-bold uppercase tracking-[0.08em]">Update</span>
       {children}
       <span className="pl-5 font-bold">✳</span>
     </span>
@@ -88,14 +88,14 @@ function Item({ r }: { r: TeamRow }) {
   return (
     <span className="flex items-center gap-2 whitespace-nowrap px-4 font-mono text-[13px]">
       <span className="font-bold">${r.ticker}</span>
-      <span className="tabular-nums text-ink/70">{fmtOdds(r.odds)}</span>
+      <span className="tabular-nums text-snow/70">{fmtOdds(r.odds)}</span>
       {delta !== null && delta !== 0 && (
         <span className={`tabular-nums font-bold ${delta > 0 ? "text-up" : "text-down"}`}>
           {delta > 0 ? "▲" : "▼"} {Math.abs(delta).toFixed(1)}
           {r.market ? "%" : " pts"}
         </span>
       )}
-      <span className="pl-4 text-ink/30">/</span>
+      <span className="pl-4 text-snow/30">/</span>
     </span>
   );
 }

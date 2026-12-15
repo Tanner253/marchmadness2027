@@ -7,7 +7,7 @@
 // Brand fonts have no emoji, so emoji only ever go in the caption.
 const fs = require("node:fs");
 const path = require("node:path");
-const { C, DISPLAY, MONO, esc, placeBadge, sheet, headline, hl, label, note, panel, render } = require("./render.js");
+const { C, DISPLAY, MONO, SQUEEZE, esc, placeBadge, sheet, dashes, headline, hl, label, note, panel, render } = require("./render.js");
 
 const SITE = "https://www.marchmadness2027.fun";
 const OUT = path.join(__dirname, "out");
@@ -42,32 +42,33 @@ async function live() {
   };
 }
 
-const tile = (x, y, w, h, value, name, fill = C.card) => `
-  ${panel(x, y, w, h, { fill })}
-  <text x="${x + w / 2}" y="${y + 64}" text-anchor="middle" font-family="${DISPLAY}" font-weight="800" font-size="${value.length > 6 ? 34 : 42}" letter-spacing="-1.5" fill="${C.ink}">${esc(value)}</text>
-  <text x="${x + w / 2}" y="${y + 96}" text-anchor="middle" font-family="${MONO}" font-weight="700" font-size="15" letter-spacing="1" fill="${C.ink}" opacity="0.65">${name}</text>`;
+const tile = (x, y, w, h, value, name, fill = C.plate, color = C.snow) => `
+  ${panel(x, y, w, h, { fill, stroke: fill === C.plate ? C.edge : fill })}
+  <text transform="translate(${x + w / 2} ${y + 64}) skewX(-11) scale(${SQUEEZE} 1)" text-anchor="middle" font-family="${DISPLAY}" font-weight="900" font-size="${value.length > 6 ? 40 : 48}" fill="${color}">${esc(value)}</text>
+  <text x="${x + w / 2}" y="${y + 96}" text-anchor="middle" font-family="${MONO}" font-weight="700" font-size="14" letter-spacing="1" fill="${color}" opacity="0.7">${name}</text>`;
 
 function xpost(d) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
-  ${sheet("x", 1200, 675, { discs: [[1010, 200, 230, C.hoop], [1160, 640, 170, C.volt]] })}
-  ${label(62, 76, 22, d.kicker || "MARCH MADNESS 2027 · THE FEE ENGINE IS LIVE", C.hoopDeep)}
-  ${hl(54, 118, Math.max(220, d.burned.length * 92), 140)}
-  ${headline("xh", 62, 234, 150, d.burned)}
-  ${headline("xs", 62, 306, 56, "$MADNESS burned")}
-  ${label(64, 352, 22, `${d.pct} OF THE SUPPLY · GONE FOR GOOD`, C.ink, "start", 0.7)}
-  ${tile(62, 392, 160, 112, d.mcap, "MARKET CAP")}
-  ${tile(240, 392, 160, 112, d.vol, "24H VOLUME")}
-  ${tile(418, 392, 160, 112, d.holders, "HOLDERS")}
-  ${tile(596, 392, 160, 112, d.coins, "COINS LIVE", C.volt)}
-  ${placeBadge("xb", 1010, 190, 104, -8)}
-  ${panel(870, 352, 290, 120, { fill: C.ink })}
-  <g font-family="${MONO}" font-weight="700" font-size="18" letter-spacing="1" fill="${C.card}" text-anchor="middle">
-    <text x="1015" y="390">EVERY TEAM COIN</text>
-    <text x="1015" y="414">FEEDS THE BURN</text>
+  ${sheet("x", 1200, 675, { slabs: [[880, 400, C.royal], [826, 18, C.steel]] })}
+  ${label(62, 76, 22, d.kicker || "MARCH MADNESS 2027 · THE FEE ENGINE IS LIVE", C.sky)}
+  ${hl(54, 112, Math.max(240, d.burned.length * 84), 138)}
+  ${headline("xh", 78, 230, 150, d.burned)}
+  ${headline("xs", 62, 306, 60, "$MADNESS burned")}
+  ${label(64, 350, 20, `${d.pct} OF THE SUPPLY · GONE FOR GOOD`, C.fog)}
+  ${tile(66, 394, 158, 110, d.mcap, "MARKET CAP")}
+  ${tile(246, 394, 158, 110, d.vol, "24H VOLUME")}
+  ${tile(426, 394, 158, 110, d.holders, "HOLDERS")}
+  ${tile(606, 394, 158, 110, d.coins, "COINS LIVE", C.snow, C.night)}
+  ${placeBadge("xb", 1035, 200, 104)}
+  ${panel(900, 360, 270, 124, { fill: C.night })}
+  <g font-family="${MONO}" font-weight="700" font-size="17" letter-spacing="1" fill="${C.fog}" text-anchor="middle">
+    <text x="1035" y="398">EVERY TEAM COIN</text>
+    <text x="1035" y="422">FEEDS THE BURN</text>
   </g>
-  <text x="1015" y="452" text-anchor="middle" font-family="${DISPLAY}" font-weight="800" font-size="30" letter-spacing="-1" fill="${C.volt}">every 5 minutes</text>
-  ${note(64, 574, 28, d.lead || "16 teams · 5 conferences · one champion · Apr 5, 2027")}
-  ${label(64, 626, 30, "MARCHMADNESS2027.FUN", C.ink)}
+  ${headline("x5", 1035, 462, 34, "every 5 minutes", C.sky, "middle")}
+  ${dashes(66, 540, 12, 7)}
+  ${note(66, 594, 26, d.lead || "16 teams · 5 conferences · one champion · Apr 5, 2027")}
+  ${label(66, 640, 26, "MARCHMADNESS2027.FUN", C.snow)}
 </svg>`;
 }
 

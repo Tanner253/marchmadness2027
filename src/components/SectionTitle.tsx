@@ -1,10 +1,18 @@
-// Section heading: a bracket-slot kicker with its connector line, then the title in the display face.
+// Section heading: a blue bracket mark and kicker, the title in heavy italic capitals, then a row of
+// slanted dashes.
+export function BracketMark({ className = "" }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" width="26" height="20" viewBox="0 0 26 20" className={className} fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round">
+      <path d="M2 2.5H11V17.5H2M11 10H24" />
+    </svg>
+  );
+}
+
 export default function SectionTitle({
   kicker,
   title,
   aside,
   id,
-  dark = false,
 }: {
   kicker: string;
   title: React.ReactNode;
@@ -13,25 +21,16 @@ export default function SectionTitle({
   dark?: boolean;
 }) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+    <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
-        <div className="flex items-center">
-          <span
-            className={`rounded-md border-2 px-2.5 py-0.5 font-narrow text-[13px] font-bold uppercase tracking-[0.08em] ${
-              dark ? "border-card bg-ink text-volt" : "border-ink bg-card text-ink"
-            }`}
-          >
-            {kicker}
-          </span>
-          <svg aria-hidden="true" width="40" height="24" viewBox="0 0 40 24" className={dark ? "text-card" : "text-ink"}>
-            <path d="M0 12H16M16 3V21M16 3H30M16 21H30" fill="none" stroke="currentColor" strokeWidth="2" />
-            <circle cx="33" cy="3" r="2.5" fill="currentColor" />
-            <circle cx="33" cy="21" r="2.5" fill="currentColor" />
-          </svg>
+        <div className="flex items-center gap-2.5 font-narrow text-[14px] font-bold uppercase tracking-[0.14em] text-sky">
+          <BracketMark />
+          {kicker}
         </div>
-        <h2 id={id} className="mt-3 font-display text-[clamp(34px,5.4vw,68px)] font-extrabold leading-[0.95] tracking-[-0.035em]">
+        <h2 id={id} className="mt-2 font-display text-[clamp(38px,6vw,78px)] font-black leading-[0.9] tracking-[-0.01em]">
           {title}
         </h2>
+        <div aria-hidden="true" className="dashes ml-2 mt-5 !h-2 w-44 max-w-full" />
       </div>
       {aside}
     </div>

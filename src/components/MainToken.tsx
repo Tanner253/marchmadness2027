@@ -45,19 +45,19 @@ export default function MainToken() {
       </PageHero>
 
       <Wrap className="pt-14">
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 border-b-2 border-ink pb-6">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 border-b-2 border-edge pb-6">
           <div>
-            <Label className="text-hoop-deep">Market cap</Label>
-            <div className="font-display text-[clamp(44px,7vw,84px)] font-extrabold leading-none tracking-[-0.045em] tabular-nums">{m ? fmtUsd(m.marketCap) : empty || "—"}</div>
+            <Label className="text-sky">Market cap</Label>
+            <div className="font-display text-[clamp(44px,7vw,84px)] font-black leading-none tracking-[-0.01em] tabular-nums">{m ? fmtUsd(m.marketCap) : empty || "—"}</div>
             {m && (
               <div className={`mt-1 font-narrow text-lg font-bold tabular-nums ${changeColor(m.change24h)}`}>
-                {fmtDir(m.change24h)} <span className="text-ink/60">(24H)</span>
+                {fmtDir(m.change24h)} <span className="text-snow/60">(24H)</span>
               </div>
             )}
           </div>
           <div className="text-right">
-            <Label className="text-ink/70">24H volume</Label>
-            <div className="font-display text-[clamp(34px,5vw,56px)] font-extrabold leading-none tracking-[-0.04em] tabular-nums">{m ? fmtUsd(m.volume24h) : empty || "—"}</div>
+            <Label className="text-snow/70">24H volume</Label>
+            <div className="font-display text-[clamp(34px,5vw,56px)] font-black leading-none tracking-[-0.01em] tabular-nums">{m ? fmtUsd(m.volume24h) : empty || "—"}</div>
           </div>
         </div>
 
@@ -80,9 +80,9 @@ export default function MainToken() {
         </div>
 
         <div className="panel mt-8 overflow-hidden rounded-xl">
-          <div className="flex items-center justify-between border-b border-ink/15 px-4 py-2.5">
-            <Label className="text-ink/80">Live chart</Label>
-            <Label className="text-ink/55">via DexScreener</Label>
+          <div className="flex items-center justify-between border-b border-edge px-4 py-2.5">
+            <Label className="text-snow/80">Live chart</Label>
+            <Label className="text-snow/55">via DexScreener</Label>
           </div>
           {mint && !DEMO ? (
             <iframe
@@ -90,21 +90,21 @@ export default function MainToken() {
               src={`https://dexscreener.com/solana/${mint}?embed=1&theme=light&trades=0&info=0`}
               loading="lazy"
               referrerPolicy="no-referrer"
-              className="h-[360px] w-full bg-card sm:h-[480px]"
+              className="h-[360px] w-full bg-plate sm:h-[480px]"
             />
           ) : (
             <div className="relative h-[300px] overflow-hidden sm:h-[380px]">
               <div aria-hidden="true" className="hatch absolute inset-0 opacity-50" />
-              <svg aria-hidden="true" className="absolute inset-0 h-full w-full text-ink/55" preserveAspectRatio="none" viewBox="0 0 400 200">
+              <svg aria-hidden="true" className="absolute inset-0 h-full w-full text-snow/55" preserveAspectRatio="none" viewBox="0 0 400 200">
                 {[40, 80, 120, 160].map((y) => (
                   <line key={y} x1="0" x2="400" y1={y} y2={y} stroke="currentColor" strokeDasharray="4 6" />
                 ))}
-                <polyline points="0,170 50,160 90,165 140,130 190,138 240,96 290,104 340,62 400,40" fill="none" stroke="var(--color-hoop)" strokeWidth="3" />
+                <polyline points="0,170 50,160 90,165 140,130 190,138 240,96 290,104 340,62 400,40" fill="none" stroke="var(--color-royal)" strokeWidth="3" />
               </svg>
               <div className="absolute inset-0 flex items-center justify-center px-6">
-                <div className="rounded-2xl border-2 border-ink bg-card px-6 py-4 text-center shadow-hard">
-                <div className="font-display font-extrabold text-[clamp(28px,4vw,44px)] leading-none tracking-[-0.03em]">Chart goes live at launch</div>
-                <p className="mt-3 font-narrow font-bold uppercase tracking-[0.07em] text-ink/60">
+                <div className="rounded-lg border-2 border-edge bg-plate px-6 py-4 text-center shadow-hard">
+                <div className="font-display font-black text-[clamp(28px,4vw,44px)] leading-none tracking-[-0.01em]">Chart goes live at launch</div>
+                <p className="mt-3 font-narrow font-bold uppercase tracking-[0.07em] text-snow/60">
                   {DEMO ? "Hidden in preview mode" : `When $${SITE.ticker} trades on pump.fun`}
                 </p>
                 </div>
@@ -120,9 +120,9 @@ export default function MainToken() {
           title="Fee engine"
           aside={
             stats?.nextCycleAt ? (
-              <div className="font-narrow font-bold uppercase tracking-[0.06em] text-ink/70">
+              <div className="font-narrow font-bold uppercase tracking-[0.06em] text-snow/70">
                 Next cycle in{" "}
-                <span className="text-hoop-deep">
+                <span className="text-sky">
                   <CycleTimer next={stats.nextCycleAt} intervalMs={stats.cycleIntervalMs} />
                 </span>
               </div>
@@ -136,22 +136,22 @@ export default function MainToken() {
           <StatBlock label="To marketing" value={stats && routed > 0 ? fmtSol(stats.solToMarketing) : "—"} valueClass="text-[clamp(20px,3vw,30px)]" />
         </div>
         {stats && routed > 0 && (
-          <div className="mt-5 flex h-4 overflow-hidden rounded-full border-2 border-ink" role="img" aria-label="Where routed SOL went">
+          <div className="mt-5 flex h-4 overflow-hidden rounded-full border-2 border-edge" role="img" aria-label="Where routed SOL went">
             <span className="bg-down" style={{ width: `${(stats.solToBurn / routed) * 100}%` }} />
-            <span className="bg-hoop" style={{ width: `${(stats.solToLp / routed) * 100}%` }} />
-            <span className="bg-cobalt" style={{ width: `${(stats.solToMarketing / routed) * 100}%` }} />
+            <span className="bg-royal" style={{ width: `${(stats.solToLp / routed) * 100}%` }} />
+            <span className="bg-royal-2" style={{ width: `${(stats.solToMarketing / routed) * 100}%` }} />
           </div>
         )}
-        <p className="mt-4 font-narrow text-sm font-bold uppercase tracking-[0.06em] text-ink/55">
+        <p className="mt-4 font-narrow text-sm font-bold uppercase tracking-[0.06em] text-snow/55">
           {stats?.cycles ? `${fmtNum(stats.cycles)} cycles run` : "No cycles run yet"}
           {stats?.lastCycleAt && now !== null ? ` · last ${timeAgo(stats.lastCycleAt, now)}` : ""}
         </p>
       </Wrap>
 
-      <section className="relative mt-16 overflow-hidden border-y-2 border-ink bg-hoop py-12">
+      <section className="relative mt-16 overflow-hidden border-y-2 border-edge bg-royal py-12">
         <div aria-hidden="true" className="hatch absolute inset-0 opacity-30" />
         <Wrap className="relative flex justify-center">
-          <BuyButton size="hero" className="bg-card" />
+          <BuyButton size="hero" className="bg-plate" />
         </Wrap>
       </section>
     </>

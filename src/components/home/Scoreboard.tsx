@@ -36,16 +36,16 @@ export default function Scoreboard() {
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
-      className="relative overflow-hidden rounded-3xl border-2 border-ink bg-card shadow-hard-lg lg:rotate-[0.6deg]"
+      className="relative overflow-hidden rounded-xl border border-edge bg-plate shadow-hard-lg"
     >
-      <div className="flex items-center justify-between gap-3 bg-ink px-4 py-2.5 text-card">
-        <span className="flex items-center gap-2 font-narrow text-sm font-bold uppercase tracking-[0.08em] text-volt">
-          <LiveDot color="var(--color-volt)" /> ${SITE.ticker} game card
+      <div className="flex items-center justify-between gap-3 bg-plate-2 px-4 py-2.5 text-snow">
+        <span className="flex items-center gap-2 font-narrow text-sm font-bold uppercase tracking-[0.08em] text-sky">
+          <LiveDot color="var(--color-sky)" /> ${SITE.ticker} game card
         </span>
-        <span className="font-narrow text-xs font-bold uppercase tracking-[0.08em] text-card/70">{stageLabel(CURRENT_STAGE)}</span>
+        <span className="font-narrow text-xs font-bold uppercase tracking-[0.08em] text-snow/70">{stageLabel(CURRENT_STAGE)}</span>
       </div>
 
-      <div className="grid grid-cols-4 border-y-2 border-ink">
+      <div className="grid grid-cols-4 border-y border-edge">
         {PANELS.map((name, i) => (
           <button
             key={name}
@@ -55,8 +55,8 @@ export default function Scoreboard() {
               setPaused(true);
             }}
             aria-pressed={i === panel}
-            className={`relative min-h-[44px] px-1 py-2 font-narrow text-[13px] font-bold uppercase leading-tight tracking-[0.03em] transition [&:not(:last-child)]:border-r-2 [&:not(:last-child)]:border-ink sm:text-sm ${
-              i === panel ? "bg-volt text-ink" : "bg-card text-ink/60 hover:bg-paper-2 hover:text-ink"
+            className={`relative min-h-[44px] px-1 py-2 font-narrow text-[13px] font-bold uppercase leading-tight tracking-[0.03em] transition [&:not(:last-child)]:border-r [&:not(:last-child)]:border-edge sm:text-sm ${
+              i === panel ? "bg-royal text-snow" : "bg-plate text-fog hover:bg-plate-2 hover:text-snow"
             }`}
           >
             {name}
@@ -64,7 +64,7 @@ export default function Scoreboard() {
               <span
                 key={panel}
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-1 origin-left bg-ink"
+                className="absolute inset-x-0 bottom-0 h-1 origin-left bg-snow/80"
                 style={{ animation: `step-progress ${ROTATE_MS}ms linear` }}
               />
             )}
@@ -85,10 +85,10 @@ export default function Scoreboard() {
 }
 
 function PanelTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display text-[clamp(26px,3vw,34px)] font-extrabold leading-none tracking-[-0.035em]">{children}</h2>;
+  return <h2 className="font-display text-[clamp(26px,3vw,34px)] font-black leading-none tracking-[-0.01em]">{children}</h2>;
 }
 
-const caption = "mt-4 font-narrow text-base font-bold uppercase tracking-[0.06em] text-ink/65";
+const caption = "mt-4 font-narrow text-base font-bold uppercase tracking-[0.06em] text-snow/65";
 
 function NextRound() {
   const now = useNow();
@@ -98,7 +98,7 @@ function NextRound() {
   return (
     <>
       <PanelTitle>
-        Next round <span className="text-hoop-deep">in</span>
+        Next round <span className="text-sky">in</span>
       </PanelTitle>
       <div className="mt-5 flex gap-2 sm:gap-3">
         <FlipTile size="lg" value={d ? String(d.days) : "—"} unit="Days" />
@@ -119,7 +119,7 @@ function NextBurn() {
   return (
     <>
       <PanelTitle>
-        Next <span className="text-hoop-deep">burn</span> in
+        Next <span className="text-sky">burn</span> in
       </PanelTitle>
       {d ? (
         <div className="mt-5 flex gap-2 sm:gap-3">
@@ -128,7 +128,7 @@ function NextBurn() {
           <FlipTile size="lg" value={pad2(d.secs)} unit="Secs" />
         </div>
       ) : (
-        <div className="hatch mt-5 rounded-xl border-2 border-dashed border-ink px-4 py-7 text-center font-display text-2xl font-extrabold tracking-[-0.03em]">
+        <div className="hatch mt-5 rounded-xl border-2 border-dashed border-edge px-4 py-7 text-center font-display text-2xl font-black tracking-[-0.01em]">
           Burns start at launch
         </div>
       )}
@@ -142,7 +142,7 @@ function Remaining() {
   return (
     <>
       <div className="flex items-end gap-3">
-        <span className="font-display text-[clamp(64px,8vw,92px)] font-extrabold leading-[0.78] tracking-[-0.05em] text-hoop">{alive.length}</span>
+        <span className="font-display text-[clamp(64px,8vw,92px)] font-black leading-[0.78] tracking-[-0.01em] text-sky">{alive.length}</span>
         <PanelTitle>
           coin teams
           <br />
@@ -153,11 +153,11 @@ function Remaining() {
         {alive.map((c) => (
           <li key={c.id} className="flex flex-col items-center gap-1">
             <TeamBadge c={c} size={34} />
-            <span className="max-w-full truncate font-narrow text-[11px] font-bold uppercase text-ink/70">{c.abbr}</span>
+            <span className="max-w-full truncate font-narrow text-[11px] font-bold uppercase text-snow/70">{c.abbr}</span>
           </li>
         ))}
       </ul>
-      <p className="mt-3 font-hand text-lg text-hoop-deep">survive and advance!</p>
+      <p className="mt-3 font-hand text-lg text-sky">survive and advance!</p>
     </>
   );
 }
@@ -170,13 +170,13 @@ function UpNext() {
       <PanelTitle>Up next</PanelTitle>
       <ul className="mt-4 space-y-2">
         {events.map((e) => (
-          <li key={e.id} className="flex items-center gap-3 rounded-xl border-2 border-ink bg-paper px-3 py-2">
-            <span className="w-20 shrink-0 rounded-md bg-ink px-1.5 py-1 text-center font-narrow text-sm font-bold uppercase text-volt">
+          <li key={e.id} className="flex items-center gap-3 rounded-xl border-2 border-edge bg-night px-3 py-2">
+            <span className="w-20 shrink-0 rounded-md bg-royal px-1.5 py-1 text-center font-narrow text-sm font-bold uppercase text-snow">
               {e.date ? fmtDate(e.date) : "TBD"}
             </span>
             <span className="min-w-0">
               <span className="block truncate font-semibold">{e.title}</span>
-              <span className="block truncate font-narrow text-xs font-bold uppercase tracking-[0.06em] text-ink/55">
+              <span className="block truncate font-narrow text-xs font-bold uppercase tracking-[0.06em] text-snow/55">
                 {e.date ? new Date(e.date).getUTCFullYear() : e.when} · {e.place}
               </span>
             </span>

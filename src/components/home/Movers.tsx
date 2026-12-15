@@ -18,8 +18,8 @@ function pickMovers(rows: TeamRow[]): { kicker: string; title: string; picks: Pi
       kicker: "Last 24 hours",
       title: "Top gainer & top loser",
       picks: [
-        { r: s[0], label: "▲ Top gainer", tone: "bg-up text-card" },
-        { r: s.at(-1)!, label: "▼ Top loser", tone: "bg-down text-card" },
+        { r: s[0], label: "▲ Top gainer", tone: "bg-up text-snow" },
+        { r: s.at(-1)!, label: "▼ Top loser", tone: "bg-down text-snow" },
       ],
     };
   }
@@ -31,8 +31,8 @@ function pickMovers(rows: TeamRow[]): { kicker: string; title: string; picks: Pi
         kicker: "Polymarket · last 7 days",
         title: "Biggest odds movers",
         picks: [
-          { r: s[0], label: "▲ Odds riser", tone: "bg-up text-card" },
-          { r: s.at(-1)!, label: "▼ Odds faller", tone: "bg-down text-card" },
+          { r: s[0], label: "▲ Odds riser", tone: "bg-up text-snow" },
+          { r: s.at(-1)!, label: "▼ Odds faller", tone: "bg-down text-snow" },
         ],
       };
   }
@@ -41,8 +41,8 @@ function pickMovers(rows: TeamRow[]): { kicker: string; title: string; picks: Pi
     kicker: "Polymarket",
     title: "The favorites",
     picks: [
-      { r: top[0], label: "◆ Title favorite", tone: "bg-volt text-ink" },
-      { r: top[1], label: "Next in line", tone: "bg-paper-2 text-ink" },
+      { r: top[0], label: "◆ Title favorite", tone: "bg-royal text-snow" },
+      { r: top[1], label: "Next in line", tone: "bg-night-2 text-snow" },
     ],
   };
 }
@@ -50,13 +50,13 @@ function pickMovers(rows: TeamRow[]): { kicker: string; title: string; picks: Pi
 export default function Movers() {
   const { kicker, title, picks } = pickMovers(useTeamRows());
   return (
-    <section className="border-b-2 border-ink py-14 sm:py-20">
+    <section className="border-b-2 border-edge py-14 sm:py-20">
       <Wrap>
         <SectionTitle
           kicker={kicker}
           title={title}
           aside={
-            <Link href="/teams/" className="font-narrow text-lg font-bold uppercase tracking-[0.04em] underline decoration-2 underline-offset-4 hover:text-hoop-deep">
+            <Link href="/teams/" className="font-narrow text-lg font-bold uppercase tracking-[0.04em] underline decoration-2 underline-offset-4 hover:text-sky">
               See all →
             </Link>
           }
@@ -67,7 +67,7 @@ export default function Movers() {
               key={label}
               r={r}
               fallback="board"
-              banner={<div className={`border-b-2 border-ink px-4 py-2 font-narrow text-base font-bold uppercase tracking-[0.06em] ${tone}`}>{label}</div>}
+              banner={<div className={`border-b-2 border-edge px-4 py-2 font-narrow text-base font-bold uppercase tracking-[0.06em] ${tone}`}>{label}</div>}
             />
           ))}
         </div>
