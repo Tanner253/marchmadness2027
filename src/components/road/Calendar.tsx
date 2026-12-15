@@ -60,19 +60,19 @@ export default function Calendar() {
             { v: "all", l: "All" },
           ]}
         />
-        <span className="font-narrow text-xs font-bold uppercase tracking-[0.07em] text-ink/55">Tip-off times are added as they're announced</span>
+        <span className="font-narrow text-xs font-bold uppercase tracking-[0.07em] text-snow/55">Tip-off times are added as they're announced</span>
       </div>
 
       {now !== null && list.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-ink px-4 py-10 text-center font-display font-extrabold text-2xl tracking-[-0.03em] text-ink/60">
+        <div className="rounded-lg border border-dashed border-edge px-4 py-10 text-center font-display font-black text-2xl tracking-[-0.01em] text-snow/60">
           Nothing decided yet
         </div>
       ) : (
         <div className="space-y-8">
           {groups.map((g) => (
             <section key={g.label}>
-              <h3 className="mb-3 flex items-center gap-2 font-narrow text-sm font-bold uppercase tracking-[0.11em] text-hoop-deep">
-                <span aria-hidden="true" className="h-0.5 w-4 bg-hoop" />
+              <h3 className="mb-3 flex items-center gap-2 font-narrow text-sm font-bold uppercase tracking-[0.11em] text-sky">
+                <span aria-hidden="true" className="h-0.5 w-4 bg-royal" />
                 {g.label}
               </h3>
               <ul className="grid gap-3 md:grid-cols-2">
@@ -92,31 +92,31 @@ function EventCard({ e, past, today }: { e: RaceEvent; past: boolean; today: boo
   const d = e.date ? new Date(`${e.date}T12:00:00Z`) : null;
   return (
     <li
-      className={`flex overflow-hidden rounded-lg border ${today ? "border-down shadow-hard" : "border-ink shadow-hard"} ${past ? "bg-card opacity-75" : "bg-card"}`}
+      className={`flex overflow-hidden rounded-lg border ${today ? "border-down shadow-hard" : "border-edge shadow-hard"} ${past ? "bg-plate opacity-75" : "bg-plate"}`}
     >
-      <div className={`flex w-20 shrink-0 flex-col items-center justify-center border-r border-ink py-3 ${past ? "bg-paper-2" : "bg-hoop text-ink"}`}>
+      <div className={`flex w-20 shrink-0 flex-col items-center justify-center border-r border-edge py-3 ${past ? "bg-night-2" : "bg-royal text-snow"}`}>
         {d ? (
           <>
             <span className="font-narrow text-xs font-bold uppercase tracking-[0.08em]">{d.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" })}</span>
-            <span className="font-display font-extrabold text-4xl leading-none">{d.getUTCDate()}</span>
+            <span className="font-display font-black text-4xl leading-none">{d.getUTCDate()}</span>
             <span className="font-narrow text-[11px] font-bold">{d.getUTCFullYear()}</span>
           </>
         ) : (
           <>
-            <span className="font-display font-extrabold text-2xl leading-none">TBD</span>
+            <span className="font-display font-black text-2xl leading-none">TBD</span>
             <span className="mt-1 px-1 text-center font-narrow text-[10px] font-bold uppercase leading-tight tracking-[0.04em]">{e.when}</span>
           </>
         )}
       </div>
       <div className="min-w-0 flex-1 p-3">
         <div className="flex flex-wrap items-center gap-2">
-          {today && <span className="rounded-sm bg-down px-1.5 py-0.5 font-narrow text-[11px] font-bold uppercase tracking-[0.06em] text-ink">● Game day</span>}
+          {today && <span className="rounded-sm bg-down px-1.5 py-0.5 font-narrow text-[11px] font-bold uppercase tracking-[0.06em] text-snow">● Game day</span>}
           {e.conference && <ConferenceTag conference={e.conference} />}
-          <span className="font-narrow text-[11px] font-bold uppercase tracking-[0.06em] text-ink/55">{stageLabel(e.stage)}</span>
+          <span className="font-narrow text-[11px] font-bold uppercase tracking-[0.06em] text-snow/55">{stageLabel(e.stage)}</span>
         </div>
-        <div className="mt-1 font-display font-extrabold text-xl leading-tight tracking-[-0.03em]">{e.title}</div>
-        <div className="mt-0.5 text-sm text-ink/65">{e.place}</div>
-        {e.result && <div className="mt-1 font-narrow text-sm font-bold uppercase tracking-[0.06em] text-hoop-deep">{e.result}</div>}
+        <div className="mt-1 font-display font-black text-xl leading-tight tracking-[-0.01em]">{e.title}</div>
+        <div className="mt-0.5 text-sm text-snow/65">{e.place}</div>
+        {e.result && <div className="mt-1 font-narrow text-sm font-bold uppercase tracking-[0.06em] text-sky">{e.result}</div>}
       </div>
     </li>
   );

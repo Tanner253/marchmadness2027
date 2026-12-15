@@ -41,8 +41,8 @@ export default function RoadView() {
       <PageHero variant="cobalt" kicker="Road to the Final Four" title="The Road" subtitle={`${alive} coin teams left, one champion. Survive and advance.`}>
         <div className="mt-6 flex flex-wrap gap-2">
           {chips.map(([k, v]) => (
-            <span key={k} className="rounded-md border-2 border-ink bg-card px-3 py-1.5 font-narrow text-sm font-bold uppercase tracking-[0.06em]">
-              <span className="text-ink/60">{k}</span> <span className="text-hoop-deep">{v}</span>
+            <span key={k} className="rounded-md border-2 border-edge bg-plate px-3 py-1.5 font-narrow text-sm font-bold uppercase tracking-[0.06em]">
+              <span className="text-snow/60">{k}</span> <span className="text-sky">{v}</span>
             </span>
           ))}
         </div>
@@ -58,10 +58,10 @@ export default function RoadView() {
                 aria-current={state === "now" ? "step" : undefined}
                 className={`min-w-[150px] flex-1 rounded-lg border p-3 ${
                   state === "now"
-                    ? "border-ink bg-hoop text-ink shadow-hard"
+                    ? "border-edge bg-royal text-snow shadow-hard"
                     : state === "done"
-                      ? "border-ink/15 bg-card text-ink/55"
-                      : "border-ink bg-card"
+                      ? "border-edge bg-plate text-snow/55"
+                      : "border-edge bg-plate"
                 }`}
               >
                 <div className="font-narrow text-[11px] font-bold uppercase tracking-[0.07em] opacity-80">
@@ -69,7 +69,7 @@ export default function RoadView() {
                   {state === "now" && " · ● Now"}
                   {state === "done" && " · ✓"}
                 </div>
-                <div className="mt-1 font-display font-extrabold text-xl leading-tight tracking-[-0.03em]">{s.label}</div>
+                <div className="mt-1 font-display font-black text-xl leading-tight tracking-[-0.01em]">{s.label}</div>
                 {state === "now" && <div className="mt-1 text-sm">{s.blurb}</div>}
               </li>
             );

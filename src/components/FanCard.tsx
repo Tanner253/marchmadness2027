@@ -101,8 +101,8 @@ export default function FanCard() {
             ["Badges", String(BADGE_COUNT)],
             ["Tiers", String(TIERS.length)],
           ].map(([k, v]) => (
-            <span key={k} className="rounded-md border-2 border-ink bg-card px-3 py-1.5 font-narrow text-sm font-bold uppercase tracking-[0.06em]">
-              <span className="text-ink/60">{k}</span> <span className="text-hoop-deep">{v}</span>
+            <span key={k} className="rounded-md border-2 border-edge bg-plate px-3 py-1.5 font-narrow text-sm font-bold uppercase tracking-[0.06em]">
+              <span className="text-snow/60">{k}</span> <span className="text-sky">{v}</span>
             </span>
           ))}
         </div>
@@ -110,9 +110,9 @@ export default function FanCard() {
 
       <Wrap className="pt-10">
         {status === "closed" ? (
-          <div className="rounded-3xl border-2 border-dashed border-ink bg-card px-6 py-10 text-center">
-            <div className="font-display font-extrabold text-[clamp(30px,4vw,48px)] leading-none tracking-[-0.03em]">The roster opens when ${SITE.ticker} launches</div>
-            <p className="mx-auto mt-3 max-w-xl text-ink/70">
+          <div className="rounded-xl border-2 border-dashed border-edge bg-plate px-6 py-10 text-center">
+            <div className="font-display font-black text-[clamp(30px,4vw,48px)] leading-none tracking-[-0.01em]">The roster opens when ${SITE.ticker} launches</div>
+            <p className="mx-auto mt-3 max-w-xl text-snow/70">
               Hold ${SITE.ticker} or any team coin to make the roster. Ranks update with every fee cycle and freeze at the final buzzer.
             </p>
           </div>
@@ -132,18 +132,18 @@ export default function FanCard() {
                 placeholder="paste any solana address"
                 spellCheck={false}
                 autoComplete="off"
-                className="min-w-0 flex-1 rounded-md border border-ink bg-card px-4 py-3 font-mono text-sm text-ink caret-hoop shadow-hard outline-none placeholder:text-ink/55 focus:border-hoop"
+                className="min-w-0 flex-1 rounded-md border border-edge bg-plate px-4 py-3 font-mono text-sm text-snow caret-sky shadow-hard outline-none placeholder:text-snow/55 focus:border-sky"
               />
               <button
                 type="submit"
                 disabled={status !== "ready" || lookup.state === "searching"}
-                className="rounded-md bg-hoop px-6 py-3 font-narrow text-lg font-bold uppercase tracking-[0.06em] text-ink shadow-hard-sm disabled:opacity-60"
+                className="rounded-md bg-royal px-6 py-3 font-narrow text-lg font-bold uppercase tracking-[0.06em] text-snow shadow-hard-sm disabled:opacity-60"
               >
                 {lookup.state === "searching" ? "Checking…" : "Find my card"}
               </button>
             </form>
             {DEMO && meta && (
-              <button type="button" onClick={() => setQuery(demoWallet())} className="mt-2 font-narrow text-sm font-bold uppercase tracking-[0.06em] text-hoop-deep underline-offset-2 hover:underline">
+              <button type="button" onClick={() => setQuery(demoWallet())} className="mt-2 font-narrow text-sm font-bold uppercase tracking-[0.06em] text-sky underline-offset-2 hover:underline">
                 Try a demo wallet
               </button>
             )}
@@ -151,11 +151,11 @@ export default function FanCard() {
               {lookup.state === "invalid" && <span className="text-down">That isn&apos;t a Solana address.</span>}
               {lookup.state === "missing" && <span className="text-down">Not on the roster · this address isn&apos;t on the 2027 Fan Card.</span>}
               {lookup.state === "error" && <span className="text-down">Lookup failed. Try again.</span>}
-              {lookup.state === "found" && <span className="text-hoop-deep">Found it · page {pageNo}</span>}
+              {lookup.state === "found" && <span className="text-sky">Found it · page {pageNo}</span>}
             </div>
 
             {status === "error" ? (
-              <div className="mt-4 rounded-lg border border-down bg-card px-4 py-6 text-center font-narrow font-bold uppercase tracking-[0.06em] text-ink/80">
+              <div className="mt-4 rounded-lg border border-down bg-plate px-4 py-6 text-center font-narrow font-bold uppercase tracking-[0.06em] text-snow/80">
                 The roster didn&apos;t load. Refresh to try again.
               </div>
             ) : (
@@ -169,20 +169,20 @@ export default function FanCard() {
         <SectionTitle kicker="How it works" title="Tiers & badges" />
         <ol className="grid gap-3 sm:grid-cols-5">
           {TIERS.map((t, i) => (
-            <li key={t.key} className={`rounded-lg border p-3 ${i === TIERS.length - 1 ? "border-ink bg-hoop text-ink shadow-hard" : "border-ink bg-card"}`}>
+            <li key={t.key} className={`rounded-lg border p-3 ${i === TIERS.length - 1 ? "border-edge bg-royal text-snow shadow-hard" : "border-edge bg-plate"}`}>
               <div className="font-narrow text-[11px] font-bold uppercase tracking-[0.09em] opacity-70">Tier {i + 1}</div>
-              <div className="font-display font-extrabold text-2xl tracking-[-0.03em]">{t.label}</div>
+              <div className="font-display font-black text-2xl tracking-[-0.01em]">{t.label}</div>
               <p className="mt-1 text-sm opacity-80">{t.blurb}</p>
             </li>
           ))}
         </ol>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {BADGES.map((b) => (
-            <li key={b.key} className="flex items-center gap-3 rounded-lg border-2 border-ink bg-card p-3">
+            <li key={b.key} className="flex items-center gap-3 rounded-lg border-2 border-edge bg-plate p-3">
               <BadgeIcon k={b.key} lit={b.kind !== "mystery"} size={34} />
               <span>
-                <span className="block font-display font-extrabold text-lg tracking-[-0.03em]">{b.label}</span>
-                <span className="block text-sm text-ink/70">
+                <span className="block font-display font-black text-lg tracking-[-0.01em]">{b.label}</span>
+                <span className="block text-sm text-snow/70">
                   {b.how}
                   {"resolvesAt" in b ? ` · ${b.resolvesAt}` : ""}
                 </span>
@@ -214,7 +214,7 @@ function Board({
   const grid = "grid grid-cols-[2.5rem_minmax(0,1fr)_86px] items-center gap-3 md:grid-cols-[3.5rem_minmax(0,1fr)_96px_96px_auto]";
   return (
     <div className="panel mt-2 overflow-hidden rounded-xl">
-      <div className={`${grid} border-b border-ink bg-card px-3 py-2.5 font-narrow text-[10px] font-bold uppercase tracking-[0.1em] text-ink/60`}>
+      <div className={`${grid} border-b border-edge bg-plate px-3 py-2.5 font-narrow text-[10px] font-bold uppercase tracking-[0.1em] text-snow/60`}>
         <span className="text-right">#</span>
         <span>Wallet</span>
         <span>Tier</span>
@@ -232,11 +232,11 @@ function Board({
             ))
           : page.entries.map((e) => <Row key={e.owner} e={e} resolved={page.resolvedResultBadges} grid={grid} focused={e.owner === focus} />)}
       </div>
-      <div className="flex items-center justify-between gap-3 border-t border-ink/15 px-3 py-3">
+      <div className="flex items-center justify-between gap-3 border-t border-edge px-3 py-3">
         <PageButton disabled={paging || pageNo <= 1} onClick={() => onPage(pageNo - 1)}>
           ← Prev
         </PageButton>
-        <span className="font-narrow text-sm font-bold uppercase tracking-[0.07em] text-ink/70">
+        <span className="font-narrow text-sm font-bold uppercase tracking-[0.07em] text-snow/70">
           Page {pageNo} / {pages}
         </span>
         <PageButton disabled={paging || pageNo >= pages} onClick={() => onPage(pageNo + 1)}>
@@ -253,15 +253,15 @@ function Row({ e, resolved, grid, focused }: { e: RosterEntry; resolved: readonl
   return (
     <div
       id={`voter-${e.owner}`}
-      className={`${grid} border-b border-ink/15 px-3 py-2.5 odd:bg-ink/[0.03] ${focused ? "bg-volt/40 shadow-[inset_4px_0_0_var(--color-hoop)]" : ""}`}
+      className={`${grid} border-b border-edge px-3 py-2.5 odd:bg-snow/[0.03] ${focused ? "bg-royal/40 shadow-[inset_4px_0_0_var(--color-royal)]" : ""}`}
     >
-      <span className={`text-right font-mono tabular-nums ${e.rank <= 3 || focused ? "text-[15px] text-hoop-deep" : "text-[13px] text-ink/60"}`}>{e.rank}</span>
+      <span className={`text-right font-mono tabular-nums ${e.rank <= 3 || focused ? "text-[15px] text-sky" : "text-[13px] text-snow/60"}`}>{e.rank}</span>
       <span className="min-w-0">
         <a
           href={`https://solscan.io/account/${e.owner}`}
           target="_blank"
           rel="noopener noreferrer"
-          className={`block truncate font-mono text-sm hover:text-hoop-deep ${focused ? "text-hoop-deep" : ""}`}
+          className={`block truncate font-mono text-sm hover:text-sky ${focused ? "text-sky" : ""}`}
         >
           <span className="lg:hidden">{shortAddr(e.owner)}</span>
           <span className="hidden lg:inline">{e.owner}</span>
@@ -277,8 +277,8 @@ function Row({ e, resolved, grid, focused }: { e: RosterEntry; resolved: readonl
         )}
       </span>
       <span className={`inline-block w-fit font-narrow text-[13px] font-bold uppercase tracking-[0.05em] ${tier?.pill ?? ""}`}>{tier?.label ?? e.band}</span>
-      <span className="hidden items-center gap-1 font-narrow text-[11px] font-bold uppercase tracking-[0.06em] text-ink/55 md:flex">
-        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="var(--color-hoop)" strokeWidth="2.5" aria-hidden="true">
+      <span className="hidden items-center gap-1 font-narrow text-[11px] font-bold uppercase tracking-[0.06em] text-snow/55 md:flex">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="var(--color-royal)" strokeWidth="2.5" aria-hidden="true">
           <rect x="5" y="11" width="14" height="10" />
           <path d="M8 11V8a4 4 0 0 1 8 0v3" />
         </svg>
@@ -290,9 +290,9 @@ function Row({ e, resolved, grid, focused }: { e: RosterEntry; resolved: readonl
           return (
             <span key={b.key} tabIndex={0} role="img" aria-label={`${b.label}: ${line}`} className="group relative outline-none">
               <BadgeIcon k={b.key} lit={badgeLit(b, e, resolved)} size={22} />
-              <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 hidden w-max max-w-[220px] -translate-x-1/2 rounded-md border border-ink bg-card px-2 py-1 text-left group-hover:block group-focus:block">
-                <span className="block font-narrow text-xs font-bold uppercase tracking-[0.06em] text-hoop-deep">{b.label}</span>
-                <span className="block text-xs text-ink/80">{line}</span>
+              <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 hidden w-max max-w-[220px] -translate-x-1/2 rounded-md border border-edge bg-plate px-2 py-1 text-left group-hover:block group-focus:block">
+                <span className="block font-narrow text-xs font-bold uppercase tracking-[0.06em] text-sky">{b.label}</span>
+                <span className="block text-xs text-snow/80">{line}</span>
               </span>
             </span>
           );
@@ -308,7 +308,7 @@ function PageButton({ disabled, onClick, children }: { disabled: boolean; onClic
       type="button"
       disabled={disabled}
       onClick={onClick}
-      className="min-h-[40px] rounded-md border-2 border-ink px-3 py-1.5 font-narrow text-sm font-bold uppercase tracking-[0.06em] transition hover:border-hoop hover:text-hoop-deep disabled:opacity-40 disabled:hover:border-ink disabled:hover:text-ink"
+      className="min-h-[40px] rounded-md border-2 border-edge px-3 py-1.5 font-narrow text-sm font-bold uppercase tracking-[0.06em] transition hover:border-sky hover:text-sky disabled:opacity-40 disabled:hover:border-edge disabled:hover:text-snow"
     >
       {children}
     </button>

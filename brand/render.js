@@ -12,29 +12,35 @@ const BRAND = path.join(ROOT, "public", "brand");
 
 // The site's palette (src/app/globals.css).
 const C = {
-  paper: "#f5f0e6",
-  paper2: "#ebe3d2",
-  card: "#fffdf8",
-  ink: "#14151c",
-  ink2: "#22242f",
-  hoop: "#ff5b1a",
-  hoopDeep: "#c23c05",
-  volt: "#d4ff3a",
-  cobalt: "#3045ff",
+  night: "#0a0b0d",
+  night2: "#111216",
+  plate: "#17181c",
+  plate2: "#202227",
+  edge: "#30333a",
+  line: "#c4c8cd",
+  steel: "#6c737b",
+  fog: "#9ba2aa",
+  snow: "#f3f5f7",
+  royal: "#1d66db",
+  royal2: "#0d47a8",
+  sky: "#6aa8ff",
+  ball: "#ff6b1a",
 };
 
 // The site's fonts, from @fontsource (SIL Open Font License). resvg reads TrueType/OpenType, so the
 // WOFF files are unpacked to plain font files in the temp folder first.
 const FONT_SRC = [
-  ["bricolage-grotesque", "bricolage-grotesque-latin-800-normal"],
-  ["bricolage-grotesque", "bricolage-grotesque-latin-700-normal"],
+  ["archivo", "archivo-latin-900-normal"],
+  ["archivo", "archivo-latin-800-normal"],
+  ["archivo", "archivo-latin-700-normal"],
   ["geist-mono", "geist-mono-latin-700-normal"],
   ["geist-mono", "geist-mono-latin-500-normal"],
-  ["permanent-marker", "permanent-marker-latin-400-normal"],
 ];
-const DISPLAY = "Bricolage Grotesque";
+const DISPLAY = "Archivo";
 const MONO = "Geist Mono";
-const HAND = "Permanent Marker";
+// The site sets Archivo italic at about 72% width; resvg draws the static files upright and full
+// width, so the display text is slanted and squeezed here to match.
+const SQUEEZE = 0.78;
 
 function woffToSfnt(woff) {
   if (woff.toString("ascii", 0, 4) !== "wOFF") throw new Error("not a WOFF file");
@@ -85,78 +91,105 @@ function fonts() {
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
-// The badge, in a 200 box: a bracket feeding a basketball on an ink tile. Same artwork as
-// src/components/Badge.tsx.
+// The badge, in a 200 box: a blue bracket feeding a basketball on a black tile with a grey rim.
+// Same artwork as src/components/Badge.tsx.
 function badge(id) {
   return `
   <defs><clipPath id="${id}-ball"><circle cx="128" cy="100" r="50"/></clipPath></defs>
-  <rect x="4" y="4" width="192" height="192" rx="46" fill="${C.ink}"/>
-  <g fill="none" stroke="${C.volt}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="5" y="5" width="190" height="190" rx="44" fill="${C.night}" stroke="${C.line}" stroke-width="6"/>
+  <g fill="none" stroke="#2a74ec" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
     <path d="M28 52H60V148H28"/><path d="M60 100H80"/>
   </g>
-  <circle cx="128" cy="100" r="50" fill="${C.hoop}"/>
-  <g clip-path="url(#${id}-ball)" fill="none" stroke="${C.ink}" stroke-width="7" stroke-linecap="round">
+  <circle cx="128" cy="100" r="50" fill="${C.ball}"/>
+  <g clip-path="url(#${id}-ball)" fill="none" stroke="${C.night}" stroke-width="7" stroke-linecap="round">
     <path d="M128 46V154"/><path d="M74 100H182"/>
     <path d="M94 58C110 74 115 88 115 100S110 126 94 142"/><path d="M162 58C146 74 141 88 141 100S146 126 162 142"/>
   </g>
-  <circle cx="128" cy="100" r="50" fill="none" stroke="${C.ink}" stroke-width="6"/>`;
+  <circle cx="128" cy="100" r="50" fill="none" stroke="${C.night}" stroke-width="6"/>`;
 }
 
 // The badge centred at cx,cy; r is half the tile's width.
 const placeBadge = (id, cx, cy, r, rotate = 0) =>
   `<g transform="translate(${cx} ${cy}) rotate(${rotate}) scale(${(r * 2.0833) / 200}) translate(-100 -100)">${badge(id)}</g>`;
 
-// The site's background: graph paper, with optional outlined colour discs ([cx, cy, r, fill]).
-function sheet(id, w, h, { grid = 32, fill = C.paper, discs = [] } = {}) {
+// A parallelogram leaning like italic type: x,y is the top-left of its bounding box.
+const slant = (x, y, w, h, fill, lean = 0.2) => {
+  const s = h * lean;
+  return `<polygon points="${x + s},${y} ${x + w},${y} ${x + w - s},${y + h} ${x},${y + h}" fill="${fill}"/>`;
+};
+
+// The site's background: black with a royal glow off the top, faint speed lines, and optional
+// slanted colour slabs ([x, width, fill], full height).
+function sheet(id, w, h, { slabs = [], glow = [0.15, -0.3] } = {}) {
   return `
-  <defs><pattern id="${id}-grid" width="${grid}" height="${grid}" patternUnits="userSpaceOnUse">
-    <path d="M${grid} 0V${grid}H0" fill="none" stroke="${C.ink}" stroke-opacity="0.08" stroke-width="1.5"/>
-  </pattern></defs>
-  <rect width="${w}" height="${h}" fill="${fill}"/>
-  <rect width="${w}" height="${h}" fill="url(#${id}-grid)"/>
-  ${discs.map(([cx, cy, r, f]) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}" stroke="${C.ink}" stroke-width="3"/>`).join("")}`;
+  <defs>
+    <radialGradient id="${id}-glow" cx="${glow[0]}" cy="${glow[1]}" r="0.9">
+      <stop offset="0" stop-color="${C.royal}" stop-opacity="0.45"/><stop offset="1" stop-color="${C.royal}" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="${id}-speed" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+      <rect width="2" height="26" fill="#fff" opacity="0.03"/>
+    </pattern>
+  </defs>
+  <rect width="${w}" height="${h}" fill="${C.night}"/>
+  <rect width="${w}" height="${h}" fill="url(#${id}-glow)"/>
+  <rect width="${w}" height="${h}" fill="url(#${id}-speed)"/>
+  ${slabs.map(([x, sw, f]) => slant(x, -2, sw + h * 0.36, h + 4, f, 0.36 * (h / (h + 4)))).join("")}`;
 }
 
-// A faint four-into-one bracket, as drawn behind the site's page headers.
-function bracket(x, y, w, h, { stroke = C.ink, opacity = 0.22, width = 3 } = {}) {
+// Bracket lines: four slots narrowing to one, in royal blue. mirror flips it to point left.
+function bracket(x, y, w, h, { stroke = C.royal, opacity = 1, width = 9, mirror = false } = {}) {
   const ys = [0, 1, 2, 3].map((i) => y + (h * (2 * i + 1)) / 8);
-  const a = x + w * 0.4;
-  const b = x + w * 0.74;
+  const a = w * 0.42;
+  const b = w * 0.76;
   const m1 = (ys[0] + ys[1]) / 2;
   const m2 = (ys[2] + ys[3]) / 2;
-  const d = `M${x} ${ys[0]}H${a}V${ys[1]}H${x}M${x} ${ys[2]}H${a}V${ys[3]}H${x}M${a} ${m1}H${b}V${m2}H${a}M${b} ${(m1 + m2) / 2}H${x + w}`;
-  return `<path d="${d}" fill="none" stroke="${stroke}" stroke-opacity="${opacity}" stroke-width="${width}" stroke-linejoin="round"/>`;
+  const X = (v) => (mirror ? x + w - v : x + v);
+  const d = `M${X(0)} ${ys[0]}H${X(a)}V${ys[1]}H${X(0)}M${X(0)} ${ys[2]}H${X(a)}V${ys[3]}H${X(0)}M${X(a)} ${m1}H${X(b)}V${m2}H${X(a)}M${X(b)} ${(m1 + m2) / 2}H${X(w)}`;
+  return `<path d="${d}" fill="none" stroke="${stroke}" stroke-opacity="${opacity}" stroke-width="${width}" stroke-linejoin="miter"/>`;
 }
 
-// Heavy display headline, tight like the site's h1.
-const headline = (id, x, y, size, text, fill = C.ink, anchor = "start") =>
-  `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${DISPLAY}" font-weight="800" font-size="${size}" letter-spacing="${(-size * 0.045).toFixed(1)}" fill="${fill}">${esc(text)}</text>`;
+// A row of slanted steel dashes, like the site's dividers.
+function dashes(x, y, h = 12, count = 6, fill = C.steel) {
+  const lens = [52, 26, 74, 52, 26, 40, 74, 26];
+  let s = "";
+  let cx = x;
+  for (let i = 0; i < count; i++) {
+    const w = (lens[i % lens.length] * h) / 12;
+    s += slant(cx, y, w, h, fill, 0.9);
+    cx += w + h * 0.9;
+  }
+  return s;
+}
 
-// The volt highlighter stroke the site puts behind key words.
-const hl = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h * 0.12}" fill="${C.volt}" transform="rotate(-1.2 ${x} ${y + h})"/>`;
+// Heavy italic condensed capitals, like the site's headlines.
+const headline = (id, x, y, size, text, fill = C.snow, anchor = "start") =>
+  `<text transform="translate(${x} ${y}) skewX(-11) scale(${SQUEEZE} 1)" text-anchor="${anchor}" font-family="${DISPLAY}" font-weight="900" font-size="${size}" letter-spacing="${(size * 0.005).toFixed(1)}" fill="${fill}">${esc(String(text).toUpperCase())}</text>`;
+
+// The slanted royal plate the site puts behind key words.
+const hl = (x, y, w, h, fill = C.royal) => slant(x, y, w, h, fill, 0.2);
 
 // Small mono label.
-const label = (x, y, size, text, fill = C.ink, anchor = "start", opacity = 1) =>
-  `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${MONO}" font-weight="700" font-size="${size}" letter-spacing="${(size * 0.06).toFixed(1)}" fill="${fill}" opacity="${opacity}">${esc(text)}</text>`;
+const label = (x, y, size, text, fill = C.fog, anchor = "start", opacity = 1) =>
+  `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${MONO}" font-weight="700" font-size="${size}" letter-spacing="${(size * 0.08).toFixed(1)}" fill="${fill}" opacity="${opacity}">${esc(text)}</text>`;
 
-// Marker note.
-const note = (x, y, size, text, fill = C.hoopDeep, rotate = -1.5) =>
-  `<text x="${x}" y="${y}" font-family="${HAND}" font-size="${size}" fill="${fill}" transform="rotate(${rotate} ${x} ${y})">${esc(text)}</text>`;
+// Side note: italic narrow capitals.
+const note = (x, y, size, text, fill = C.fog) =>
+  `<text transform="translate(${x} ${y}) skewX(-10) scale(0.86 1)" font-family="${DISPLAY}" font-weight="800" font-size="${size}" letter-spacing="${(size * 0.04).toFixed(1)}" fill="${fill}">${esc(String(text).toUpperCase())}</text>`;
 
-// A paper cut-out: ink border and hard ink shadow, like the site's cards and buttons.
-const panel = (x, y, w, h, { fill = C.card, r = 18, shadow = 6, stroke = 3 } = {}) => `
-  <rect x="${x + shadow}" y="${y + shadow}" width="${w}" height="${h}" rx="${r}" fill="${C.ink}"/>
-  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${C.ink}" stroke-width="${stroke}"/>`;
+// A black plate with a hairline edge and the grey rim around it.
+const panel = (x, y, w, h, { fill = C.plate, r = 14, rim = true, stroke = C.edge } = {}) => `
+  ${rim ? `<rect x="${x - 5}" y="${y - 5}" width="${w + 10}" height="${h + 10}" rx="${r + 5}" fill="none" stroke="${C.line}" stroke-opacity="0.55" stroke-width="2"/>` : ""}
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
 
-// Rounded pill button with a hard shadow.
-const pill = (x, y, w, h, size, text, { fill = C.hoop, color = C.ink } = {}) => `
-  ${panel(x, y, w, h, { fill, r: h / 2, shadow: Math.round(h / 11) })}
-  <text x="${x + w / 2}" y="${y + h / 2 + size * 0.36}" text-anchor="middle" font-family="${MONO}" font-weight="700" font-size="${size}" letter-spacing="${(size * 0.04).toFixed(1)}" fill="${color}">${esc(text)}</text>`;
+// A slanted button plate with italic capitals.
+const pill = (x, y, w, h, size, text, { fill = C.royal, color = C.snow } = {}) => `
+  ${slant(x, y, w, h, fill, 0.22)}
+  <text transform="translate(${x + w / 2} ${y + h / 2 + size * 0.36}) skewX(-10) scale(0.86 1)" text-anchor="middle" font-family="${DISPLAY}" font-weight="900" font-size="${size}" letter-spacing="${(size * 0.03).toFixed(1)}" fill="${color}">${esc(String(text).toUpperCase())}</text>`;
 
 function pfp() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  ${sheet("p", 1024, 1024, { grid: 64, fill: C.volt, discs: [[860, 900, 330, C.hoop]] })}
-  ${placeBadge("pb", 512, 512, 310, -6)}
+  ${sheet("p", 1024, 1024, { slabs: [[-260, 420, C.royal], [600, 90, C.royal2], [760, 600, C.royal]], glow: [0.5, 0.5] })}
+  ${placeBadge("pb", 512, 512, 330)}
 </svg>`;
 }
 
@@ -164,43 +197,46 @@ function pfp() {
 // over the bottom-left corner, so the words start a third of the way in.
 function banner() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 500" width="1500" height="500">
-  ${sheet("b", 1500, 500, { discs: [[1450, 300, 250, C.hoop], [1130, -20, 120, C.volt]] })}
-  ${label(446, 116, 22, "FINAL FOUR · DETROIT · APR 3–5, 2027", C.hoopDeep)}
-  ${headline("bh1", 440, 206, 86, "March Madness")}
-  ${hl(436, 230, 236, 84)}
-  ${headline("bh2", 440, 296, 86, "2027")}
-  ${pill(706, 242, 370, 58, 22, "$MADNESS · ON PUMP.FUN")}
-  ${note(446, 384, 27, "16 team coins · 5 conferences · every trade burns")}
-  ${placeBadge("bb", 1365, 270, 112, -8)}
+  ${sheet("b", 1500, 500, { slabs: [[-200, 400, C.royal], [270, 14, C.steel]] })}
+  ${bracket(1180, 110, 136, 280)}
+  ${label(452, 112, 22, "FINAL FOUR · DETROIT · APR 3–5, 2027", C.sky)}
+  ${headline("bh1", 446, 214, 96, "March Madness")}
+  ${hl(440, 238, 250, 96)}
+  ${headline("bh2", 466, 318, 100, "2027")}
+  ${pill(722, 252, 380, 66, 30, "$MADNESS on pump.fun", { fill: C.snow, color: C.night })}
+  ${dashes(452, 360, 12, 7)}
+  ${note(452, 420, 26, "16 team coins · 5 conferences · every trade burns $MADNESS")}
+  ${placeBadge("bb", 1390, 250, 74)}
 </svg>`;
 }
 
 // Share card for X / Telegram, 1200x630.
 function og() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  ${sheet("o", 1200, 630, { discs: [[1110, 90, 210, C.volt], [1030, 610, 240, C.hoop]] })}
-  ${bracket(880, 250, 170, 210, { opacity: 0.25 })}
-  ${label(70, 104, 24, "FINAL FOUR · FORD FIELD, DETROIT · APR 3–5, 2027", C.hoopDeep)}
-  ${headline("oh1", 62, 236, 116, "March Madness")}
-  ${hl(58, 268, 350, 128)}
-  ${headline("oh2", 62, 380, 150, "2027")}
-  ${pill(450, 300, 410, 70, 27, "$MADNESS · ON PUMP.FUN")}
-  ${note(72, 498, 32, "16 teams · 5 conferences · every trade burns")}
-  ${label(72, 572, 20, "ONE COIN PER TITLE CONTENDER · ONE PER CONFERENCE", C.ink, "start", 0.6)}
-  ${placeBadge("ob", 1040, 420, 112, -8)}
+  ${sheet("o", 1200, 630, { slabs: [[960, 400, C.royal], [900, 20, C.steel]] })}
+  ${bracket(806, 238, 146, 260)}
+  ${label(72, 100, 24, "FINAL FOUR · FORD FIELD, DETROIT · APR 3–5, 2027", C.sky)}
+  ${headline("oh1", 64, 228, 116, "March Madness")}
+  ${hl(58, 256, 300, 124)}
+  ${headline("oh2", 84, 364, 132, "2027")}
+  ${pill(392, 288, 380, 70, 30, "$MADNESS on pump.fun", { fill: C.snow, color: C.night })}
+  ${dashes(72, 420, 14, 7)}
+  ${note(72, 498, 30, "16 teams · 5 conferences · every trade burns")}
+  ${label(72, 566, 20, "ONE COIN PER TITLE CONTENDER · ONE PER CONFERENCE", C.fog, "start", 0.8)}
+  ${placeBadge("ob", 1060, 318, 108)}
 </svg>`;
 }
 
 // The badge alone on transparent, for the site and anywhere else.
 const badgeOnly = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">${badge("x")}</svg>`;
 
-// Simplified mark for tiny favicons (16-48px), where the ball's seams would be noise.
+// Simplified mark for tiny favicons (16-48px), where the ball's seams and the rim would be noise.
 function mark() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
-  <rect x="0" y="0" width="200" height="200" rx="44" fill="${C.ink}"/>
-  <path d="M22 46H58V154H22M58 100H74" fill="none" stroke="${C.volt}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="132" cy="100" r="54" fill="${C.hoop}"/>
-  <path d="M132 50V150M82 100H182" fill="none" stroke="${C.ink}" stroke-width="11"/>
+  <rect x="0" y="0" width="200" height="200" rx="44" fill="${C.night}"/>
+  <path d="M22 46H58V154H22M58 100H74" fill="none" stroke="#2a74ec" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="100" r="54" fill="${C.ball}"/>
+  <path d="M132 50V150M82 100H182" fill="none" stroke="${C.night}" stroke-width="11"/>
 </svg>`;
 }
 
@@ -246,4 +282,4 @@ if (require.main === module)
     process.exit(1);
   });
 
-module.exports = { C, DISPLAY, MONO, HAND, esc, badge, placeBadge, sheet, bracket, headline, hl, label, note, panel, pill, render };
+module.exports = { C, DISPLAY, MONO, SQUEEZE, esc, badge, placeBadge, slant, sheet, bracket, dashes, headline, hl, label, note, panel, pill, render };

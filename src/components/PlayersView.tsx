@@ -58,12 +58,12 @@ export default function PlayersView() {
           </div>
         ) : (
           <div className="panel mt-8 rounded-xl p-8 text-center">
-            <div className="font-display font-extrabold text-3xl ">No player coins yet</div>
-            <p className="mt-2 text-ink/75">They show up here as soon as they launch.</p>
+            <div className="font-display font-black text-3xl ">No player coins yet</div>
+            <p className="mt-2 text-snow/75">They show up here as soon as they launch.</p>
           </div>
         )}
 
-        <p className="mt-5 font-narrow text-sm font-bold uppercase tracking-[0.06em] text-ink/55">
+        <p className="mt-5 font-narrow text-sm font-bold uppercase tracking-[0.06em] text-snow/55">
           Player coin fees are paid in the team coin and burned.
         </p>
       </Wrap>
@@ -84,12 +84,12 @@ function PairingChain({ example }: { example?: PlayerRow }) {
     <ol className="panel grid gap-3 rounded-xl p-4 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:items-center sm:p-5" aria-label="How player coins are paired">
       {steps.map((s, i) => (
         <li key={s.k} className="contents">
-          <div className={`rounded-md border px-4 py-3 ${i === 2 ? "border-ink bg-volt/40" : "border-ink bg-card"}`}>
-            <div className="font-narrow text-[11px] font-bold uppercase tracking-[0.11em] text-ink/60">{s.k}</div>
-            <div className={`truncate font-display font-extrabold text-[clamp(24px,2.6vw,32px)] leading-tight ${i === 2 ? "text-hoop-deep" : ""}`}>{s.v}</div>
+          <div className={`rounded-md border px-4 py-3 ${i === 2 ? "border-edge bg-royal/40" : "border-edge bg-plate"}`}>
+            <div className="font-narrow text-[11px] font-bold uppercase tracking-[0.11em] text-snow/60">{s.k}</div>
+            <div className={`truncate font-display font-black text-[clamp(24px,2.6vw,32px)] leading-tight ${i === 2 ? "text-sky" : ""}`}>{s.v}</div>
           </div>
           {s.note && (
-            <div aria-hidden="true" className="flex items-center justify-center gap-2 font-narrow text-xs font-bold uppercase tracking-[0.08em] text-hoop-deep">
+            <div aria-hidden="true" className="flex items-center justify-center gap-2 font-narrow text-xs font-bold uppercase tracking-[0.08em] text-sky">
               <span className="sm:hidden">↓</span>
               <span className="hidden sm:inline">→</span>
               <span className="sm:hidden">{s.note}</span>
@@ -116,11 +116,11 @@ function ByTeam({ rows }: { rows: PlayerRow[] }) {
               <li key={t.id} className="panel flex items-center gap-3 rounded-xl p-3">
                 <TeamBadge c={t} size={44} />
                 <div className="min-w-0 flex-1">
-                  <Link href={`/teams/#${t.id}`} className="block font-bold uppercase leading-tight hover:text-hoop-deep">
+                  <Link href={`/teams/#${t.id}`} className="block font-bold uppercase leading-tight hover:text-sky">
                     {t.name}
                   </Link>
-                  <div className="mt-0.5 font-narrow text-[12px] font-bold uppercase tracking-[0.05em] text-ink/70">
-                    <span className="text-hoop-deep">${t.ticker}</span> · {ps.map((p) => `$${p.ticker}`).join(" · ")}
+                  <div className="mt-0.5 font-narrow text-[12px] font-bold uppercase tracking-[0.05em] text-snow/70">
+                    <span className="text-sky">${t.ticker}</span> · {ps.map((p) => `$${p.ticker}`).join(" · ")}
                   </div>
                 </div>
               </li>

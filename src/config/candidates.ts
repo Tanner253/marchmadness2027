@@ -39,11 +39,11 @@ export type Team = {
 // color = conference fill; on = readable text color on that fill; text = the conference's colour as
 // text on the dark page. Our own palette, not the leagues' branding.
 export const CONFERENCES: Record<Conference, { name: string; short: string; color: string; on: string; text: string }> = {
-  BIG12: { name: "Big 12 Conference", short: "Big 12", color: "var(--color-big12)", on: "var(--color-card)", text: "var(--color-big12-ink)" },
-  SEC: { name: "Southeastern Conference", short: "SEC", color: "var(--color-sec)", on: "var(--color-ink)", text: "var(--color-sec-ink)" },
-  BIGTEN: { name: "Big Ten Conference", short: "Big Ten", color: "var(--color-bigten)", on: "var(--color-card)", text: "var(--color-bigten-ink)" },
-  ACC: { name: "Atlantic Coast Conference", short: "ACC", color: "var(--color-acc)", on: "var(--color-ink)", text: "var(--color-acc-ink)" },
-  BIGEAST: { name: "Big East Conference", short: "Big East", color: "var(--color-bigeast)", on: "var(--color-card)", text: "var(--color-bigeast-ink)" },
+  BIG12: { name: "Big 12 Conference", short: "Big 12", color: "var(--color-big12)", on: "var(--color-snow)", text: "var(--color-big12-hi)" },
+  SEC: { name: "Southeastern Conference", short: "SEC", color: "var(--color-sec)", on: "var(--color-night)", text: "var(--color-sec-hi)" },
+  BIGTEN: { name: "Big Ten Conference", short: "Big Ten", color: "var(--color-bigten)", on: "var(--color-snow)", text: "var(--color-bigten-hi)" },
+  ACC: { name: "Atlantic Coast Conference", short: "ACC", color: "var(--color-acc)", on: "var(--color-night)", text: "var(--color-acc-hi)" },
+  BIGEAST: { name: "Big East Conference", short: "Big East", color: "var(--color-bigeast)", on: "var(--color-snow)", text: "var(--color-bigeast-hi)" },
 };
 
 // Display order: the conferences side by side, everywhere they appear.
