@@ -33,7 +33,7 @@ function PlayButton({ compact = false }: { compact?: boolean }) {
         open ? "border-royal bg-royal text-snow" : "border-line/50 bg-plate text-snow hover:border-sky"
       }`}
     >
-      <span className="flex skew-x-12 items-center gap-2 font-narrow text-[15px] font-bold uppercase tracking-[0.08em]">
+      <span className="flex skew-x-12 items-center gap-2 whitespace-nowrap font-narrow text-[15px] font-bold uppercase tracking-[0.08em]">
         <IconBasketball className="text-[18px] text-ball" />
         {!compact && <span>Buzzer Beater</span>}
       </span>
