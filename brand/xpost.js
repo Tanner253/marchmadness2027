@@ -7,7 +7,7 @@
 // Brand fonts have no emoji, so emoji only ever go in the caption.
 const fs = require("node:fs");
 const path = require("node:path");
-const { C, placeBadge, stadium, headline, label, render } = require("./render.js");
+const { C, placeBadge, arena, headline, label, render } = require("./render.js");
 
 const SITE = "https://www.marchmadness2027.fun";
 const OUT = path.join(__dirname, "out");
@@ -50,11 +50,11 @@ const tile = (x, y, w, h, value, name) => `
 
 function xpost(d) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
-  ${stadium("x", 1200, 675, { horizon: 420, vx: 1010, lights: [0.6, 0.97] })}
+  ${arena("x", 1200, 675, { horizon: 420, vx: 1010, lights: [0.6, 0.97] })}
   <rect width="1200" height="675" fill="${C.ink}" opacity="0.28"/>
-  ${label(62, 74, 24, d.kicker || "SUPER BOWL 2027 · THE FEE ENGINE IS LIVE", C.amber)}
+  ${label(62, 74, 24, d.kicker || "MARCH MADNESS 2027 · THE FEE ENGINE IS LIVE", C.amber)}
   ${headline("xh", 56, 232, 156, d.burned, C.amber)}
-  ${headline("xs", 60, 300, 54, "$SUPERBOWL BURNED", C.chalk)}
+  ${headline("xs", 60, 300, 54, "$MADNESS BURNED", C.chalk)}
   ${label(62, 350, 28, `${d.pct} OF THE SUPPLY · GONE FOR GOOD`, C.chalk, "start", 0.9)}
   ${tile(60, 392, 160, 118, d.mcap, "MARKET CAP")}
   ${tile(236, 392, 160, 118, d.vol, "24H VOLUME")}
@@ -66,18 +66,18 @@ function xpost(d) {
     <text x="1010" y="370">FEEDS THE BURN</text>
   </g>
   <text x="1010" y="418" text-anchor="middle" font-family="Anton" font-size="34" fill="${C.amber}">EVERY 5 MINUTES</text>
-  ${label(62, 572, 22, d.lead || "17 TEAMS · AFC VS NFC · ONE CHAMPION · FEB 14, 2027", C.chalk, "start", 0.85)}
-  <text x="62" y="622" font-family="Anton" font-size="38" letter-spacing="3" fill="${C.amber}">SUPERBOWL2027.FUN</text>
+  ${label(62, 572, 22, d.lead || "16 TEAMS · 5 CONFERENCES · ONE CHAMPION · APR 5, 2027", C.chalk, "start", 0.85)}
+  <text x="62" y="622" font-family="Anton" font-size="38" letter-spacing="3" fill="${C.amber}">MARCHMADNESS2027.FUN</text>
 </svg>`;
 }
 
 function caption(d) {
   return [
-    `🔥 ${d.burned} $SUPERBOWL burned so far (${d.pct} of the supply).`,
+    `🔥 ${d.burned} $MADNESS burned so far (${d.pct} of the supply).`,
     "",
-    "Every trade on every team coin pays a fee. Every 5 minutes the crank claims it and buys and burns $SUPERBOWL.",
+    "Every trade on every team coin pays a fee. Every 5 minutes the crank claims it and buys and burns $MADNESS.",
     "",
-    `🏈 ${d.coins} coins live · market cap ${d.mcap}`,
+    `🏀 ${d.coins} coins live · market cap ${d.mcap}`,
     "marchmadness2027.fun",
   ].join("\n");
 }

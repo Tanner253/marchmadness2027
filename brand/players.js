@@ -9,11 +9,11 @@
 // arrows, so emoji only go in the caption and arrows are drawn.
 const fs = require("node:fs");
 const path = require("node:path");
-const { C, placeBadge, stadium, headline, label, render } = require("./render.js");
+const { C, placeBadge, arena, headline, label, render } = require("./render.js");
 
 const SITE = "https://www.marchmadness2027.fun";
 const OUT = path.join(__dirname, "out");
-const CONSTS = { CHALK: "#f4f7f2", INK: "#050b14" };
+const CONSTS = { CHALK: "#f6f3ec", INK: "#070b14" };
 
 // Teams from the site config: name, ticker and colours.
 function teams() {
@@ -81,12 +81,12 @@ function card(i, p, x, y, w, h) {
   <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="none" stroke="${C.chalk}" stroke-opacity="0.2" stroke-width="1.5"/>`;
 }
 
-// PLAYER > TEAM > $SUPERBOWL, with drawn arrows.
+// PLAYER > TEAM > $MADNESS, with drawn arrows.
 function chain(x, y) {
   const parts = [
     ["PLAYER COIN", C.chalk],
     ["TEAM COIN", C.chalk],
-    ["$SUPERBOWL", C.amber],
+    ["$MADNESS", C.amber],
   ];
   let s = "";
   let cx = x;
@@ -112,24 +112,24 @@ function post(list) {
   const w = Math.min(176, (1096 - gap * (n - 1)) / n);
   const x0 = (1200 - (w * n + gap * (n - 1))) / 2;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
-  ${stadium("p", 1200, 675, { horizon: 330, vx: 600, lights: [0.62, 0.985] })}
+  ${arena("p", 1200, 675, { horizon: 330, vx: 600, lights: [0.62, 0.985] })}
   <rect width="1200" height="675" fill="${C.ink}" opacity="0.3"/>
-  ${label(58, 70, 22, "SUPER BOWL 2027 · NEW ON THE FIELD", C.amber)}
+  ${label(58, 70, 22, "MARCH MADNESS 2027 · NEW ON THE COURT", C.amber)}
   ${headline("ph", 54, 190, 112, "PLAYER COINS", C.chalk)}
   ${headline("ph2", 58, 262, 64, "ARE LIVE", C.amber)}
   ${chain(334, 222)}
   ${placeBadge("pb", 1072, 128, 82)}
   ${shown.map((p, i) => card(i, p, x0 + i * (w + gap), 300, w, 214)).join("")}
-  ${label(58, 572, 22, `${list.length} PLAYERS · EVERY PLAYER BUY FEEDS THE TEAM AND $SUPERBOWL`, C.chalk, "start", 0.9)}
-  <text x="58" y="624" font-family="Anton" font-size="38" letter-spacing="3" fill="${C.amber}">SUPERBOWL2027.FUN/PLAYERS</text>
+  ${label(58, 572, 22, `${list.length} PLAYERS · EVERY PLAYER BUY FEEDS THE TEAM AND $MADNESS`, C.chalk, "start", 0.9)}
+  <text x="58" y="624" font-family="Anton" font-size="38" letter-spacing="3" fill="${C.amber}">MARCHMADNESS2027.FUN/PLAYERS</text>
 </svg>`;
 }
 
 function caption(list) {
   return [
-    "🏈 Player coins are live on Super Bowl 2027.",
+    "🏀 Player coins are live on March Madness 2027.",
     "",
-    "Every player coin trades against its team's coin, and every team coin trades against $SUPERBOWL. Every player buy is buy volume for the team and for $SUPERBOWL.",
+    "Every player coin trades against its team's coin, and every team coin trades against $MADNESS. Every player buy is buy volume for the team and for $MADNESS.",
     "",
     ...list.map((p) => `$${p.ticker} → $${p.team.ticker}`),
     "",
