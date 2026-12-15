@@ -3,17 +3,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { TEAMS } from "@/config/candidates";
 import { useReducedMotion } from "@/lib/useReducedMotion";
-import { IconClose, IconFootball, IconMinus } from "../icons";
+import { IconBasketball, IconClose, IconMinus } from "../icons";
 import TeamBadge from "../TeamBadge";
-import { createRenderer } from "./draw";
-import { newKickoff, runYards, step, type Input, type World } from "./engine";
 import type { GameView } from "./GameProvider";
-import { frames, kitFor } from "./sprites";
+import { ANGLE_MAX, ANGLE_MIN, createRenderer, kitFor, newGame, shoot, step, type Aim, type World } from "./hoops";
 
-const BEST_KEY = "mm27_kickreturn_best";
-const TEAM_KEY = "mm27_kickreturn_team";
+const BEST_KEY = "mm27_buzzer_best";
+const TEAM_KEY = "mm27_buzzer_team";
 
 type Screen = "ready" | "playing" | "over";
+type Last = { score: number; makes: number; shots: number; streak: number; reason: string; record: boolean };
 
 const read = (k: string) => {
   try {
@@ -28,25 +27,25 @@ const write = (k: string, v: string) => {
   } catch {}
 };
 const displayFont = () => getComputedStyle(document.body).getPropertyValue("--ff-display").trim() || "Impact, sans-serif";
+const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
-// The kick-return game. Full screen on phones, a floating window on wider screens; minimizes to a
-// pill so a run survives page changes. Best score is kept in this browser. Our own game and art.
-export default function KickReturn({ view, setView }: { view: GameView; setView: (v: GameView) => void }) {
+// The Buzzer Beater game. Full screen on phones, a floating window on wider screens; minimizes to
+// a pill so a game survives page changes. Best score is kept in this browser. Our own game and art.
+export default function BuzzerBeater({ view, setView }: { view: GameView; setView: (v: GameView) => void }) {
   const reduced = useReducedMotion();
   const box = useRef<HTMLDivElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const preview = useRef<HTMLCanvasElement>(null);
-  const stick = useRef<HTMLDivElement>(null);
-  const knob = useRef<HTMLDivElement>(null);
   const renderer = useRef(createRenderer());
-  const world = useRef<World>(newKickoff(0, 0, 0));
-  const input = useRef<Input>({ left: false, right: false, turbo: false, slow: false, juke: false, steer: null });
-  const drag = useRef<{ id: number; x0: number } | null>(null);
+  const world = useRef<World>(newGame());
+  // Aim: set by dragging back from anywhere on the court, or with the arrow keys.
+  const aim = useRef<Aim>({ angle: 0.95, power: 0.62 });
+  const aiming = useRef(false);
+  const keys = useRef({ up: false, down: false, left: false, right: false });
+  const drag = useRef<{ id: number; x0: number; y0: number } | null>(null);
   const [screen, setScreen] = useState<Screen>("ready");
   const [teamId, setTeamId] = useState(TEAMS[0].id);
   const [best, setBest] = useState(0);
-  const [last, setLast] = useState<{ yards: number; tds: number; reason: string; record: boolean } | null>(null);
+  const [last, setLast] = useState<Last | null>(null);
   const [paused, setPaused] = useState(false);
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
   const [touch, setTouch] = useState(false);
@@ -89,12 +88,12 @@ export default function KickReturn({ view, setView }: { view: GameView; setView:
     return cv.getContext("2d");
   }, []);
 
-  // A still frame of the field behind the menus.
+  // A still frame of the court behind the menus.
   useEffect(() => {
     if (!open || screen === "playing") return;
     const draw = () => {
       const ctx = fit();
-      if (ctx) renderer.current.frame(ctx, world.current, 0, kitRef.current, displayFont(), false, false);
+      if (ctx) renderer.current.frame(ctx, world.current, kitRef.current, displayFont(), false, null, screen === "over");
     };
     draw();
     const ro = new ResizeObserver(draw);
@@ -102,19 +101,10 @@ export default function KickReturn({ view, setView }: { view: GameView; setView:
     return () => ro.disconnect();
   }, [open, screen, teamId, fit]);
 
-  // The selected team's returner on the start screen.
-  useEffect(() => {
-    const cv = preview.current;
-    if (!cv || !open || screen === "playing") return;
-    const g = cv.getContext("2d");
-    if (!g) return;
-    g.clearRect(0, 0, cv.width, cv.height);
-    g.drawImage(frames(kitFor(team), "toward", false, 22, displayFont())[1], 0, 0, cv.width, cv.height);
-  }, [team, open, screen]);
-
   const start = useCallback(() => {
-    world.current = newKickoff(0, 0, 0);
-    input.current = { left: false, right: false, turbo: false, slow: false, juke: false, steer: null };
+    world.current = newGame();
+    aiming.current = false;
+    keys.current = { up: false, down: false, left: false, right: false };
     setPaused(false);
     setScreen("playing");
     box.current?.focus({ preventScroll: true });
@@ -135,23 +125,26 @@ export default function KickReturn({ view, setView }: { view: GameView; setView:
       const dt = Math.min(0.05, (now - prev) / 1000);
       prev = now;
       if (!document.hidden && ctx) {
-        let w = world.current;
-        const ev = step(w, input.current, dt, !reduced);
-        input.current.juke = false;
-        if (w.mode === "td" && w.t > 2.1) world.current = w = newKickoff(w.level + 1, w.banked, w.tds);
+        const k = keys.current;
+        if (k.up || k.down || k.left || k.right) {
+          aiming.current = true;
+          aim.current.angle = clamp(aim.current.angle + (Number(k.up) - Number(k.down)) * 0.9 * dt, ANGLE_MIN, ANGLE_MAX);
+          aim.current.power = clamp(aim.current.power + (Number(k.right) - Number(k.left)) * 0.45 * dt, 0, 1);
+        }
+        const w = world.current;
+        const ev = step(w, dt, !reduced);
         if (ev === "over" && !ended) {
           ended = true;
-          const yards = runYards(w);
-          const record = yards > (Number(read(BEST_KEY)) || 0);
+          const record = w.score > (Number(read(BEST_KEY)) || 0);
           if (record) {
-            write(BEST_KEY, String(yards));
-            setBest(yards);
+            write(BEST_KEY, String(w.score));
+            setBest(w.score);
           }
-          setLast({ yards, tds: w.tds, reason: w.endReason, record });
-          // Let the hit land on screen before the score card.
-          setTimeout(() => setScreen("over"), 1300);
+          setLast({ score: w.score, makes: w.makes, shots: w.shots, streak: w.bestStreak, reason: w.overReason, record });
+          // Let the final shot land on screen before the score card.
+          setTimeout(() => setScreen("over"), 1400);
         }
-        renderer.current.frame(ctx, world.current, dt, kitRef.current, font, !reduced);
+        renderer.current.frame(ctx, w, kitRef.current, font, !reduced, aiming.current ? aim.current : null);
       }
       raf = requestAnimationFrame(tick);
     };
@@ -162,56 +155,54 @@ export default function KickReturn({ view, setView }: { view: GameView; setView:
     };
   }, [open, screen, paused, reduced, fit]);
 
+  const fire = () => {
+    if (shoot(world.current, aim.current) && drag.current) aiming.current = false;
+  };
+
   // Keyboard only while the game has focus, so the page scrolls normally otherwise.
   const key = (e: React.KeyboardEvent, down: boolean) => {
-    const i = input.current;
-    const k = e.key.toLowerCase();
-    if (k === "arrowleft" || k === "a") i.left = down;
-    else if (k === "arrowright" || k === "d") i.right = down;
-    else if (k === "arrowup" || k === "w" || k === "shift") i.turbo = down;
-    else if (k === "arrowdown" || k === "s") i.slow = down;
-    else if (k === " " || k === "j") {
-      if (down && !e.repeat) i.juke = true;
-    } else if (k === "escape" && down) setView("mini");
-    else if (k === "enter" && down && screen !== "playing") start();
+    const k = keys.current;
+    const name = e.key.toLowerCase();
+    if (name === "arrowup" || name === "w") k.up = down;
+    else if (name === "arrowdown" || name === "s") k.down = down;
+    else if (name === "arrowleft" || name === "a") k.left = down;
+    else if (name === "arrowright" || name === "d") k.right = down;
+    else if (name === " " || name === "j") {
+      if (down && !e.repeat && screen === "playing" && !paused) {
+        aiming.current = true;
+        fire();
+      }
+    } else if (name === "escape" && down) setView("mini");
+    else if (name === "enter" && down && screen !== "playing") start();
     else return;
     e.preventDefault();
   };
 
-  // Touch and mouse steering: drag sideways from wherever the thumb goes down.
-  const showStick = (x0: number, y0: number, dx: number | null) => {
-    const s = stick.current;
-    const k = knob.current;
-    if (!s || !k) return;
-    if (dx === null) {
-      s.style.opacity = "0";
-      return;
-    }
-    const r = stage.current!.getBoundingClientRect();
-    s.style.opacity = "1";
-    s.style.transform = `translate(${x0 - r.left - 36}px, ${y0 - r.top - 36}px)`;
-    k.style.transform = `translateX(${Math.max(-26, Math.min(26, dx))}px)`;
-  };
+  // Touch and mouse: drag back from anywhere on the court, like a slingshot, and let go to shoot.
   const onDown = (e: React.PointerEvent) => {
     if (screen !== "playing" || paused || (e.target as HTMLElement).closest("button")) return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    drag.current = { id: e.pointerId, x0: e.clientX };
-    input.current.steer = 0;
-    showStick(e.clientX, e.clientY, 0);
+    drag.current = { id: e.pointerId, x0: e.clientX, y0: e.clientY };
     box.current?.focus({ preventScroll: true });
   };
   const onMove = (e: React.PointerEvent) => {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
-    const dx = e.clientX - d.x0;
-    input.current.steer = Math.max(-1, Math.min(1, dx / 44));
-    showStick(d.x0, e.clientY, dx);
+    const px = d.x0 - e.clientX;
+    const py = d.y0 - e.clientY;
+    const len = Math.hypot(px, py);
+    if (len < 10) return;
+    const r = canvas.current!.getBoundingClientRect();
+    aim.current = { angle: clamp(Math.atan2(-py, px), ANGLE_MIN, ANGLE_MAX), power: clamp(len / (0.36 * Math.min(r.width, r.height)), 0, 1) };
+    aiming.current = true;
   };
   const onUp = (e: React.PointerEvent) => {
-    if (drag.current?.id !== e.pointerId) return;
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    const moved = Math.hypot(d.x0 - e.clientX, d.y0 - e.clientY) >= 10;
+    if (moved && e.type === "pointerup") fire();
     drag.current = null;
-    input.current.steer = null;
-    showStick(0, 0, null);
+    aiming.current = false;
   };
 
   // Dragging the window by its title bar (wider screens only).
@@ -231,7 +222,7 @@ export default function KickReturn({ view, setView }: { view: GameView; setView:
   };
 
   const live = screen === "playing" && !paused;
-  const runNow = screen === "playing" ? runYards(world.current) : null;
+  const scoreNow = screen === "playing" ? world.current.score : null;
 
   return (
     <>
@@ -239,12 +230,12 @@ export default function KickReturn({ view, setView }: { view: GameView; setView:
         <div className="fixed bottom-4 right-4 z-[55] mb-[env(safe-area-inset-bottom)] flex items-center gap-1 rounded-full border border-amber/50 bg-ink/95 py-1 pl-1 pr-1.5 shadow-glow backdrop-blur-md">
           <button type="button" onClick={() => setView("open")} className="flex items-center gap-2.5 rounded-full py-1.5 pl-2 pr-3 hover:bg-chalk/10">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber text-lg text-ink">
-              <IconFootball />
+              <IconBasketball />
             </span>
             <span className="text-left leading-tight">
-              <span className="block font-display text-[15px] uppercase tracking-[0.04em]">Kick Return</span>
+              <span className="block font-display text-[15px] uppercase tracking-[0.04em]">Buzzer Beater</span>
               <span className="block font-narrow text-[11px] font-bold uppercase tracking-[0.16em] text-chalk/60">
-                {runNow !== null ? `Paused · ${runNow} yds` : `Best ${best} yds`} · <span className="text-amber">Resume</span>
+                {scoreNow !== null ? `Paused · ${scoreNow} pts` : `Best ${best} pts`} · <span className="text-amber">Resume</span>
               </span>
             </span>
           </button>
@@ -257,22 +248,22 @@ export default function KickReturn({ view, setView }: { view: GameView; setView:
       <div
         ref={box}
         role="dialog"
-        aria-label="Kick Return"
+        aria-label="Buzzer Beater"
         tabIndex={-1}
         hidden={!open}
         onKeyDown={(e) => key(e, true)}
         onKeyUp={(e) => key(e, false)}
         style={pos ? { left: pos.x, top: pos.y, right: "auto", bottom: "auto" } : undefined}
-        className="fixed inset-0 z-[55] flex flex-col overflow-hidden bg-ink outline-none sm:inset-auto sm:bottom-4 sm:right-4 sm:h-[min(680px,calc(100dvh-96px))] sm:w-[420px] sm:rounded-2xl sm:border sm:border-amber/40 sm:shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,194,61,0.15)]"
+        className="fixed inset-0 z-[55] flex flex-col overflow-hidden bg-ink outline-none sm:inset-auto sm:bottom-4 sm:right-4 sm:h-[min(680px,calc(100dvh-96px))] sm:w-[420px] sm:rounded-2xl sm:border sm:border-amber/40 sm:shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,166,43,0.15)]"
       >
         <div
           onPointerDown={moveWindow}
           className="flex shrink-0 select-none items-center gap-2.5 border-b border-chalk/10 bg-gradient-to-b from-night-3 to-night-2 px-3 pb-2 pt-[max(8px,env(safe-area-inset-top))] sm:cursor-grab sm:active:cursor-grabbing"
         >
           <span className="flex h-7 w-7 items-center justify-center rounded-md bg-amber text-base text-ink">
-            <IconFootball />
+            <IconBasketball />
           </span>
-          <span className="font-display text-lg uppercase tracking-[0.05em]">Kick Return</span>
+          <span className="font-display text-lg uppercase tracking-[0.05em]">Buzzer Beater</span>
           <span className="ml-auto rounded-md border border-amber/25 bg-ink px-2 py-1 font-narrow text-[11px] font-bold uppercase tracking-[0.16em] text-chalk/60">
             Best <span className="led-text">{best}</span>
           </span>
@@ -284,45 +275,13 @@ export default function KickReturn({ view, setView }: { view: GameView; setView:
           </button>
         </div>
 
-        <div ref={stage} className="relative min-h-0 flex-1 touch-none select-none" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+        <div className="relative min-h-0 flex-1 touch-none select-none" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
           <canvas ref={canvas} className="absolute inset-0 h-full w-full" />
 
-          {/* Thumb stick, shown where the drag started. */}
-          <div ref={stick} aria-hidden="true" className="pointer-events-none absolute left-0 top-0 h-[72px] w-[72px] rounded-full border-2 border-chalk/30 bg-chalk/5 opacity-0 transition-opacity">
-            <div ref={knob} className="absolute left-1/2 top-1/2 -ml-[18px] -mt-[18px] h-9 w-9 rounded-full bg-amber/80 shadow-glow-sm" />
-          </div>
-
-          {touch && live && (
-            <>
-              <div className="absolute bottom-[max(18px,env(safe-area-inset-bottom))] right-4 flex items-end gap-3">
-                <button
-                  type="button"
-                  onPointerDown={(e) => {
-                    e.stopPropagation();
-                    input.current.turbo = true;
-                  }}
-                  onPointerUp={() => (input.current.turbo = false)}
-                  onPointerLeave={() => (input.current.turbo = false)}
-                  onPointerCancel={() => (input.current.turbo = false)}
-                  className="h-16 w-16 rounded-full border-2 border-lime/70 bg-ink/70 font-narrow text-xs font-bold uppercase tracking-[0.14em] text-lime backdrop-blur-sm active:bg-lime active:text-ink"
-                >
-                  Turbo
-                </button>
-                <button
-                  type="button"
-                  onPointerDown={(e) => {
-                    e.stopPropagation();
-                    input.current.juke = true;
-                  }}
-                  className="h-20 w-20 rounded-full bg-amber font-display text-xl uppercase tracking-[0.04em] text-ink shadow-glow active:scale-95 active:bg-flood"
-                >
-                  Juke
-                </button>
-              </div>
-              <div className="pointer-events-none absolute bottom-[max(26px,env(safe-area-inset-bottom))] left-4 font-narrow text-[11px] font-bold uppercase tracking-[0.18em] text-chalk/45">
-                ← drag to steer →
-              </div>
-            </>
+          {live && (
+            <div className="pointer-events-none absolute bottom-[max(10px,env(safe-area-inset-bottom))] left-0 right-0 text-center font-narrow text-[11px] font-bold uppercase tracking-[0.18em] text-chalk/50">
+              {touch ? "Drag back · let go to shoot" : "Drag back and let go · or ↑↓ ←→ and Space"}
+            </div>
           )}
 
           {screen !== "playing" && (
@@ -330,14 +289,15 @@ export default function KickReturn({ view, setView }: { view: GameView; setView:
               <div className="flex min-h-full flex-col justify-end gap-4 p-4 sm:p-5">
                 {screen === "over" && last ? (
                   <div className="text-center">
-                    <div className="font-narrow text-xs font-bold uppercase tracking-[0.28em] text-chalk/75">{last.reason}</div>
+                    <div className={`font-narrow text-xs font-bold uppercase tracking-[0.28em] ${last.reason === "Buzzer beater!" ? "text-red-hot" : "text-chalk/75"}`}>{last.reason}</div>
                     <div className="led-text mt-1 font-display text-[64px] leading-none tracking-[0.02em]">
-                      {last.yards}
-                      <span className="ml-2 text-2xl text-chalk/70 [text-shadow:none]">yds</span>
+                      {last.score}
+                      <span className="ml-2 text-2xl text-chalk/70 [text-shadow:none]">pts</span>
                     </div>
-                    <div className="mt-3 flex justify-center gap-2">
+                    <div className="mt-3 flex flex-wrap justify-center gap-2">
                       {[
-                        ["Touchdowns", String(last.tds)],
+                        ["Makes", `${last.makes}/${last.shots}`],
+                        ["Best streak", String(last.streak)],
                         ["Best", String(best)],
                       ].map(([k, v]) => (
                         <span key={k} className="rounded-md border border-chalk/15 bg-ink/80 px-3 py-1.5 font-narrow text-xs font-bold uppercase tracking-[0.16em]">
@@ -351,11 +311,11 @@ export default function KickReturn({ view, setView }: { view: GameView; setView:
                   </div>
                 ) : (
                   <div className="flex items-end gap-4">
-                    <canvas ref={preview} width={240} height={360} className="h-[138px] w-[92px] shrink-0 drop-shadow-[0_12px_18px_rgba(0,0,0,0.6)]" />
+                    <TeamBadge c={team} size={92} />
                     <div className="min-w-0 pb-1">
                       <div className="font-narrow text-[11px] font-bold uppercase tracking-[0.3em] text-amber">Signature game</div>
-                      <div className="flood-text font-display text-[42px] uppercase leading-[0.9] tracking-[0.02em]">Kick Return</div>
-                      <p className="mt-1.5 text-sm text-chalk/80">Field the kick, follow your blockers, find a seam and take it the distance.</p>
+                      <div className="flood-text font-display text-[42px] uppercase leading-[0.9] tracking-[0.02em]">Buzzer Beater</div>
+                      <p className="mt-1.5 text-sm text-chalk/80">Sixty seconds on the clock. Every shot from a new spot. Stack swishes, get hot, and beat the buzzer.</p>
                     </div>
                   </div>
                 )}
@@ -381,7 +341,7 @@ export default function KickReturn({ view, setView }: { view: GameView; setView:
                         }`}
                       >
                         <TeamBadge c={t} size={26} />
-                        <span className="w-full truncate text-center font-narrow text-[10.5px] font-bold uppercase tracking-[0.02em]">{t.nickname}</span>
+                        <span className="w-full truncate text-center font-narrow text-[10.5px] font-bold uppercase tracking-[0.02em]">{t.school}</span>
                       </button>
                     ))}
                   </div>
@@ -392,27 +352,28 @@ export default function KickReturn({ view, setView }: { view: GameView; setView:
                   onClick={start}
                   className="w-full rounded-xl bg-amber py-4 font-display text-2xl uppercase tracking-[0.06em] text-ink shadow-glow transition hover:bg-flood active:scale-[0.99]"
                 >
-                  {screen === "over" ? "Run it back" : "Kick off"}
+                  {screen === "over" ? "Run it back" : "Tip off"}
                 </button>
 
                 <div className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 pb-[env(safe-area-inset-bottom)] font-narrow text-[11px] font-bold uppercase tracking-[0.14em] text-chalk/55">
                   {touch ? (
                     <>
-                      <span>Drag to steer</span>
-                      <span>Hold Turbo to sprint</span>
-                      <span>Tap Juke to make a man miss</span>
+                      <span>Drag back to aim</span>
+                      <span>Let go to shoot</span>
+                      <span>Swish for +1</span>
                     </>
                   ) : (
                     <>
                       <span>
+                        <Kbd>↑</Kbd>
+                        <Kbd>↓</Kbd> angle
+                      </span>
+                      <span>
                         <Kbd>←</Kbd>
-                        <Kbd>→</Kbd> steer
+                        <Kbd>→</Kbd> power
                       </span>
                       <span>
-                        <Kbd>↑</Kbd> turbo
-                      </span>
-                      <span>
-                        <Kbd>Space</Kbd> juke
+                        <Kbd>Space</Kbd> shoot
                       </span>
                       <span>
                         <Kbd>Esc</Kbd> minimize
@@ -435,7 +396,7 @@ export default function KickReturn({ view, setView }: { view: GameView; setView:
           )}
         </div>
         <div className="sr-only" aria-live="polite">
-          {screen === "over" && last ? `${last.reason}. ${last.yards} yards, best ${best}.` : ""}
+          {screen === "over" && last ? `${last.reason}. ${last.score} points, ${last.makes} of ${last.shots}, best ${best}.` : ""}
         </div>
       </div>
     </>

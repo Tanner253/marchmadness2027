@@ -62,8 +62,8 @@ export default function EngineSteps() {
         >
           <div className="relative grid min-h-[300px] overflow-hidden md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]" role="tabpanel" id="engine-panel" aria-labelledby={`engine-tab-${step}`}>
             <div className="scanlines pointer-events-none absolute inset-0" aria-hidden="true" />
-            <div className="turf relative flex items-center justify-center border-b border-chalk/10 p-6 md:border-b-0 md:border-r">
-              <div aria-hidden="true" className="yardlines absolute inset-0 opacity-60" />
+            <div className="court relative flex items-center justify-center border-b border-chalk/10 p-6 md:border-b-0 md:border-r">
+              <div aria-hidden="true" className="courtlines absolute inset-0 opacity-60" />
               <Illustration step={step} color={color} />
             </div>
             <div key={step} className="relative animate-rise p-6 sm:p-8">

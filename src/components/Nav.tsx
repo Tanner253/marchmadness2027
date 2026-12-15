@@ -6,11 +6,11 @@ import { SITE } from "@/config/site";
 import Badge from "./Badge";
 import BuyButton from "./BuyButton";
 import { useGame } from "./game/GameProvider";
-import { IconBallot, IconCoin, IconFlag, IconFootball, IconHome, IconJersey, IconUsers, SOCIAL_ICONS } from "./icons";
+import { IconBallot, IconBasketball, IconCoin, IconFlag, IconHome, IconJersey, IconUsers, SOCIAL_ICONS } from "./icons";
 
 export const LINKS = [
   { href: "/", label: "Home", short: "Home", Icon: IconHome },
-  { href: "/superbowl/", label: `$${SITE.ticker}`, short: `$${SITE.ticker}`, Icon: IconCoin },
+  { href: "/madness/", label: `$${SITE.ticker}`, short: `$${SITE.ticker}`, Icon: IconCoin },
   { href: "/teams/", label: "Teams", short: "Teams", Icon: IconUsers },
   { href: "/players/", label: "Players", short: "Players", Icon: IconJersey },
   { href: "/road/", label: "The Road", short: "Road", Icon: IconFlag },
@@ -19,7 +19,7 @@ export const LINKS = [
 
 const norm = (p: string) => p.replace(/\/+$/, "") || "/";
 
-// Opens the kick-return game. It floats over the page and stays open across navigation.
+// Opens the Buzzer Beater game. It floats over the page and stays open across navigation.
 function PlayButton({ compact = false }: { compact?: boolean }) {
   const { view, toggle } = useGame();
   const open = view === "open";
@@ -28,13 +28,13 @@ function PlayButton({ compact = false }: { compact?: boolean }) {
       type="button"
       onClick={toggle}
       aria-pressed={open}
-      aria-label={compact ? "Play Kick Return" : undefined}
+      aria-label={compact ? "Play Buzzer Beater" : undefined}
       className={`flex items-center gap-2 rounded-md border px-3 py-2 font-narrow text-[14px] font-bold uppercase tracking-[0.14em] transition ${
         open ? "border-amber bg-amber text-ink shadow-glow-sm" : "border-amber/50 text-amber hover:bg-amber hover:text-ink"
       }`}
     >
-      <IconFootball className="text-[18px]" />
-      {!compact && <span>Kick Return</span>}
+      <IconBasketball className="text-[18px]" />
+      {!compact && <span>Buzzer Beater</span>}
     </button>
   );
 }
@@ -47,9 +47,9 @@ export default function Nav() {
       <header className="sticky top-0 z-40 h-[68px] border-b border-amber/40 bg-ink/90 backdrop-blur-md">
         <div className="mx-auto flex h-full max-w-7xl items-center gap-4 px-4 sm:px-6">
           <Link href="/" className="flex shrink-0 items-center gap-2.5">
-            <Badge size={46} className="drop-shadow-[0_0_12px_rgba(255,194,61,0.35)]" />
+            <Badge size={46} className="drop-shadow-[0_0_12px_rgba(255,166,43,0.35)]" />
             <span className="font-display text-[19px] uppercase leading-[0.95] tracking-[0.02em] sm:text-[21px]">
-              Super Bowl
+              March Madness
               <br />
               <span className="text-amber">2027</span>
             </span>

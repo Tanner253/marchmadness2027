@@ -15,8 +15,8 @@ export default function ConferencesSection() {
 
   return (
     <Wrap className="pt-16">
-      <SectionTitle kicker="Pick a side" title="The Conferences" />
-      <div className="grid gap-5 sm:grid-cols-2">
+      <SectionTitle kicker="Pick a conference" title="The Conferences" />
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {GROUP_COINS.map((c) => {
           const p = CONFERENCES[c.conference];
           const mint = mints.groups[c.id] ?? "";
@@ -34,7 +34,7 @@ export default function ConferencesSection() {
                   <img src={img} alt="" referrerPolicy="no-referrer" className="relative h-14 w-14 shrink-0 rounded-md border-2 border-chalk/40 object-cover" />
                 )}
                 <div className="relative min-w-0">
-                  <div className="font-display text-[clamp(34px,4vw,48px)] uppercase leading-[0.9]">{c.name}</div>
+                  <div className="font-display text-[clamp(32px,3.4vw,44px)] uppercase leading-[0.9]">{c.name}</div>
                   <div className="mt-1 font-narrow text-sm font-bold uppercase tracking-[0.16em] opacity-85">{p.name}</div>
                   <span className="mt-2 inline-block rounded-sm bg-ink px-1.5 py-0.5 font-narrow text-[11px] font-bold uppercase tracking-[0.14em] text-amber">
                     ${c.ticker}

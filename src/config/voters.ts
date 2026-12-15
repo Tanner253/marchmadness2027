@@ -2,7 +2,7 @@
   Fan Card: a read-only leaderboard of every wallet on the 2027 roster.
 
   The claim process publishes these files under VOTER_CARD.rosterUrl (default /data/roster/),
-  on the same cycle as the fee-engine stats, and stops updating them at the final whistle:
+  on the same cycle as the fee-engine stats, and stops updating them at the final buzzer:
 
   board-meta.json
     { "totalEntries": 9966, "pageCount": 200, "pageSize": 50 }
@@ -30,11 +30,11 @@ export const PAGE_SIZE = 50;
 
 // Low → high. Labels and blurbs can change freely; the JSON only carries the key.
 export const TIERS = [
-  { key: "VOTER", label: "Rookie", blurb: "Made the roster. Every wallet starts here.", pill: "text-chalk/60" },
-  { key: "VOLUNTEER", label: "Starter", blurb: "Showed up and kept holding.", pill: "text-chalk/80" },
-  { key: "ORGANIZER", label: "Pro Bowler", blurb: "Early and steady. Every week.", pill: "text-chalk" },
-  { key: "DELEGATE", label: "All-Pro", blurb: "Near the top of the roster.", pill: "text-amber" },
-  { key: "ELECTOR", label: "Hall of Famer", blurb: "The very top. Earliest and steadiest.", pill: "bg-amber px-1.5 text-ink" },
+  { key: "VOTER", label: "Walk-On", blurb: "Made the roster. Every wallet starts here.", pill: "text-chalk/60" },
+  { key: "VOLUNTEER", label: "Sixth Man", blurb: "Showed up and kept holding.", pill: "text-chalk/80" },
+  { key: "ORGANIZER", label: "Starter", blurb: "Early and steady. Every game.", pill: "text-chalk" },
+  { key: "DELEGATE", label: "All-American", blurb: "Near the top of the roster.", pill: "text-amber" },
+  { key: "ELECTOR", label: "Legend", blurb: "The very top. Earliest and steadiest.", pill: "bg-amber px-1.5 text-ink" },
 ] as const;
 
 export type TierKey = (typeof TIERS)[number]["key"];
@@ -54,30 +54,30 @@ type BadgeDef = {
 
 // Canonical order: the badge strip always shows these slots in this order.
 export const BADGES = [
-  { key: "REGISTERED", label: "Season Ticket", how: "made the roster", kind: "standing" },
-  { key: "STANDARD_BEARER", label: "Captain", how: "carried $superbowl", kind: "standing" },
+  { key: "REGISTERED", label: "Courtside", how: "made the roster", kind: "standing" },
+  { key: "STANDARD_BEARER", label: "Captain", how: "carried $madness", kind: "standing" },
   { key: "DIE_HARD", label: "Die-Hard", how: "held on after they were eliminated", kind: "standing" },
-  { key: "BIG_TENT", label: "Front Office", how: "five teams, one wallet", kind: "standing" },
+  { key: "BIG_TENT", label: "Bracketologist", how: "five teams, one wallet", kind: "standing" },
   {
     key: "NOMINEE",
-    label: "Conference Champ",
-    how: "held a conference champion when they were crowned",
+    label: "Final Four",
+    how: "held a Final Four team when the Final Four was set",
     kind: "result",
-    resolvesAt: "resolves Jan 31",
+    resolvesAt: "resolves Mar 28",
   },
   {
     key: "RUNNER_UP",
     label: "Runner-Up",
-    how: "held the runner-up at the final whistle",
+    how: "held the runner-up at the final buzzer",
     kind: "result",
-    resolvesAt: "resolves Feb 14",
+    resolvesAt: "resolves Apr 5",
   },
   {
     key: "PRESIDENT_ELECT",
     label: "Champion",
-    how: "held the champion at the final whistle",
+    how: "held the champion at the final buzzer",
     kind: "result",
-    resolvesAt: "resolves Feb 14",
+    resolvesAt: "resolves Apr 5",
   },
   { key: "MYSTERY", label: "?", how: "?", kind: "mystery" },
 ] as const satisfies readonly BadgeDef[];

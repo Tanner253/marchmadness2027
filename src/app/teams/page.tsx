@@ -7,7 +7,7 @@ const description = "Every team coin, ranked: market cap, 24h moves, volume and 
 export const metadata: Metadata = {
   title: "The Teams",
   description,
-  ...share("The Teams | Super Bowl 2027", description),
+  ...share("The Teams | March Madness 2027", description),
 };
 
 export default function TeamsPage() {

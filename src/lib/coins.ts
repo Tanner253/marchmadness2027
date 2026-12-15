@@ -13,7 +13,7 @@ export type Mints = {
   byId: Record<string, string>;
   // Team id → the launched coin's own ticker (shown instead of the config's).
   symbols: Record<string, string>;
-  // Group coin id (afc, nfc) → contract address.
+  // Group coin id (big12, sec, bigten, acc, bigeast) → contract address.
   groups: Record<string, string>;
   // Every other coin the wallet launched (player coins, paired to a team coin), oldest first.
   others: LaunchedCoin[];
@@ -26,7 +26,7 @@ const norm = (s: string) => s.replace(/[^a-z0-9]/gi, "").toUpperCase();
 const longest = (hits: { id: string; len: number }[]) => hits.sort((a, b) => b.len - a.len)[0]?.id ?? null;
 
 // Which team a launched coin is: the team's full name inside the coin's name first (tickers get
-// reused), else its ticker ($BILLS), else the team's ticker inside the coin's ticker ($GOBILLS).
+// reused), else its ticker ($DUKE), else the team's ticker inside the coin's ticker ($GODUKE).
 // Longest match wins.
 export function teamFor(coin: Pick<LaunchedCoin, "symbol" | "name">): string | null {
   const t = norm(coin.symbol);
@@ -38,7 +38,7 @@ export function teamFor(coin: Pick<LaunchedCoin, "symbol" | "name">): string | n
   return longest(TEAMS.filter((c) => t && t.includes(norm(c.ticker))).map((c) => ({ id: c.id, len: c.ticker.length })));
 }
 
-// The conference coins match on their exact ticker or name ("AFC", "NFC") only.
+// The conference coins match on their exact ticker or name ("BIG12", "Big East") only.
 const groupFor = (coin: Pick<LaunchedCoin, "symbol" | "name">) =>
   GROUP_COINS.find((g) => norm(coin.symbol) === norm(g.ticker) || norm(coin.name) === norm(g.name))?.id ?? null;
 

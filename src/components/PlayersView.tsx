@@ -25,7 +25,7 @@ export default function PlayersView() {
   return (
     <>
       <PageHero
-        variant="turf"
+        variant="court"
         kicker="Paired to their teams"
         title="The Players"
         titleClass="text-[clamp(48px,7vw,104px)]"
@@ -73,7 +73,7 @@ export default function PlayersView() {
   );
 }
 
-// Player → team → $SUPERBOWL, with a live example when there is one.
+// Player → team → $MADNESS, with a live example when there is one.
 function PairingChain({ example }: { example?: PlayerRow }) {
   const steps = [
     { k: "Player coin", v: example ? `$${example.ticker}` : "$PLAYER", note: "trades against" },

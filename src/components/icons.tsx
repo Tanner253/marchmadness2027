@@ -32,7 +32,7 @@ export const IconUsers = (p: P) => (
     <path d="M4 9h16" />
   </svg>
 );
-// The road to the Super Bowl: a bracket.
+// The road to the Final Four: a bracket.
 export const IconFlag = (p: P) => (
   <svg {...base} {...p}>
     <path d="M3 5h5v5H3zM3 14h5v5H3z" />
@@ -54,10 +54,11 @@ export const IconJersey = (p: P) => (
     <path d="M10 3a2 2 0 0 0 4 0" />
   </svg>
 );
-export const IconFootball = (p: P) => (
+export const IconBasketball = (p: P) => (
   <svg {...base} {...p}>
-    <path d="M4.5 19.5c-1.6-5 .4-11 5-13.8 2.6-1.6 6.4-2.2 10-1.2 1 3.6.4 7.4-1.2 10-2.8 4.6-8.8 6.6-13.8 5z" />
-    <path d="m9 15 6-6M10.5 10.5l3 3M12.5 8.5l3 3M8.5 12.5l3 3" />
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M12 3.5v17M3.5 12h17" />
+    <path d="M6.2 5.8c2 1.7 3 3.8 3 6.2s-1 4.5-3 6.2M17.8 5.8c-2 1.7-3 3.8-3 6.2s1 4.5 3 6.2" />
   </svg>
 );
 export const IconMinus = (p: P) => (

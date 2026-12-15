@@ -3,11 +3,11 @@ import { ANNOUNCEMENT } from "@/config/site";
 import BuyButton from "../BuyButton";
 import { Wrap } from "../ui";
 
-// Full-width "Buy $SUPERBOWL on pump.fun" band under the hero.
+// Full-width "Buy $MADNESS on pump.fun" band under the hero.
 export function BuyBand() {
   return (
-    <section className="turf relative border-b border-amber/30 py-10">
-      <div aria-hidden="true" className="yardlines absolute inset-0" />
+    <section className="court relative border-b border-amber/30 py-10">
+      <div aria-hidden="true" className="courtlines absolute inset-0" />
       <Wrap className="relative flex justify-center">
         <BuyButton size="hero" />
       </Wrap>
@@ -21,7 +21,7 @@ export function Announcement() {
   const { tag, title, text, ctas = [] } = ANNOUNCEMENT;
   return (
     <section className="relative overflow-hidden border-y border-ink bg-amber py-10 text-ink">
-      <div aria-hidden="true" className="endzone absolute inset-y-0 right-0 w-24 opacity-20 [mask-image:linear-gradient(90deg,transparent,#000)]" />
+      <div aria-hidden="true" className="stripes absolute inset-y-0 right-0 w-24 opacity-20 [mask-image:linear-gradient(90deg,transparent,#000)]" />
       <Wrap className="relative flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-3xl">
           <span className="inline-block rounded-sm bg-ink px-2 py-1 font-narrow text-xs font-bold uppercase tracking-[0.22em] text-amber">{tag}</span>

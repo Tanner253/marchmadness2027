@@ -1,11 +1,11 @@
-// Small shared building blocks for the stadium look. Use these instead of one-off styles.
+// Small shared building blocks for the arena look. Use these instead of one-off styles.
 
 // Page-width container used by every section.
 export function Wrap({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-7xl px-4 sm:px-6 ${className}`}>{children}</div>;
 }
 
-// Pylon: the little orange marker at an end-zone corner. Parent must be `relative`.
+// Corner tab: the little marker in a card's top corner, like a shot-clock light. Parent must be `relative`.
 export function Pylon({ color = "var(--color-amber)" }: { color?: string }) {
   return <span aria-hidden="true" className="pointer-events-none absolute right-0 top-0 h-3 w-3" style={{ background: color }} />;
 }
@@ -20,13 +20,13 @@ export function Label({ children, className = "" }: { children: React.ReactNode;
   return <div className={`font-narrow text-[11px] font-bold uppercase tracking-[0.28em] ${className}`}>{children}</div>;
 }
 
-// Scoreboard stat block. tone picks the fill: led (black board, amber numerals), turf, chalk, night.
+// Scoreboard stat block. tone picks the fill: led (black board, amber numerals), court, chalk, night.
 const TONES = {
   led: { box: "bg-ink text-chalk border-amber/40", value: "led-text", pylon: "var(--color-amber)" },
-  turf: { box: "turf text-chalk border-chalk/25", value: "flood-text", pylon: "var(--color-chalk)" },
+  court: { box: "court text-chalk border-chalk/25", value: "flood-text", pylon: "var(--color-chalk)" },
   chalk: { box: "bg-chalk text-ink border-chalk", value: "", pylon: "var(--color-amber-deep)" },
   night: { box: "panel text-chalk", value: "", pylon: "var(--color-amber)" },
-  red: { box: "bg-afc text-chalk border-afc-hot/50", value: "flood-text", pylon: "var(--color-chalk)" },
+  red: { box: "bg-big12 text-chalk border-big12-hot/50", value: "flood-text", pylon: "var(--color-chalk)" },
 } as const;
 
 export function StatBlock({

@@ -94,7 +94,7 @@ export default function MainToken() {
             />
           ) : (
             <div className="relative h-[300px] overflow-hidden sm:h-[380px]">
-              <div aria-hidden="true" className="turf absolute inset-0 opacity-40" />
+              <div aria-hidden="true" className="court absolute inset-0 opacity-40" />
               <svg aria-hidden="true" className="absolute inset-0 h-full w-full text-chalk/10" preserveAspectRatio="none" viewBox="0 0 400 200">
                 {[40, 80, 120, 160].map((y) => (
                   <line key={y} x1="0" x2="400" y1={y} y2={y} stroke="currentColor" strokeDasharray="4 6" />
@@ -146,8 +146,8 @@ export default function MainToken() {
         </p>
       </Wrap>
 
-      <section className="turf relative mt-16 border-y border-amber/30 py-10">
-        <div aria-hidden="true" className="yardlines absolute inset-0" />
+      <section className="court relative mt-16 border-y border-amber/30 py-10">
+        <div aria-hidden="true" className="courtlines absolute inset-0" />
         <Wrap className="relative flex justify-center">
           <BuyButton size="hero" />
         </Wrap>

@@ -4,7 +4,7 @@ import { SITE } from "@/config/site";
 import { fmtCompact, fmtNum, fmtUsd } from "@/lib/format";
 import { useMarket } from "@/lib/market-context";
 import { splitDuration, useNow } from "@/lib/useNow";
-import FieldGoalBackdrop from "../FieldGoalBackdrop";
+import CourtBackdrop from "../CourtBackdrop";
 import { StatBlock, Wrap } from "../ui";
 import Scoreboard from "./Scoreboard";
 
@@ -29,7 +29,7 @@ export default function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-amber/40 bg-ink">
       <div aria-hidden="true" className="absolute inset-0">
-        <FieldGoalBackdrop />
+        <CourtBackdrop />
         <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/45 to-ink/10" />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent" />
       </div>
@@ -40,7 +40,7 @@ export default function Hero() {
             <span className="hidden sm:inline"> · {SITE.venue}</span>
           </div>
           <h1 className="flood-text mt-2 font-display text-[clamp(40px,8vw,96px)] uppercase leading-[0.88]">
-            The season, <span className="whitespace-nowrap text-amber">on-chain.</span>
+            The madness, <span className="whitespace-nowrap text-amber">on-chain.</span>
           </h1>
         </div>
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-start">
@@ -55,16 +55,16 @@ export default function Hero() {
               valueClass={typeof burned === "string" && burned.length > 3 ? "text-[clamp(24px,3vw,32px)] uppercase" : undefined}
             />
             <StatBlock
-              tone="turf"
+              tone="court"
               label="Total ecosystem marketcap"
               value={ecoCap ?? <span className="skeleton inline-block h-10 w-40 align-middle">loading</span>}
               valueClass={ecoCap === "Pre-launch" ? "text-[clamp(24px,3vw,32px)] uppercase" : undefined}
             />
             <StatBlock
               tone="chalk"
-              label="Days to kickoff"
+              label="Days to the Final Four"
               value={days === null ? "—" : days}
-              sub={`${SITE.gameName} · Sun, Feb 14, 2027`}
+              sub={`${SITE.gameName} · Sat, Apr 3, 2027 · Detroit`}
               className="sm:col-span-2 lg:col-span-1"
             />
           </div>

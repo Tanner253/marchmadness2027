@@ -16,7 +16,7 @@ import { LiveDot } from "../ui";
 const PANELS = ["Next round", "Next burn", "Teams alive", "Up next"] as const;
 const ROTATE_MS = 9000;
 
-// The jumbotron: one LED scoreboard that cycles through the season's key numbers.
+// The video board: one LED scoreboard that cycles through the tournament's key numbers.
 export default function Scoreboard() {
   const [panel, setPanel] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -83,7 +83,7 @@ function PanelTitle({ children }: { children: React.ReactNode }) {
 function NextRound() {
   const now = useNow();
   const event = now === null ? null : nextDatedEvent(now);
-  const target = event?.date ? Date.parse(`${event.date}T00:00:00-05:00`) : Date.parse(SITE.gameDay);
+  const target = event?.date ? Date.parse(`${event.date}T00:00:00-04:00`) : Date.parse(SITE.gameDay);
   const d = now === null ? null : splitDuration(target - now);
   return (
     <>
@@ -97,7 +97,7 @@ function NextRound() {
         <FlipTile size="lg" value={d ? pad2(d.secs) : "—"} unit="Secs" />
       </div>
       <p className="mt-4 font-narrow text-base font-bold uppercase tracking-[0.18em] text-chalk/85">
-        {event ? `${event.title} · ${fmtDate(event.date!, true)}` : `${SITE.gameName} · Feb 14, 2027`}
+        {event ? `${event.title} · ${fmtDate(event.date!, true)}` : `${SITE.gameName} · Apr 3, 2027`}
       </p>
     </>
   );
@@ -138,7 +138,7 @@ function Remaining() {
       <div className="flex items-end gap-3">
         <span className="led-text font-display text-[clamp(60px,8vw,88px)] leading-[0.8]">{alive.length}</span>
         <PanelTitle>
-          Teams
+          Coin teams
           <br />
           still alive
         </PanelTitle>
@@ -147,11 +147,11 @@ function Remaining() {
         {alive.map((c) => (
           <li key={c.id} className="flex flex-col items-center gap-0.5">
             <TeamBadge c={c} size={34} />
-            <span className="max-w-full truncate font-narrow text-[10px] font-bold uppercase tracking-[0.06em] text-chalk/75">{c.nickname}</span>
+            <span className="max-w-full truncate font-narrow text-[10px] font-bold uppercase tracking-[0.06em] text-chalk/75">{c.abbr}</span>
           </li>
         ))}
       </ul>
-      <p className="mt-3 font-narrow text-sm font-bold uppercase tracking-[0.22em] text-red-hot">Win or go home</p>
+      <p className="mt-3 font-narrow text-sm font-bold uppercase tracking-[0.22em] text-red-hot">Survive and advance</p>
     </>
   );
 }

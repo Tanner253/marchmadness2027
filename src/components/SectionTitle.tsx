@@ -19,7 +19,7 @@ export default function SectionTitle({
         <h2 id={id} className="flood-text mt-2 font-display text-[clamp(32px,5vw,62px)] uppercase leading-[0.95] tracking-[0.01em]">
           {title}
         </h2>
-        <div aria-hidden="true" className="hashmarks mt-3 h-2 w-40 opacity-60" />
+        <div aria-hidden="true" className="ticks mt-3 h-2 w-40 opacity-60" />
       </div>
       {aside}
     </div>

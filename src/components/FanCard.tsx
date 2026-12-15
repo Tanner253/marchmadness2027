@@ -90,10 +90,10 @@ export default function FanCard() {
   return (
     <>
       <PageHero
-        variant="turf"
+        variant="court"
         kicker="Earlier and steadier ranks higher"
         title="2027 Fan Card"
-        subtitle="Every wallet holding the season gets a spot on the roster. Your tier can fall until the final whistle."
+        subtitle="Every wallet holding the tournament gets a spot on the roster. Your tier can fall until the final buzzer."
       >
         <div className="mt-6 flex flex-wrap gap-2">
           {[
@@ -113,7 +113,7 @@ export default function FanCard() {
           <div className="rounded-xl border border-dashed border-amber/60 bg-night-2 px-6 py-10 text-center">
             <div className="font-display text-[clamp(30px,4vw,48px)] uppercase leading-none tracking-[0.02em]">The roster opens when ${SITE.ticker} launches</div>
             <p className="mx-auto mt-3 max-w-xl text-chalk/70">
-              Hold ${SITE.ticker} or any team coin to make the roster. Ranks update with every fee cycle and freeze at the final whistle.
+              Hold ${SITE.ticker} or any team coin to make the roster. Ranks update with every fee cycle and freeze at the final buzzer.
             </p>
           </div>
         ) : (

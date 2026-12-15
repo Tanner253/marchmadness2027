@@ -2,7 +2,7 @@ import type { BadgeKey } from "@/config/voters";
 
 // Small shield-framed glyphs for the 8 Fan Card badges.
 const GLYPHS: Record<BadgeKey, React.ReactNode> = {
-  // Season Ticket.
+  // Courtside: a ticket.
   REGISTERED: (
     <>
       <path d="M5 8h14v2.5a1.5 1.5 0 0 0 0 3V16H5v-2.5a1.5 1.5 0 0 0 0-3z" />
@@ -22,14 +22,14 @@ const GLYPHS: Record<BadgeKey, React.ReactNode> = {
       <path d="M10 18v-6H8.5a1.5 1.5 0 0 1 0-3H10V5.5a1.5 1.5 0 0 1 3 0V9h2.5a1.5 1.5 0 0 1 1.5 1.5V18z" />
     </>
   ),
-  // Front Office: a play drawn on a clipboard.
+  // Bracketologist: a bracket.
   BIG_TENT: (
     <>
-      <rect x="6" y="5" width="12" height="14" rx="1.5" />
-      <path d="M9 9l2 2M11 9l-2 2M14 14.5a1.5 1.5 0 1 0 0 .01M10.5 12.5c1.5 0 2 1 2.5 2" />
+      <path d="M4 6h4v4H4M4 14h4v4H4M8 8h3v8H8M11 12h3" />
+      <path d="M20 6h-4v4h4M20 14h-4v4h4M16 8h-2v8h2" />
     </>
   ),
-  // Conference Champ: a pennant.
+  // Final Four: a pennant.
   NOMINEE: (
     <>
       <path d="M7 19V5" />
@@ -43,12 +43,12 @@ const GLYPHS: Record<BadgeKey, React.ReactNode> = {
       <path d="M9.5 10.5 8 5h3l1 3 1-3h3l-1.5 5.5" />
     </>
   ),
-  // Champion: a ring.
+  // Champion: the net, cut down.
   PRESIDENT_ELECT: (
     <>
-      <ellipse cx="12" cy="14.5" rx="5" ry="4" />
-      <path d="M9 10.5 10 6h4l1 4.5" />
-      <path d="M10.5 8h3" />
+      <path d="M5 6h14" />
+      <path d="M6.5 6 9 18h6l2.5-12" />
+      <path d="M9.5 6l3 6-2 6M14.5 6l-3 6 2 6M7.5 11h9" />
     </>
   ),
   MYSTERY: <path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.1" />,

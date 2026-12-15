@@ -6,12 +6,12 @@ import { SITE } from "@/config/site";
 export const metadata: Metadata = { title: "Data & credits" };
 
 const ROWS: { what: string; who: string; href?: string }[] = [
-  { what: "Title odds and conference odds", who: "Polymarket, “Pro Football: 2027 Champion” market", href: SITE.polymarketEvent },
-  { what: "Coin prices, market caps and volume", who: "DexScreener public API, with Jupiter for coins quoted in $SUPERBOWL", href: "https://dexscreener.com" },
+  { what: "Title odds and conference odds", who: "Polymarket, “2027 Men's College Basketball National Champion” market", href: SITE.polymarketEvent },
+  { what: "Coin prices, market caps and volume", who: "DexScreener public API, with Jupiter for coins quoted in $MADNESS", href: "https://dexscreener.com" },
   { what: "Burned total", who: "Read straight from the Solana chain", href: "https://solscan.io" },
   { what: "Fee-engine totals and holder counts", who: "Published by the project's crank after every cycle" },
   { what: "Fonts", who: "Anton, Barlow Condensed, Inter and JetBrains Mono, under the SIL Open Font License", href: "https://fonts.google.com" },
-  { what: "Team cards, badges, the field-goal background and the kick-return game", who: "Drawn and written for this site; no team or league artwork is used" },
+  { what: "Team cards, badges, the court background and the Buzzer Beater game", who: "Drawn and written for this site; no team, school, conference or NCAA artwork is used" },
 ];
 
 export default function CreditsPage() {
@@ -19,7 +19,7 @@ export default function CreditsPage() {
     <>
       <PageHero
         title="Data & credits"
-        subtitle={`Where every live number on ${SITE.name} comes from. Team names identify the teams the coins are about; this site is not affiliated with the NFL, any team or any player.`}
+        subtitle={`Where every live number on ${SITE.name} comes from. Team names identify the teams the coins are about; this site is not affiliated with the NCAA, any conference, any school or team, or any player.`}
       />
       <Wrap className="pt-12">
         <ul className="panel divide-y divide-chalk/10 overflow-hidden rounded-xl">

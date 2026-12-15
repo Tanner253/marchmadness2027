@@ -1,16 +1,19 @@
 import { stageLabel, type StageId } from "./race";
 
-export type Conference = "AFC" | "NFC";
+// The five conferences with a coin. Teams outside them (OTHER_TEAMS only) count as "OTHER".
+export type Conference = "BIG12" | "SEC" | "BIGTEN" | "ACC" | "BIGEAST";
+export type Region = "East" | "West" | "South" | "Midwest";
 
-// running: still alive. out: eliminated (set outAt to the round they lost). nominee: conference
-// champion. winner: champion.
+// running: still alive. out: eliminated (set outAt to the round they lost). nominee: finalist (won
+// a Final Four game). winner: national champion.
 export type Status = "running" | "out" | "nominee" | "winner";
 
 export type Team = {
   id: string;
   // Full team name, exactly as the coin is named on pump.fun.
   name: string;
-  city: string;
+  // The school, as fans say it ("Duke"): shown wherever space is short.
+  school: string;
   nickname: string;
   // Short scoreboard code, shown on the team badge.
   abbr: string;
@@ -20,9 +23,12 @@ export type Team = {
   mint: string;
   status: Status;
   outAt?: StageId;
-  // Date they were eliminated (ISO, e.g. "2027-01-17"), shown in the calendar.
+  // Date they were eliminated (ISO, e.g. "2027-03-20"), shown in the calendar.
   outDate?: string;
-  // Market id on Polymarket's "Pro Football: 2027 Champion" event, for live odds.
+  // Filled in on Selection Sunday (Mar 14, 2027) for teams in the field.
+  seed?: number;
+  region?: Region;
+  // Market id on Polymarket's "2027 Men's College Basketball National Champion" event, for live odds.
   polymarketId?: string;
   // Team colors for cards and badges: fill, stripe, and readable text on the fill.
   color: string;
@@ -30,55 +36,76 @@ export type Team = {
   on: string;
 };
 
-// color = conference fill; on = readable text color on that fill.
+// color = conference fill; on = readable text color on that fill; text = the conference's colour as
+// text on the dark page. Our own palette, not the leagues' branding.
 export const CONFERENCES: Record<Conference, { name: string; short: string; color: string; on: string; text: string }> = {
-  AFC: { name: "American Football Conference", short: "AFC", color: "var(--color-afc)", on: "var(--color-chalk)", text: "var(--color-afc-hot)" },
-  NFC: { name: "National Football Conference", short: "NFC", color: "var(--color-nfc)", on: "var(--color-chalk)", text: "var(--color-nfc-hot)" },
+  BIG12: { name: "Big 12 Conference", short: "Big 12", color: "var(--color-big12)", on: "var(--color-chalk)", text: "var(--color-big12-hot)" },
+  SEC: { name: "Southeastern Conference", short: "SEC", color: "var(--color-sec)", on: "var(--color-ink)", text: "var(--color-sec-hot)" },
+  BIGTEN: { name: "Big Ten Conference", short: "Big Ten", color: "var(--color-bigten)", on: "var(--color-chalk)", text: "var(--color-bigten-hot)" },
+  ACC: { name: "Atlantic Coast Conference", short: "ACC", color: "var(--color-acc)", on: "var(--color-ink)", text: "var(--color-acc-hot)" },
+  BIGEAST: { name: "Big East Conference", short: "Big East", color: "var(--color-bigeast)", on: "var(--color-chalk)", text: "var(--color-bigeast-hot)" },
 };
 
-const CHALK = "#f4f7f2";
-const INK = "#050b14";
+// Display order: the conferences side by side, everywhere they appear.
+export const CONFERENCE_ORDER: Conference[] = ["BIG12", "SEC", "BIGTEN", "ACC", "BIGEAST"];
 
-// Roster: the 16 teams with the best odds on Polymarket's title market (Nov 3, 2026), ordered by
-// those odds, plus the Giants. Add a line here to launch another team later.
+const CHALK = "#f6f3ec";
+const INK = "#070b14";
+
+// Roster: the 16 teams with the best odds on Polymarket's 2027 men's title market (Dec 14, 2026),
+// ordered by those odds. Add a line here to launch another team later.
 export const TEAMS: Team[] = [
-  { id: "49ers", name: "San Francisco 49ers", city: "San Francisco", nickname: "49ers", abbr: "SF", ticker: "49ERS", conference: "NFC", mint: "", status: "running", polymarketId: "1357398", color: "#aa0000", stripe: "#b3995d", on: CHALK },
-  { id: "bills", name: "Buffalo Bills", city: "Buffalo", nickname: "Bills", abbr: "BUF", ticker: "BILLS", conference: "AFC", mint: "", status: "running", polymarketId: "1357374", color: "#00338d", stripe: "#c60c30", on: CHALK },
-  { id: "bears", name: "Chicago Bears", city: "Chicago", nickname: "Bears", abbr: "CHI", ticker: "BEARS", conference: "NFC", mint: "", status: "running", polymarketId: "1357376", color: "#0b162a", stripe: "#c83803", on: CHALK },
-  { id: "chiefs", name: "Kansas City Chiefs", city: "Kansas City", nickname: "Chiefs", abbr: "KC", ticker: "CHIEFS", conference: "AFC", mint: "", status: "running", polymarketId: "1357386", color: "#e31837", stripe: "#ffb81c", on: CHALK },
-  { id: "jaguars", name: "Jacksonville Jaguars", city: "Jacksonville", nickname: "Jaguars", abbr: "JAX", ticker: "JAGUARS", conference: "AFC", mint: "", status: "running", polymarketId: "1357385", color: "#006778", stripe: "#d7a22a", on: CHALK },
-  { id: "rams", name: "Los Angeles Rams", city: "Los Angeles", nickname: "Rams", abbr: "LAR", ticker: "RAMS", conference: "NFC", mint: "", status: "running", polymarketId: "1357389", color: "#003594", stripe: "#ffa300", on: CHALK },
-  { id: "seahawks", name: "Seattle Seahawks", city: "Seattle", nickname: "Seahawks", abbr: "SEA", ticker: "SEAHAWKS", conference: "NFC", mint: "", status: "running", polymarketId: "1357399", color: "#002244", stripe: "#69be28", on: CHALK },
-  { id: "bengals", name: "Cincinnati Bengals", city: "Cincinnati", nickname: "Bengals", abbr: "CIN", ticker: "BENGALS", conference: "AFC", mint: "", status: "running", polymarketId: "1357377", color: "#fb4f14", stripe: "#101010", on: INK },
-  { id: "broncos", name: "Denver Broncos", city: "Denver", nickname: "Broncos", abbr: "DEN", ticker: "BRONCOS", conference: "AFC", mint: "", status: "running", polymarketId: "1357380", color: "#fb4f14", stripe: "#002244", on: INK },
-  { id: "lions", name: "Detroit Lions", city: "Detroit", nickname: "Lions", abbr: "DET", ticker: "LIONS", conference: "NFC", mint: "", status: "running", polymarketId: "1357381", color: "#0076b6", stripe: "#b0b7bc", on: CHALK },
-  { id: "patriots", name: "New England Patriots", city: "New England", nickname: "Patriots", abbr: "NE", ticker: "PATRIOTS", conference: "AFC", mint: "", status: "running", polymarketId: "1357392", color: "#002244", stripe: "#c60c30", on: CHALK },
-  { id: "vikings", name: "Minnesota Vikings", city: "Minnesota", nickname: "Vikings", abbr: "MIN", ticker: "VIKINGS", conference: "NFC", mint: "", status: "running", polymarketId: "1357391", color: "#4f2683", stripe: "#ffc62f", on: CHALK },
-  { id: "packers", name: "Green Bay Packers", city: "Green Bay", nickname: "Packers", abbr: "GB", ticker: "PACKERS", conference: "NFC", mint: "", status: "running", polymarketId: "1357382", color: "#203731", stripe: "#ffb612", on: CHALK },
-  { id: "steelers", name: "Pittsburgh Steelers", city: "Pittsburgh", nickname: "Steelers", abbr: "PIT", ticker: "STEELERS", conference: "AFC", mint: "", status: "running", polymarketId: "1357397", color: "#101820", stripe: "#ffb612", on: CHALK },
-  { id: "cowboys", name: "Dallas Cowboys", city: "Dallas", nickname: "Cowboys", abbr: "DAL", ticker: "COWBOYS", conference: "NFC", mint: "", status: "running", polymarketId: "1357379", color: "#041e42", stripe: "#869397", on: CHALK },
-  { id: "texans", name: "Houston Texans", city: "Houston", nickname: "Texans", abbr: "HOU", ticker: "TEXANS", conference: "AFC", mint: "", status: "running", polymarketId: "1357383", color: "#03202f", stripe: "#a71930", on: CHALK },
-  // Added after launch: the 17th team, launched from the creator wallet on Nov 4, 2026.
-  { id: "giants", name: "New York Giants", city: "New York", nickname: "Giants", abbr: "NYG", ticker: "GIANTS", conference: "NFC", mint: "", status: "running", polymarketId: "1357394", color: "#0b2265", stripe: "#a71930", on: CHALK },
+  { id: "illinois", name: "Illinois Fighting Illini", school: "Illinois", nickname: "Fighting Illini", abbr: "ILL", ticker: "ILLINOIS", conference: "BIGTEN", mint: "", status: "running", polymarketId: "3958293", color: "#e84a27", stripe: "#13294b", on: INK },
+  { id: "houston", name: "Houston Cougars", school: "Houston", nickname: "Cougars", abbr: "HOU", ticker: "HOUSTON", conference: "BIG12", mint: "", status: "running", polymarketId: "3958302", color: "#c8102e", stripe: "#f6f3ec", on: CHALK },
+  { id: "duke", name: "Duke Blue Devils", school: "Duke", nickname: "Blue Devils", abbr: "DUKE", ticker: "DUKE", conference: "ACC", mint: "", status: "running", polymarketId: "3958292", color: "#00539b", stripe: "#f6f3ec", on: CHALK },
+  { id: "florida", name: "Florida Gators", school: "Florida", nickname: "Gators", abbr: "FLA", ticker: "FLORIDA", conference: "SEC", mint: "", status: "running", polymarketId: "3958291", color: "#0021a5", stripe: "#fa4616", on: CHALK },
+  { id: "uconn", name: "UConn Huskies", school: "UConn", nickname: "Huskies", abbr: "UC", ticker: "UCONN", conference: "BIGEAST", mint: "", status: "running", polymarketId: "3958294", color: "#000e2f", stripe: "#a2aaad", on: CHALK },
+  { id: "arizona", name: "Arizona Wildcats", school: "Arizona", nickname: "Wildcats", abbr: "ARIZ", ticker: "ARIZONA", conference: "BIG12", mint: "", status: "running", polymarketId: "3958296", color: "#cc0033", stripe: "#003366", on: CHALK },
+  { id: "vanderbilt", name: "Vanderbilt Commodores", school: "Vanderbilt", nickname: "Commodores", abbr: "VU", ticker: "VANDY", conference: "SEC", mint: "", status: "running", polymarketId: "3958313", color: "#1c1c1c", stripe: "#cfae70", on: CHALK },
+  { id: "texas", name: "Texas Longhorns", school: "Texas", nickname: "Longhorns", abbr: "TEX", ticker: "TEXAS", conference: "SEC", mint: "", status: "running", polymarketId: "3958299", color: "#bf5700", stripe: "#f6f3ec", on: CHALK },
+  { id: "kansas", name: "Kansas Jayhawks", school: "Kansas", nickname: "Jayhawks", abbr: "KU", ticker: "KANSAS", conference: "BIG12", mint: "", status: "running", polymarketId: "3958323", color: "#0051ba", stripe: "#e8000d", on: CHALK },
+  { id: "texas-tech", name: "Texas Tech Red Raiders", school: "Texas Tech", nickname: "Red Raiders", abbr: "TTU", ticker: "TEXASTECH", conference: "BIG12", mint: "", status: "running", polymarketId: "3958309", color: "#cc0000", stripe: "#101010", on: CHALK },
+  { id: "st-johns", name: "St. John's Red Storm", school: "St. John's", nickname: "Red Storm", abbr: "SJU", ticker: "STJOHNS", conference: "BIGEAST", mint: "", status: "running", polymarketId: "3958308", color: "#ba0c2f", stripe: "#f6f3ec", on: CHALK },
+  { id: "michigan-state", name: "Michigan State Spartans", school: "Michigan State", nickname: "Spartans", abbr: "MSU", ticker: "MSU", conference: "BIGTEN", mint: "", status: "running", polymarketId: "3958295", color: "#18453b", stripe: "#f6f3ec", on: CHALK },
+  { id: "virginia", name: "Virginia Cavaliers", school: "Virginia", nickname: "Cavaliers", abbr: "UVA", ticker: "VIRGINIA", conference: "ACC", mint: "", status: "running", polymarketId: "3958298", color: "#232d4b", stripe: "#f84c1e", on: CHALK },
+  { id: "west-virginia", name: "West Virginia Mountaineers", school: "West Virginia", nickname: "Mountaineers", abbr: "WVU", ticker: "WVU", conference: "BIG12", mint: "", status: "running", polymarketId: "3958324", color: "#002855", stripe: "#eaaa00", on: CHALK },
+  { id: "louisville", name: "Louisville Cardinals", school: "Louisville", nickname: "Cardinals", abbr: "LOU", ticker: "LOUISVILLE", conference: "ACC", mint: "", status: "running", polymarketId: "3958307", color: "#ad0000", stripe: "#101010", on: CHALK },
+  { id: "indiana", name: "Indiana Hoosiers", school: "Indiana", nickname: "Hoosiers", abbr: "IND", ticker: "INDIANA", conference: "BIGTEN", mint: "", status: "running", polymarketId: "3958320", color: "#990000", stripe: "#eeedeb", on: CHALK },
 ];
 
-// The other 15 teams get no coin, but their odds still count toward the AFC vs NFC bar.
-export const OTHER_TEAMS: { name: string; conference: Conference; polymarketId: string }[] = [
-  { name: "Atlanta Falcons", conference: "NFC", polymarketId: "1357372" },
-  { name: "Tampa Bay Buccaneers", conference: "NFC", polymarketId: "1357400" },
-  { name: "Carolina Panthers", conference: "NFC", polymarketId: "1357375" },
-  { name: "Baltimore Ravens", conference: "AFC", polymarketId: "1357373" },
-  { name: "Washington Commanders", conference: "NFC", polymarketId: "1357402" },
-  { name: "Cleveland Browns", conference: "AFC", polymarketId: "1357378" },
-  { name: "Philadelphia Eagles", conference: "NFC", polymarketId: "1357396" },
-  { name: "New Orleans Saints", conference: "NFC", polymarketId: "1357393" },
-  { name: "Las Vegas Raiders", conference: "AFC", polymarketId: "1357387" },
-  { name: "Tennessee Titans", conference: "AFC", polymarketId: "1357401" },
-  { name: "New York Jets", conference: "AFC", polymarketId: "1357395" },
-  { name: "Miami Dolphins", conference: "AFC", polymarketId: "1357390" },
-  { name: "Los Angeles Chargers", conference: "AFC", polymarketId: "1357388" },
-  { name: "Indianapolis Colts", conference: "AFC", polymarketId: "1357384" },
-  { name: "Arizona Cardinals", conference: "NFC", polymarketId: "1357371" },
+// Every other team on the title market gets no coin, but its odds still count toward the
+// conference race. "OTHER" = outside the five coin conferences. "Miami" on Polymarket is read as
+// Miami (FL), ACC.
+export const OTHER_TEAMS: { name: string; conference: Conference | "OTHER"; polymarketId: string }[] = [
+  { name: "Miami", conference: "ACC", polymarketId: "3958310" },
+  { name: "UCLA", conference: "BIGTEN", polymarketId: "3958311" },
+  { name: "Iowa State", conference: "BIG12", polymarketId: "3958312" },
+  { name: "Gonzaga", conference: "OTHER", polymarketId: "3958301" },
+  { name: "Iowa", conference: "BIGTEN", polymarketId: "3958332" },
+  { name: "Nebraska", conference: "BIGTEN", polymarketId: "3958322" },
+  { name: "BYU", conference: "BIG12", polymarketId: "3958305" },
+  { name: "USC", conference: "BIGTEN", polymarketId: "3958303" },
+  { name: "Kentucky", conference: "SEC", polymarketId: "3958306" },
+  { name: "Texas A&M", conference: "SEC", polymarketId: "3958338" },
+  { name: "Alabama", conference: "SEC", polymarketId: "3958314" },
+  { name: "Tennessee", conference: "SEC", polymarketId: "3958300" },
+  { name: "Arkansas", conference: "SEC", polymarketId: "3958304" },
+  { name: "Oklahoma State", conference: "BIG12", polymarketId: "3958334" },
+  { name: "TCU", conference: "BIG12", polymarketId: "3958318" },
+  { name: "Missouri", conference: "SEC", polymarketId: "3958316" },
+  { name: "Michigan", conference: "BIGTEN", polymarketId: "3958297" },
+  { name: "Creighton", conference: "BIGEAST", polymarketId: "3958340" },
+  { name: "North Carolina", conference: "ACC", polymarketId: "3958321" },
+  { name: "Georgia", conference: "SEC", polymarketId: "3958342" },
+  { name: "Ohio State", conference: "BIGTEN", polymarketId: "3958319" },
+  { name: "Providence", conference: "BIGEAST", polymarketId: "3958336" },
+  { name: "Wisconsin", conference: "BIGTEN", polymarketId: "3958327" },
+  { name: "VCU", conference: "OTHER", polymarketId: "3958329" },
+  { name: "Oregon", conference: "BIGTEN", polymarketId: "3958328" },
+  { name: "Oklahoma", conference: "SEC", polymarketId: "3958326" },
+  { name: "Saint Louis", conference: "OTHER", polymarketId: "3958325" },
+  { name: "Villanova", conference: "BIGEAST", polymarketId: "3958317" },
+  { name: "Purdue", conference: "BIGTEN", polymarketId: "3958315" },
 ];
 
 // Still alive in the hunt for the title.
@@ -91,7 +118,7 @@ export function statusLabel(t: Team) {
     case "out":
       return t.outAt ? `Out · ${stageLabel(t.outAt)}` : "Out";
     case "nominee":
-      return `${t.conference} Champion`;
+      return "Finalist";
     case "winner":
       return "Champion";
   }
@@ -101,3 +128,6 @@ export function statusLabel(t: Team) {
 export function statusTone(t: Team): "alive" | "out" | "gold" {
   return t.status === "out" ? "out" : t.status === "nominee" || t.status === "winner" ? "gold" : "alive";
 }
+
+// "1 · East" once the field is set, else "".
+export const seedLine = (t: Pick<Team, "seed" | "region">) => (t.seed ? `${t.seed} seed${t.region ? ` · ${t.region}` : ""}` : "");

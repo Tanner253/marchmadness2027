@@ -11,15 +11,15 @@ import { IconX } from "../icons";
 import TeamBadge from "../TeamBadge";
 import { PicksCelebration, Stub } from "./TicketStub";
 
-const DRAFT_KEY = "sb27-pickem-v1";
+const DRAFT_KEY = "mm27-pickem-v1";
 type Slot = keyof B;
 const SLOTS: { key: Slot; label: string }[] = [
-  { key: "A", label: "AFC champion" },
-  { key: "N", label: "NFC champion" },
-  { key: "W", label: "Super Bowl winner" },
+  { key: "F1", label: "Finalist" },
+  { key: "F2", label: "Finalist" },
+  { key: "W", label: "National champion" },
 ];
 
-// Pick'em: call both conference champions and the winner, share it, get scored as it plays out.
+// Pick'em: call both finalists and the champion, share it, get scored as it plays out.
 export default function Pickem() {
   const [ballot, setBallot] = useState<B>(EMPTY_BALLOT);
   const [shared, setShared] = useState<B | null>(null);
@@ -38,7 +38,7 @@ export default function Pickem() {
   const update = (next: B) => {
     const b = cleanBallot(next);
     // Celebrate the moment the picks become complete, not when saved ones load.
-    if (!(ballot.A && ballot.N && ballot.W) && b.A && b.N && b.W) setCelebrate(true);
+    if (!(ballot.F1 && ballot.F2 && ballot.W) && b.F1 && b.F2 && b.W) setCelebrate(true);
     setBallot(b);
     try {
       localStorage.setItem(DRAFT_KEY, JSON.stringify(b));
@@ -53,18 +53,18 @@ export default function Pickem() {
   };
 
   const shown = shared ?? ballot;
-  const complete = !!(shown.A && shown.N && shown.W);
+  const complete = !!(shown.F1 && shown.F2 && shown.W);
   const score = scoreBallot(shown);
   const champ = ballotTeam(shown.W);
   const link = typeof window === "undefined" ? "" : `${window.location.origin}/road/?view=pickem&b=${encodeBallot(shown)}`;
-  const tweet = champ ? `My call: the ${champ.name} win it all. Make yours on ${SITE.name} $${SITE.ticker}` : `Making my playoff picks on ${SITE.name} $${SITE.ticker}`;
+  const tweet = champ ? `My call: the ${champ.name} win it all. Make yours on ${SITE.name} $${SITE.ticker}` : `Making my Final Four picks on ${SITE.name} $${SITE.ticker}`;
 
   return (
     <div>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="flood-text font-display text-[clamp(34px,5vw,62px)] uppercase leading-none">Pick&apos;em</h2>
-          <p className="mt-2 max-w-xl text-chalk/75">Call the AFC champion, the NFC champion and the Super Bowl winner. Share your picks and watch them score as the playoffs play out.</p>
+          <p className="mt-2 max-w-xl text-chalk/75">Call the two teams in the national championship game and who wins it. Share your picks and watch them score as the tournament plays out.</p>
         </div>
         {shared && (
           <button type="button" onClick={makeOwn} className="rounded-md border border-chalk px-4 py-2 font-narrow font-bold uppercase tracking-[0.14em] hover:bg-chalk hover:text-ink">
@@ -91,8 +91,7 @@ export default function Pickem() {
       <div className="grid gap-4 md:grid-cols-3">
         {SLOTS.map((s) => {
           const c = ballotTeam(shown[s.key]);
-          const truth = score.truth[s.key];
-          const verdict = truth && c ? (truth === c.id ? "right" : "wrong") : null;
+          const verdict = score.verdict(s.key);
           return (
             <button
               key={s.key}
@@ -134,7 +133,7 @@ export default function Pickem() {
         <div className="rounded-lg border border-chalk/15 bg-night-2 px-4 py-3">
           <div className="font-narrow text-xs font-bold uppercase tracking-[0.24em] text-chalk/60">Picks vs reality</div>
           <div className="font-display text-2xl uppercase tracking-[0.02em]">{score.decided ? `${score.right}/${score.decided} calls right so far` : "Nothing decided yet"}</div>
-          <p className="mt-1 text-sm text-chalk/60">Calls are scored only once the season decides them: the conference champions on Jan 31, the winner on Feb 14, 2027.</p>
+          <p className="mt-1 text-sm text-chalk/60">Calls are scored only once the tournament decides them: the finalists at the Final Four on Apr 3, the champion on Apr 5, 2027.</p>
         </div>
         {complete && (
           <div className="flex flex-wrap gap-2">
@@ -194,9 +193,10 @@ function NativeShare({ text, url }: { text: string; url: string }) {
 function Picker({ slot, ballot, onClose, onPick }: { slot: Slot; ballot: B; onClose: () => void; onPick: (id: string) => void }) {
   const rows = useTeamRows();
   const panel = useRef<HTMLDivElement>(null);
-  const finalists = new Set([ballot.A, ballot.N].filter(Boolean));
+  const finalists = new Set([ballot.F1, ballot.F2].filter(Boolean));
+  const other = slot === "F1" ? ballot.F2 : slot === "F2" ? ballot.F1 : null;
   const options = rows
-    .filter((r) => (slot === "W" ? finalists.has(r.id) : r.conference === (slot === "A" ? "AFC" : "NFC")))
+    .filter((r) => (slot === "W" ? finalists.has(r.id) : r.id !== other))
     .sort((a, b) => Number(isAlive(b)) - Number(isAlive(a)) || (b.odds ?? -1) - (a.odds ?? -1));
 
   useEffect(() => {
@@ -227,7 +227,7 @@ function Picker({ slot, ballot, onClose, onPick }: { slot: Slot; ballot: B; onCl
             ✕
           </button>
         </div>
-        {slot === "W" && finalists.size < 2 && <p className="border-b border-chalk/10 px-4 py-2 text-sm text-amber">Pick both conference champions first, then choose between them.</p>}
+        {slot === "W" && finalists.size < 2 && <p className="border-b border-chalk/10 px-4 py-2 text-sm text-amber">Pick both finalists first, then choose between them.</p>}
         <ul className="overflow-y-auto p-2">
           {options.map((r) => (
             <li key={r.id}>
@@ -246,7 +246,7 @@ function Picker({ slot, ballot, onClose, onPick }: { slot: Slot; ballot: B; onCl
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-bold uppercase">{r.name}</span>
                   <span className="font-narrow text-xs font-bold uppercase tracking-[0.14em]" style={{ color: CONFERENCES[r.conference].text }}>
-                    {r.conference} · ${r.ticker}
+                    {CONFERENCES[r.conference].short} · ${r.ticker}
                     {!isAlive(r) && " · Out"}
                   </span>
                 </span>

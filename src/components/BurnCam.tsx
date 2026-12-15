@@ -7,7 +7,7 @@ import { useMarket } from "@/lib/market-context";
 import { pad2, useNow } from "@/lib/useNow";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
-// The jumbotron's burn cam: a live feed pointed at the burn counter, in LED numerals.
+// The video board's burn cam: a live feed pointed at the burn counter, in LED numerals.
 export default function BurnCam() {
   const { stats, loaded, statsFailed } = useMarket();
   const now = useNow();
@@ -29,7 +29,7 @@ export default function BurnCam() {
           <span className="flex items-center gap-1.5 text-red-hot">
             <span className="animate-blink">●</span> REC
           </span>
-          <span>Jumbotron · burn cam</span>
+          <span>Video board · burn cam</span>
           <span className="tabular-nums">{timecode}</span>
         </div>
 

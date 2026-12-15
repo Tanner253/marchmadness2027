@@ -107,7 +107,7 @@ export async function fetchMarkets(entries: { key: string; mint: string }[]) {
     }
   }
   // DexScreener has no USD numbers for coins quoted in another token (teams paired with
-  // $SUPERBOWL on the bonding curve); Jupiter prices those, so fill them from there.
+  // $MADNESS on the bonding curve); Jupiter prices those, so fill them from there.
   const unpriced = mints.filter((m) => !(out[byMint.get(m)!]?.priceUsd > 0));
   for (let i = 0; i < unpriced.length; i += JUP_BATCH) {
     try {

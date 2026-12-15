@@ -6,7 +6,7 @@ import { SITE } from "@/config/site";
 import { ENTERED_KEY } from "@/lib/splash";
 import Badge from "./Badge";
 
-const GATED = new Set(["/", "/superbowl", "/teams", "/road", "/fans"]);
+const GATED = new Set(["/", "/madness", "/teams", "/road", "/fans"]);
 
 export default function Splash() {
   const path = (usePathname() ?? "/").replace(/\/+$/, "") || "/";
@@ -55,17 +55,17 @@ export default function Splash() {
         <div className="absolute -left-1/4 -top-1/3 h-[80%] w-[70%] rounded-full bg-flood/15 blur-3xl" />
         <div className="absolute -right-1/4 -top-1/3 h-[80%] w-[70%] rounded-full bg-flood/15 blur-3xl" />
         <div className="absolute inset-x-0 bottom-0 h-1/2 [mask-image:linear-gradient(to_bottom,transparent_40%,#000_100%)] [perspective:500px]">
-          <div className="turf absolute inset-x-[-40%] bottom-[-30%] top-0 origin-bottom [transform:rotateX(64deg)]">
-            <div className="yardlines absolute inset-0" />
+          <div className="court absolute inset-x-[-40%] bottom-[-30%] top-0 origin-bottom [transform:rotateX(64deg)]">
+            <div className="courtlines absolute inset-0" />
           </div>
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_50%_100%,rgb(255_243_207/0.16),transparent_70%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_50%_100%,rgb(255_241_214/0.16),transparent_70%)]" />
         </div>
       </div>
 
       <div className="relative flex animate-rise flex-col items-center px-4 text-center">
-        <Badge size={136} className="drop-shadow-[0_0_40px_rgba(255,194,61,0.35)]" />
-        <div className="flood-text mt-6 font-display text-[clamp(52px,12vw,116px)] uppercase leading-[0.9] text-chalk">
-          Super Bowl
+        <Badge size={136} className="drop-shadow-[0_0_40px_rgba(255,166,43,0.35)]" />
+        <div className="flood-text mt-6 font-display text-[clamp(48px,11vw,112px)] uppercase leading-[0.9] text-chalk">
+          March Madness
           <br />
           <span className="text-amber">2027</span>
         </div>
@@ -76,7 +76,7 @@ export default function Splash() {
           onClick={enter}
           className="mt-10 rounded-md bg-amber px-8 py-4 font-narrow text-xl font-bold uppercase tracking-[0.18em] text-ink shadow-glow transition hover:-translate-y-0.5 hover:bg-flood active:translate-y-0.5"
         >
-          Enter the stadium →
+          Enter the arena →
         </button>
       </div>
     </div>

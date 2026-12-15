@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { isAlive, statusLabel } from "@/config/candidates";
+import { CONFERENCES, isAlive, statusLabel } from "@/config/candidates";
 import { pumpUrl } from "@/config/site";
 import { changeColor, fmtCompact, fmtDir, fmtOdds, fmtOddsDelta, fmtUsd, fmtUsdShort } from "@/lib/format";
 import type { TeamRow } from "@/lib/market-context";
 
-// A team's coin card in team colours: city and nickname set big, the scoreboard code as a
+// A team's coin card in team colours: nickname small and school set big, the scoreboard code as a
 // jersey-number watermark, and a stripe in the second colour. No logos.
 // Live coins show price + 24h and link to pump.fun. Before launch the headline number is the
 // Polymarket title odds and the card links to that market (or to the board, with fallback="board").
@@ -23,7 +23,7 @@ export default function TokenCard({
 }) {
   const m = r.market;
   const out = !isAlive(r);
-  const sub = r.status === "running" ? `${r.conference} · Alive` : statusLabel(r);
+  const sub = r.status === "running" ? `${CONFERENCES[r.conference].short} · Alive` : statusLabel(r);
 
   const body = (
     <>
@@ -41,8 +41,8 @@ export default function TokenCard({
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/45 to-transparent" />
         <div className="relative flex h-full flex-col justify-between p-4">
           <div className="max-w-[78%]">
-            <div className="font-narrow text-sm font-bold uppercase tracking-[0.22em] opacity-85">{r.city}</div>
-            <div className="font-display text-[clamp(30px,3.4vw,40px)] uppercase leading-[0.9] [text-shadow:0_2px_0_rgba(0,0,0,0.35)]">{r.nickname}</div>
+            <div className="font-narrow text-sm font-bold uppercase tracking-[0.22em] opacity-85">{r.nickname}</div>
+            <div className="font-display text-[clamp(28px,3.2vw,38px)] uppercase leading-[0.9] [text-shadow:0_2px_0_rgba(0,0,0,0.35)]">{r.school}</div>
             <div className="mt-2 flex flex-wrap gap-1.5 font-narrow text-[11px] font-bold uppercase tracking-[0.14em]">
               <span className="rounded-sm bg-ink px-1.5 py-0.5 text-amber">${r.ticker}</span>
               <span className="rounded-sm bg-ink/70 px-1.5 py-0.5 text-chalk">{sub}</span>

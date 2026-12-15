@@ -7,9 +7,9 @@ import { seeded } from "@/lib/market";
 import { useMarket, type BurnLanded } from "@/lib/market-context";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
-const COLORS = ["#ffc23d", "#f4f7f2", "#ff5a67", "#79a2ff", "#7cf07a"];
+const COLORS = ["#ffa62b", "#f6f3ec", "#ff6b74", "#7aa6ff", "#5fe3d2", "#f2b632"];
 const PIECES = (() => {
-  const r = seeded("touchdown");
+  const r = seeded("swish");
   return Array.from({ length: 46 }, (_, i) => {
     const angle = -Math.PI / 2 + (r() - 0.5) * Math.PI * 1.6;
     const dist = 140 + r() * 260;
@@ -27,8 +27,8 @@ const PIECES = (() => {
 
 const SHOW_MS = 4200;
 
-// Touchdown! When a burn lands while the page is open (the burned total went up between two
-// refreshes), the jumbotron banner drops in with confetti. Reduced motion: a still banner only.
+// Swish! When a burn lands while the page is open (the burned total went up between two
+// refreshes), the scoreboard banner drops in with confetti. Reduced motion: a still banner only.
 export default function BurnCelebration() {
   const { lastBurn } = useMarket();
   const reduced = useReducedMotion();
@@ -76,10 +76,10 @@ export default function BurnCelebration() {
       )}
       <div
         className="led relative overflow-hidden rounded-lg border-2 border-amber bg-ink px-6 py-4 text-center shadow-glow sm:px-10"
-        style={reduced ? undefined : { animation: leaving ? "td-out 0.35s ease-in both" : "td-in 0.6s cubic-bezier(.2,.9,.3,1.2) both" }}
+        style={reduced ? undefined : { animation: leaving ? "banner-out 0.35s ease-in both" : "banner-in 0.6s cubic-bezier(.2,.9,.3,1.2) both" }}
       >
         <div className="scanlines pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="led-text font-display text-[clamp(40px,8vw,76px)] uppercase leading-none tracking-[0.04em]">Touchdown!</div>
+        <div className="led-text font-display text-[clamp(40px,8vw,76px)] uppercase leading-none tracking-[0.04em]">Swish!</div>
         <div className="mt-1 font-narrow text-base font-bold uppercase tracking-[0.24em] text-chalk sm:text-lg">
           Burn landed · <span className="text-red-hot">{fmtCompact(shown.amount)}</span> ${SITE.ticker} gone for good
         </div>

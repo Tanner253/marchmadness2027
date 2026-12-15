@@ -173,12 +173,14 @@ export function useTeamRows(): TeamRow[] {
   );
 }
 
-// Each conference's chance that the champion comes from it: the sum of its 16 teams' title odds
-// on Polymarket, normalised so the two add up to 100%. null until loaded.
-export function useConferenceOdds(): Record<Conference, number | null> {
+// Each conference's chance that the champion comes from it: the sum of its teams' title odds on
+// Polymarket, normalised so the five plus the rest of the field add up to 100%. null until loaded.
+export type ConferenceOdds = Record<Conference | "OTHER", number> | null;
+
+export function useConferenceOdds(): ConferenceOdds {
   const { odds } = useMarket();
   return useMemo(() => {
-    const sum = { AFC: 0, NFC: 0 };
+    const sum: Record<Conference | "OTHER", number> = { BIG12: 0, SEC: 0, BIGTEN: 0, ACC: 0, BIGEAST: 0, OTHER: 0 };
     let seen = 0;
     for (const t of [...TEAMS, ...OTHER_TEAMS]) {
       const o = t.polymarketId ? odds[t.polymarketId] : undefined;
@@ -186,9 +188,9 @@ export function useConferenceOdds(): Record<Conference, number | null> {
       sum[t.conference] += o.p;
       seen++;
     }
-    const total = sum.AFC + sum.NFC;
-    if (!seen || !total) return { AFC: null, NFC: null };
-    return { AFC: sum.AFC / total, NFC: sum.NFC / total };
+    const total = Object.values(sum).reduce((a, b) => a + b, 0);
+    if (!seen || !total) return null;
+    return Object.fromEntries(Object.entries(sum).map(([k, v]) => [k, v / total])) as Record<Conference | "OTHER", number>;
   }, [odds]);
 }
 

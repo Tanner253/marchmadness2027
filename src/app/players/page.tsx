@@ -7,7 +7,7 @@ const description = "Every player coin, paired to its team's coin: market cap, 2
 export const metadata: Metadata = {
   title: "The Players",
   description,
-  ...share("The Players | Super Bowl 2027", description),
+  ...share("The Players | March Madness 2027", description),
 };
 
 export default function PlayersPage() {

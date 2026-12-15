@@ -1,6 +1,6 @@
 "use client";
 
-import { TEAMS, isAlive } from "@/config/candidates";
+import { CONFERENCES, CONFERENCE_ORDER, TEAMS, isAlive } from "@/config/candidates";
 import { nextDatedEvent } from "@/config/race";
 import { SITE } from "@/config/site";
 import { fmtOdds } from "@/lib/format";
@@ -17,16 +17,24 @@ export default function Ticker() {
   const now = useNow();
 
   const headlines: React.ReactNode[] = [];
-  if (conf.AFC !== null && conf.NFC !== null)
+  if (conf)
     headlines.push(
       <>
-        Title odds · <span className="text-afc-hot">AFC {fmtOdds(conf.AFC)}</span> · <span className="text-nfc-hot">NFC {fmtOdds(conf.NFC)}</span>
+        Title odds by conference
+        {[...CONFERENCE_ORDER]
+          .sort((a, b) => conf[b] - conf[a])
+          .map((c) => (
+            <span key={c} style={{ color: CONFERENCES[c].text }}>
+              {" "}
+              · {CONFERENCES[c].short} {fmtOdds(conf[c])}
+            </span>
+          ))}
       </>,
     );
-  headlines.push(<>{TEAMS.filter(isAlive).length} teams alive · win or go home</>);
+  headlines.push(<>{TEAMS.filter(isAlive).length} coin teams alive · survive and advance</>);
   if (now !== null) {
     const e = nextDatedEvent(now);
-    if (e?.date) headlines.push(<>{splitDuration(Date.parse(`${e.date}T00:00:00-05:00`) - now).days} days to {e.title}</>);
+    if (e?.date) headlines.push(<>{splitDuration(Date.parse(`${e.date}T00:00:00-04:00`) - now).days} days to {e.title}</>);
     const burn = nextCycleTarget(stats?.nextCycleAt, stats?.cycleIntervalMs ?? 300_000, now);
     headlines.push(burn === null ? <>${SITE.ticker} burns start at launch</> : <>Next ${SITE.ticker} burn in {Math.ceil((burn - now) / 60000)} min</>);
   }
@@ -44,12 +52,12 @@ export default function Ticker() {
 
   return (
     <div className="relative flex h-12 items-stretch overflow-hidden border-b border-chalk/10 bg-night-2 font-narrow text-[15px] font-bold uppercase tracking-[0.1em]">
-      <div className="relative z-10 flex shrink-0 items-center gap-2 bg-afc pl-4 pr-6 text-chalk [clip-path:polygon(0_0,100%_0,calc(100%-14px)_100%,0_100%)]">
+      <div className="relative z-10 flex shrink-0 items-center gap-2 bg-big12 pl-4 pr-6 text-chalk [clip-path:polygon(0_0,100%_0,calc(100%-14px)_100%,0_100%)]">
         <LiveDot color="var(--color-chalk)" />
         Live
       </div>
       <div className="relative z-10 -ml-3 hidden shrink-0 items-center bg-amber pl-5 pr-5 text-ink [clip-path:polygon(14px_0,100%_0,calc(100%-14px)_100%,0_100%)] md:flex">
-        Around the league
+        Around the bracket
       </div>
       <div className="group relative min-w-0 flex-1 overflow-hidden" aria-hidden="true">
         <div className="marquee flex h-full w-max items-center group-hover:[animation-play-state:paused]">
@@ -60,7 +68,7 @@ export default function Ticker() {
       <div className="relative z-10 hidden shrink-0 items-center gap-1 border-l border-chalk/10 bg-ink px-4 tabular-nums text-chalk sm:flex">
         {clock} <span className="text-amber">ET</span>
       </div>
-      <span className="sr-only">Live updates from the 2026 season and Polymarket title odds.</span>
+      <span className="sr-only">Live updates from the 2026–27 season and Polymarket title odds.</span>
     </div>
   );
 }

@@ -60,7 +60,7 @@ export default function Calendar() {
             { v: "all", l: "All" },
           ]}
         />
-        <span className="font-narrow text-xs font-bold uppercase tracking-[0.18em] text-chalk/55">Kickoff times are added as they're announced</span>
+        <span className="font-narrow text-xs font-bold uppercase tracking-[0.18em] text-chalk/55">Tip-off times are added as they're announced</span>
       </div>
 
       {now !== null && list.length === 0 ? (

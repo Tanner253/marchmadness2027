@@ -17,7 +17,7 @@ const narrow = Barlow_Condensed({ weight: ["500", "600", "700"], subsets: ["lati
 const inter = Inter({ subsets: ["latin"], variable: "--ff-inter" });
 const mono = JetBrains_Mono({ weight: ["500", "700"], subsets: ["latin"], variable: "--ff-mono" });
 
-const description = `The 2026 season on-chain. One memecoin per title contender, all feeding $${SITE.ticker} on the road to ${SITE.gameName}. Exclusively on pump.fun.`;
+const description = `The 2027 tournament on-chain. One memecoin per title contender, all feeding $${SITE.ticker} on the road to the ${SITE.gameName}. Exclusively on pump.fun.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   ...share(`${SITE.name} | $${SITE.ticker}`, description),
 };
 
-export const viewport: Viewport = { themeColor: "#04080f", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#070b14", colorScheme: "dark" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

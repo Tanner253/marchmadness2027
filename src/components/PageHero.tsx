@@ -1,10 +1,10 @@
 import { Wrap } from "./ui";
 
-// Full-bleed hero at the top of every page: a floodlit field at night. Shapes are decorative.
+// Full-bleed hero at the top of every page: a spotlit court in a dark arena. Shapes are decorative.
 const FIELDS = {
   night: "from-night-2 via-night to-ink",
-  turf: "from-turf-2 via-turf to-ink",
-  afc: "from-[#3a0a14] via-night to-ink",
+  court: "from-court-2 via-court to-ink",
+  red: "from-[#3a0a14] via-night to-ink",
 } as const;
 
 export default function PageHero({
@@ -27,15 +27,15 @@ export default function PageHero({
   return (
     <section className={`relative overflow-hidden border-b border-amber/40 bg-gradient-to-b ${FIELDS[variant]}`}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        {/* Floodlight banks and their glow. */}
+        {/* Spotlights and their glow. */}
         <div className="absolute -left-24 -top-32 h-[420px] w-[420px] rounded-full bg-flood/10 blur-3xl" />
         <div className="absolute -right-24 -top-32 h-[420px] w-[420px] rounded-full bg-flood/10 blur-3xl" />
-        {/* The field in perspective along the bottom edge. */}
+        {/* The court in perspective along the bottom edge. */}
         <div className="absolute inset-x-0 bottom-0 h-[52%] [mask-image:linear-gradient(to_bottom,transparent_45%,#000_100%)] [perspective:600px]">
-          <div className="turf absolute inset-x-[-30%] bottom-[-40%] top-0 origin-bottom [transform:rotateX(62deg)]">
-            <div className="yardlines absolute inset-0" />
+          <div className="court absolute inset-x-[-30%] bottom-[-40%] top-0 origin-bottom [transform:rotateX(62deg)]">
+            <div className="courtlines absolute inset-0" />
           </div>
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_50%_100%,rgb(255_243_207/0.14),transparent_70%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_50%_100%,rgb(255_241_214/0.14),transparent_70%)]" />
         </div>
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink/70 to-transparent" />
       </div>

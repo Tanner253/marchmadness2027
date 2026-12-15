@@ -33,12 +33,12 @@ export default function RoadView() {
   const chips = [
     ["Stage", STAGES[current].label],
     ["Alive", `${alive}/${TEAMS.length}`],
-    ["Super Bowl LXI", "Feb 14, 2027"],
+    ["Final Four", "Apr 3, 2027 · Detroit"],
   ];
 
   return (
     <>
-      <PageHero variant="afc" kicker="Road to the Super Bowl" title="The Road" subtitle={`${alive} left, one champion. Win or go home.`}>
+      <PageHero variant="red" kicker="Road to the Final Four" title="The Road" subtitle={`${alive} coin teams left, one champion. Survive and advance.`}>
         <div className="mt-6 flex flex-wrap gap-2">
           {chips.map(([k, v]) => (
             <span key={k} className="rounded-md border border-chalk/15 bg-ink/80 px-3 py-1.5 font-narrow text-sm font-bold uppercase tracking-[0.14em]">

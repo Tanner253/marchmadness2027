@@ -4,8 +4,8 @@ import { Pylon, Wrap } from "../ui";
 
 export default function Pairing() {
   return (
-    <section className="turf relative border-y border-amber/30 py-14 sm:py-20">
-      <div aria-hidden="true" className="yardlines absolute inset-0" />
+    <section className="court relative border-y border-amber/30 py-14 sm:py-20">
+      <div aria-hidden="true" className="courtlines absolute inset-0" />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-ink/50 via-transparent to-ink/60" />
       <Wrap className="relative">
         <SectionTitle kicker="Why it works" title={PAIRING.title} />

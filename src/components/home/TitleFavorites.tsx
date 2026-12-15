@@ -89,11 +89,11 @@ export default function TitleFavorites() {
                     <TeamBadge c={r} size={36} />
                     <span className="min-w-0">
                       <span className="block truncate font-bold uppercase">
-                        <span className="sm:hidden">{r.nickname}</span>
+                        <span className="sm:hidden">{r.school}</span>
                         <span className="hidden sm:inline">{r.name}</span>
                       </span>
                       <span className="block font-narrow text-xs font-bold uppercase tracking-[0.14em]" style={{ color: CONFERENCES[r.conference].text }}>
-                        {r.conference} · ${r.ticker}
+                        {CONFERENCES[r.conference].short} · ${r.ticker}
                       </span>
                     </span>
                   </span>

@@ -66,7 +66,7 @@ export default function TeamsView() {
   return (
     <>
       <PageHero
-        variant="turf"
+        variant="court"
         kicker={`${TEAMS.length} coins · one champion`}
         title="The Teams"
         titleClass="text-[clamp(48px,7vw,104px)]"
@@ -166,7 +166,7 @@ function Board({ rows, byMcap, ready }: { rows: Ranked[]; byMcap: boolean; ready
                 <TeamBadge c={r} size={34} square dim={false} />
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-bold uppercase leading-tight md:text-base" title={r.name}>
-                    <span className="md:hidden">{r.nickname}</span>
+                    <span className="md:hidden">{r.school}</span>
                     <span className="hidden md:inline">{r.name}</span>
                   </span>
                   <span className="block truncate font-narrow text-[11px] font-bold uppercase tracking-[0.12em]">

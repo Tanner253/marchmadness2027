@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero";
 
 export default function Error({ reset }: { error: Error; reset: () => void }) {
   return (
-    <PageHero variant="afc" kicker="Something broke" title="Fumble." subtitle="This page hit an error. Run the play again.">
+    <PageHero variant="red" kicker="Something broke" title="Turnover." subtitle="This page hit an error. Run the play again.">
       <button
         type="button"
         onClick={reset}
