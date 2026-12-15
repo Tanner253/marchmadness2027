@@ -9,7 +9,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { C, placeBadge, stadium, headline, label, render } = require("./render.js");
 
-const SITE = "https://www.superbowl2027.fun";
+const SITE = "https://www.marchmadness2027.fun";
 const OUT = path.join(__dirname, "out");
 
 const compact = (n) => Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 2 }).format(n).toUpperCase();
@@ -78,7 +78,7 @@ function caption(d) {
     "Every trade on every team coin pays a fee. Every 5 minutes the crank claims it and buys and burns $SUPERBOWL.",
     "",
     `🏈 ${d.coins} coins live · market cap ${d.mcap}`,
-    "superbowl2027.fun",
+    "marchmadness2027.fun",
   ].join("\n");
 }
 

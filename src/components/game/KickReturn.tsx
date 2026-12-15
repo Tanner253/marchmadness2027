@@ -10,8 +10,8 @@ import { newKickoff, runYards, step, type Input, type World } from "./engine";
 import type { GameView } from "./GameProvider";
 import { frames, kitFor } from "./sprites";
 
-const BEST_KEY = "sb27_kickreturn_best";
-const TEAM_KEY = "sb27_kickreturn_team";
+const BEST_KEY = "mm27_kickreturn_best";
+const TEAM_KEY = "mm27_kickreturn_team";
 
 type Screen = "ready" | "playing" | "over";
 

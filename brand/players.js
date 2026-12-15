@@ -11,7 +11,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { C, placeBadge, stadium, headline, label, render } = require("./render.js");
 
-const SITE = "https://www.superbowl2027.fun";
+const SITE = "https://www.marchmadness2027.fun";
 const OUT = path.join(__dirname, "out");
 const CONSTS = { CHALK: "#f4f7f2", INK: "#050b14" };
 
@@ -135,7 +135,7 @@ function caption(list) {
     "",
     "🔥 Fees from every coin are claimed every 5 minutes and burned.",
     "",
-    "superbowl2027.fun/players",
+    "marchmadness2027.fun/players",
   ].join("\n");
 }
 
