@@ -5,22 +5,24 @@ import Hero from "@/components/home/Hero";
 import Movers from "@/components/home/Movers";
 import Pairing from "@/components/home/Pairing";
 import Players from "@/components/home/Players";
+import TheField from "@/components/home/TheField";
 import Ticker from "@/components/home/Ticker";
 import TitleFavorites from "@/components/home/TitleFavorites";
 
 export default function Home() {
   return (
     <>
-      <Hero />
-      <BuyBand />
       <Ticker />
+      <Hero />
+      <TheField />
       <ConferenceBar />
       <EngineSteps />
+      <Movers />
       <Pairing />
       <Announcement />
-      <Movers />
       <Players />
       <TitleFavorites />
+      <BuyBand />
     </>
   );
 }

@@ -47,36 +47,33 @@ export default function Splash() {
       role="dialog"
       aria-modal="true"
       aria-label={`Welcome to ${SITE.name}`}
-      className={`fixed inset-0 z-50 flex items-center justify-center overflow-clip bg-ink transition-opacity duration-200 [html[data-entered]_&]:hidden ${
+      className={`fixed inset-0 z-50 flex items-center justify-center overflow-clip bg-paper bg-[linear-gradient(rgb(20_21_28/0.05)_1px,transparent_1px),linear-gradient(90deg,rgb(20_21_28/0.05)_1px,transparent_1px)] bg-[size:32px_32px] transition-opacity duration-200 [html[data-entered]_&]:hidden ${
         leaving ? "opacity-0" : "opacity-100"
       }`}
     >
       <div aria-hidden="true" className="absolute inset-0">
-        <div className="absolute -left-1/4 -top-1/3 h-[80%] w-[70%] rounded-full bg-flood/15 blur-3xl" />
-        <div className="absolute -right-1/4 -top-1/3 h-[80%] w-[70%] rounded-full bg-flood/15 blur-3xl" />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 [mask-image:linear-gradient(to_bottom,transparent_40%,#000_100%)] [perspective:500px]">
-          <div className="court absolute inset-x-[-40%] bottom-[-30%] top-0 origin-bottom [transform:rotateX(64deg)]">
-            <div className="courtlines absolute inset-0" />
-          </div>
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_50%_100%,rgb(255_241_214/0.16),transparent_70%)]" />
-        </div>
+        <div className="absolute -left-28 -top-28 h-[420px] w-[420px] rounded-full border-2 border-ink bg-volt" />
+        <div className="absolute -bottom-32 -right-24 h-[460px] w-[460px] rounded-full border-2 border-ink bg-hoop" />
+        <svg viewBox="0 0 400 300" className="absolute bottom-10 left-6 hidden w-[340px] text-ink/30 md:block" fill="none" stroke="currentColor" strokeWidth="3">
+          <path d="M0 30h80v60H0M80 60h70M0 150h80v60H0M80 180h70M150 60v120M150 120h90M0 270h80" />
+        </svg>
       </div>
 
       <div className="relative flex animate-rise flex-col items-center px-4 text-center">
-        <Badge size={136} className="drop-shadow-[0_0_40px_rgba(255,166,43,0.35)]" />
-        <div className="flood-text mt-6 font-display text-[clamp(48px,11vw,112px)] uppercase leading-[0.9] text-chalk">
+        <Badge size={128} className="-rotate-6 drop-shadow-[6px_6px_0_var(--color-ink)]" />
+        <div className="mt-7 font-display text-[clamp(56px,12vw,128px)] font-extrabold leading-[0.84] tracking-[-0.055em]">
           March Madness
           <br />
-          <span className="text-amber">2027</span>
+          <span className="hl">2027</span>
         </div>
-        <p className="mt-4 font-narrow text-sm font-bold uppercase tracking-[0.4em] text-chalk/90">Exclusively on pump.fun</p>
+        <p className="mt-5 font-hand text-2xl text-hoop-deep">exclusively on pump.fun</p>
         <button
           ref={button}
           type="button"
           onClick={enter}
-          className="mt-10 rounded-md bg-amber px-8 py-4 font-narrow text-xl font-bold uppercase tracking-[0.18em] text-ink shadow-glow transition hover:-translate-y-0.5 hover:bg-flood active:translate-y-0.5"
+          className="press mt-9 rounded-full border-2 border-ink bg-ink px-9 py-4 font-narrow text-2xl font-extrabold uppercase tracking-[0.04em] text-volt shadow-hard-lg"
         >
-          Enter the arena →
+          Enter the bracket →
         </button>
       </div>
     </div>

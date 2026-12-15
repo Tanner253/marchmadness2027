@@ -1,89 +1,62 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/config/site";
-import { fmtCompact, timeAgo } from "@/lib/format";
+import { fmtCompact, fmtNum, timeAgo } from "@/lib/format";
 import { useMarket } from "@/lib/market-context";
-import { pad2, useNow } from "@/lib/useNow";
-import { useReducedMotion } from "@/lib/useReducedMotion";
+import { useNow } from "@/lib/useNow";
 
-// The video board's burn cam: a live feed pointed at the burn counter, in LED numerals.
+// The burn meter: the live $MADNESS burn count, how much of the supply is gone, and when the last burn landed.
 export default function BurnCam() {
-  const { stats, loaded, statsFailed } = useMarket();
+  const { stats, loaded, statsFailed, mints } = useMarket();
   const now = useNow();
-  const timecode = useTimecode();
   const burned = stats?.totalBurned ?? 0;
   const live = !!stats && (stats.cycles > 0 || burned > 0);
   const pct = (burned / SITE.totalSupply) * 100;
 
   return (
-    <div className="led relative aspect-[16/10] w-full overflow-hidden rounded-xl border-2 border-chalk/20 bg-black shadow-glow">
-      <div className="absolute inset-0 origin-center animate-[crt-on_0.6s_ease-out_both]">
-        <div className="scanlines pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.75))]" aria-hidden="true" />
-        {(["left-3 top-3 border-l-2 border-t-2", "right-3 top-3 border-r-2 border-t-2", "bottom-3 left-3 border-b-2 border-l-2", "bottom-3 right-3 border-b-2 border-r-2"] as const).map((c) => (
-          <span key={c} aria-hidden="true" className={`absolute h-5 w-5 border-amber/70 ${c}`} />
-        ))}
+    <div className="ruled-dark relative w-full overflow-hidden rounded-3xl border-2 border-ink bg-ink text-card shadow-hard-lg lg:rotate-[0.8deg]">
+      <div className="flex items-center justify-between border-b-2 border-card/20 px-5 py-3">
+        <span className="flex items-center gap-2 font-narrow text-base font-bold uppercase tracking-[0.06em]">
+          <svg viewBox="0 0 24 24" className="h-5 w-5 text-hoop" fill="currentColor" aria-hidden="true">
+            <path d="M12 2c2 3.5 6 6 6 11a6 6 0 0 1-12 0c0-3 1.6-4.6 3-6.4.3 2.2 1.3 3.2 2.3 3.6C11 7 11.2 4.4 12 2z" />
+          </svg>
+          Burn meter
+        </span>
+        <span className={`rounded-full border-2 px-2 font-narrow text-[13px] font-bold uppercase tracking-[0.04em] ${live ? "border-volt text-volt" : "border-card/40 text-card/60"}`}>
+          {live ? (statsFailed ? "Last known" : "Live") : "Standby"}
+        </span>
+      </div>
 
-        <div className="absolute inset-x-6 top-5 flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-chalk/85 sm:text-xs">
-          <span className="flex items-center gap-1.5 text-red-hot">
-            <span className="animate-blink">●</span> REC
-          </span>
-          <span>Video board · burn cam</span>
-          <span className="tabular-nums">{timecode}</span>
-        </div>
-
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center" aria-live="polite">
-          {!loaded ? (
-            <span className="font-mono text-sm uppercase tracking-[0.3em] text-chalk/60">Tuning in…</span>
-          ) : live ? (
-            <>
-              <span className="led-text font-display text-[clamp(50px,8vw,92px)] leading-none tabular-nums">
-                {fmtCompact(burned)}
-              </span>
-              <span className="mt-1 font-narrow text-lg font-bold uppercase tracking-[0.22em] text-red-hot">${SITE.ticker} burned</span>
-              <span className="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-chalk/70">{pct.toFixed(2)}% supply burnt</span>
-              {statsFailed && <span className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-amber">Signal lost · last known value</span>}
-            </>
-          ) : (
-            <>
-              <span className="led-text animate-blink font-display text-[clamp(36px,6vw,60px)] leading-none tracking-[0.06em]">STANDBY</span>
-              <span className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-chalk/60">
-                {statsFailed ? "No signal" : "No signal · burns start at launch"}
-              </span>
-            </>
-          )}
-        </div>
-
-        <div className="absolute inset-x-6 bottom-5 flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-chalk/70 sm:text-xs">
-          <span>HD</span>
-          <span>{live && stats?.lastCycleAt && now !== null ? `Last burn ${timeAgo(stats.lastCycleAt, now)}` : "Cam 01"}</span>
-          <span>X1.0 · Auto</span>
-        </div>
+      <div className="px-5 pb-6 pt-5" aria-live="polite">
+        {!loaded ? (
+          <div className="skeleton h-20 w-3/4 !bg-ink-3" />
+        ) : live ? (
+          <>
+            <div className="font-display text-[clamp(56px,8vw,96px)] font-extrabold leading-[0.85] tracking-[-0.05em] text-volt tabular-nums">{fmtCompact(burned)}</div>
+            <div className="mt-2 font-narrow text-lg font-bold uppercase tracking-[0.06em]">${SITE.ticker} burned for good</div>
+            <div className="mt-5 h-5 overflow-hidden rounded-full border-2 border-card/70 bg-ink-2" role="img" aria-label={`${pct.toFixed(2)}% of the supply burned`}>
+              <div className="h-full rounded-full bg-hoop" style={{ width: `${Math.max(1.5, Math.min(100, pct))}%` }} />
+            </div>
+            <div className="mt-2 flex flex-wrap justify-between gap-2 font-mono text-[12px] text-card/70">
+              <span>{pct.toFixed(2)}% of supply</span>
+              <span>{fmtNum(burned)} tokens</span>
+              {stats?.lastCycleAt && now !== null && <span>last burn {timeAgo(stats.lastCycleAt, now)}</span>}
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="font-display text-[clamp(40px,6vw,64px)] font-extrabold leading-[0.9] tracking-[-0.045em]">
+              Burns start
+              <br />
+              <span className="text-volt">at launch.</span>
+            </div>
+            <div className="mt-5 h-5 overflow-hidden rounded-full border-2 border-card/50 bg-ink-2">
+              <div className="hatch h-full w-full opacity-60 [filter:invert(1)]" />
+            </div>
+            <div className="mt-2 font-mono text-[12px] text-card/60">{statsFailed && mints.any ? "No signal" : `0% of the ${fmtCompact(SITE.totalSupply)} supply burned so far`}</div>
+          </>
+        )}
       </div>
     </div>
   );
-}
-
-// HH:MM:SS:FF running at 30 fps since the page opened.
-function useTimecode() {
-  const reduced = useReducedMotion();
-  const [tc, setTc] = useState("00:00:00:00");
-  const start = useRef(0);
-  useEffect(() => {
-    if (reduced) return;
-    start.current = performance.now();
-    let raf = 0;
-    let last = "";
-    const tick = (t: number) => {
-      const frames = Math.floor(((t - start.current) / 1000) * 30);
-      const s = Math.floor(frames / 30);
-      const next = `${pad2(Math.floor(s / 3600))}:${pad2(Math.floor(s / 60) % 60)}:${pad2(s % 60)}:${pad2(frames % 30)}`;
-      if (next !== last) setTc((last = next));
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [reduced]);
-  return tc;
 }

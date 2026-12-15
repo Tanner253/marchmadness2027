@@ -1,27 +1,26 @@
 import { PAIRING } from "@/config/site";
 import SectionTitle from "../SectionTitle";
-import { Pylon, Wrap } from "../ui";
+import { Wrap } from "../ui";
+
+const FILLS = ["bg-hoop", "bg-card", "bg-volt", "bg-card", "bg-cobalt text-card", "bg-card"];
 
 export default function Pairing() {
   return (
-    <section className="court relative border-y border-amber/30 py-14 sm:py-20">
-      <div aria-hidden="true" className="courtlines absolute inset-0" />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-ink/50 via-transparent to-ink/60" />
-      <Wrap className="relative">
+    <section className="border-b-2 border-ink py-14 sm:py-20">
+      <Wrap>
         <SectionTitle kicker="Why it works" title={PAIRING.title} />
-        <p className="-mt-2 mb-8 max-w-2xl text-lg text-chalk/85">{PAIRING.intro}</p>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <p className="-mt-3 mb-9 max-w-2xl text-lg text-ink/75">{PAIRING.intro}</p>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PAIRING.points.map((p, i) => (
             <div
               key={p.title}
-              className={`relative overflow-hidden rounded-lg border p-5 ${
-                i === 0 ? "border-amber bg-amber text-ink shadow-glow sm:col-span-2" : "border-chalk/15 bg-ink/80 shadow-panel backdrop-blur-sm"
+              className={`relative overflow-hidden rounded-3xl border-2 border-ink p-5 shadow-hard ${FILLS[i % FILLS.length]} ${i === 0 ? "sm:col-span-2" : ""} ${
+                i % 2 ? "lg:rotate-[0.6deg]" : "lg:-rotate-[0.6deg]"
               }`}
             >
-              <Pylon color={i === 0 ? "var(--color-ink)" : "var(--color-amber)"} />
-              <div className={`font-display text-sm ${i === 0 ? "text-ink/70" : "text-amber"}`}>{String(i + 1).padStart(2, "0")}</div>
-              <h3 className="mt-1 font-display text-2xl uppercase tracking-[0.02em]">{p.title}</h3>
-              <p className={`mt-2 ${i === 0 ? "text-ink/85" : "text-chalk/85"}`}>{p.body}</p>
+              <div className="font-mono text-sm font-bold opacity-70">{String(i + 1).padStart(2, "0")}</div>
+              <h3 className="mt-1 font-display text-[26px] font-extrabold leading-tight tracking-[-0.03em]">{p.title}</h3>
+              <p className="mt-2 opacity-85">{p.body}</p>
             </div>
           ))}
         </div>

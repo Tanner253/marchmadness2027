@@ -30,11 +30,11 @@ export const PAGE_SIZE = 50;
 
 // Low → high. Labels and blurbs can change freely; the JSON only carries the key.
 export const TIERS = [
-  { key: "VOTER", label: "Walk-On", blurb: "Made the roster. Every wallet starts here.", pill: "text-chalk/60" },
-  { key: "VOLUNTEER", label: "Sixth Man", blurb: "Showed up and kept holding.", pill: "text-chalk/80" },
-  { key: "ORGANIZER", label: "Starter", blurb: "Early and steady. Every game.", pill: "text-chalk" },
-  { key: "DELEGATE", label: "All-American", blurb: "Near the top of the roster.", pill: "text-amber" },
-  { key: "ELECTOR", label: "Legend", blurb: "The very top. Earliest and steadiest.", pill: "bg-amber px-1.5 text-ink" },
+  { key: "VOTER", label: "Walk-On", blurb: "Made the roster. Every wallet starts here.", pill: "text-ink/55" },
+  { key: "VOLUNTEER", label: "Sixth Man", blurb: "Showed up and kept holding.", pill: "text-ink/75" },
+  { key: "ORGANIZER", label: "Starter", blurb: "Early and steady. Every game.", pill: "text-ink" },
+  { key: "DELEGATE", label: "All-American", blurb: "Near the top of the roster.", pill: "text-hoop-deep" },
+  { key: "ELECTOR", label: "Legend", blurb: "The very top. Earliest and steadiest.", pill: "rounded-full border-2 border-ink bg-volt px-2 text-ink" },
 ] as const;
 
 export type TierKey = (typeof TIERS)[number]["key"];

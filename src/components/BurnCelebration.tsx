@@ -7,7 +7,7 @@ import { seeded } from "@/lib/market";
 import { useMarket, type BurnLanded } from "@/lib/market-context";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
-const COLORS = ["#ffa62b", "#f6f3ec", "#ff6b74", "#7aa6ff", "#5fe3d2", "#f2b632"];
+const COLORS = ["#ff5b1a", "#d4ff3a", "#3045ff", "#14151c", "#e23744", "#10a594"];
 const PIECES = (() => {
   const r = seeded("swish");
   return Array.from({ length: 46 }, (_, i) => {
@@ -52,7 +52,7 @@ export default function BurnCelebration() {
     <div className="pointer-events-none fixed inset-x-0 top-[84px] z-[65] flex justify-center px-4 lg:top-[92px]" role="status" aria-live="polite">
       {!reduced && (
         <>
-          <div aria-hidden="true" className="fixed inset-0 bg-flood/10" style={{ animation: "flash 0.9s ease-out both" }} />
+          <div aria-hidden="true" className="fixed inset-0 bg-volt/15" style={{ animation: "flash 0.9s ease-out both" }} />
           <div aria-hidden="true" className="absolute left-1/2 top-6">
             {PIECES.map((p, i) => (
               <span
@@ -75,13 +75,12 @@ export default function BurnCelebration() {
         </>
       )}
       <div
-        className="led relative overflow-hidden rounded-lg border-2 border-amber bg-ink px-6 py-4 text-center shadow-glow sm:px-10"
+        className="relative overflow-hidden rounded-3xl border-2 border-ink bg-volt px-6 py-4 text-center shadow-hard-lg sm:px-10"
         style={reduced ? undefined : { animation: leaving ? "banner-out 0.35s ease-in both" : "banner-in 0.6s cubic-bezier(.2,.9,.3,1.2) both" }}
       >
-        <div className="scanlines pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="led-text font-display text-[clamp(40px,8vw,76px)] uppercase leading-none tracking-[0.04em]">Swish!</div>
-        <div className="mt-1 font-narrow text-base font-bold uppercase tracking-[0.24em] text-chalk sm:text-lg">
-          Burn landed · <span className="text-red-hot">{fmtCompact(shown.amount)}</span> ${SITE.ticker} gone for good
+                <div className="font-display text-[clamp(44px,8vw,84px)] font-extrabold leading-none tracking-[-0.05em]">Swish!</div>
+        <div className="mt-1 font-narrow text-base font-bold uppercase tracking-[0.06em] sm:text-lg">
+          Burn landed · <span className="rounded-md bg-ink px-1.5 text-volt">{fmtCompact(shown.amount)}</span> ${SITE.ticker} gone for good
         </div>
       </div>
     </div>

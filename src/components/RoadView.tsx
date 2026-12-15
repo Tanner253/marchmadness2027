@@ -38,11 +38,11 @@ export default function RoadView() {
 
   return (
     <>
-      <PageHero variant="red" kicker="Road to the Final Four" title="The Road" subtitle={`${alive} coin teams left, one champion. Survive and advance.`}>
+      <PageHero variant="cobalt" kicker="Road to the Final Four" title="The Road" subtitle={`${alive} coin teams left, one champion. Survive and advance.`}>
         <div className="mt-6 flex flex-wrap gap-2">
           {chips.map(([k, v]) => (
-            <span key={k} className="rounded-md border border-chalk/15 bg-ink/80 px-3 py-1.5 font-narrow text-sm font-bold uppercase tracking-[0.14em]">
-              <span className="text-chalk/60">{k}</span> <span className="text-amber">{v}</span>
+            <span key={k} className="rounded-md border-2 border-ink bg-card px-3 py-1.5 font-narrow text-sm font-bold uppercase tracking-[0.06em]">
+              <span className="text-ink/60">{k}</span> <span className="text-hoop-deep">{v}</span>
             </span>
           ))}
         </div>
@@ -58,18 +58,18 @@ export default function RoadView() {
                 aria-current={state === "now" ? "step" : undefined}
                 className={`min-w-[150px] flex-1 rounded-lg border p-3 ${
                   state === "now"
-                    ? "border-amber bg-amber text-ink shadow-glow"
+                    ? "border-ink bg-hoop text-ink shadow-hard"
                     : state === "done"
-                      ? "border-chalk/10 bg-ink text-chalk/50"
-                      : "border-chalk/15 bg-night-2"
+                      ? "border-ink/15 bg-card text-ink/55"
+                      : "border-ink bg-card"
                 }`}
               >
-                <div className="font-narrow text-[11px] font-bold uppercase tracking-[0.18em] opacity-80">
+                <div className="font-narrow text-[11px] font-bold uppercase tracking-[0.07em] opacity-80">
                   {s.when}
                   {state === "now" && " · ● Now"}
                   {state === "done" && " · ✓"}
                 </div>
-                <div className="mt-1 font-display text-xl uppercase leading-tight tracking-[0.02em]">{s.label}</div>
+                <div className="mt-1 font-display font-extrabold text-xl leading-tight tracking-[-0.03em]">{s.label}</div>
                 {state === "now" && <div className="mt-1 text-sm">{s.blurb}</div>}
               </li>
             );

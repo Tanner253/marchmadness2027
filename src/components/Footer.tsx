@@ -1,24 +1,34 @@
 import Link from "next/link";
 import { SITE } from "@/config/site";
+import Badge from "./Badge";
 import { SOCIAL_ICONS } from "./icons";
 import { Wrap } from "./ui";
 
 export default function Footer() {
   const socials = SITE.socials.filter((s) => s.href);
   return (
-    <footer className="border-t border-amber/40 bg-ink">
-      <div aria-hidden="true" className="ticks h-2 w-full opacity-30" />
-      <Wrap className="space-y-5 pb-[calc(env(safe-area-inset-bottom)+2rem)] pt-8 text-sm text-chalk/60">
+    <footer className="ruled-dark relative overflow-hidden border-t-2 border-ink bg-ink text-card">
+      <Wrap className="relative space-y-6 pb-[calc(env(safe-area-inset-bottom)+2rem)] pt-10 text-sm text-card/65">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="font-display text-xl uppercase tracking-[0.02em] text-chalk">
-            ${SITE.ticker} <span className="text-amber">·</span> {SITE.name}
+          <div className="flex items-center gap-3">
+            <Badge size={44} className="rounded-[12px] ring-2 ring-card/20" />
+            <div className="font-display text-2xl font-extrabold tracking-[-0.03em] text-card">
+              ${SITE.ticker} <span className="text-volt">/</span> {SITE.name}
+            </div>
           </div>
           {socials.length > 0 && (
-            <div className="flex gap-4 text-2xl text-chalk">
+            <div className="flex gap-3 text-xl text-card">
               {socials.map((s) => {
                 const Icon = SOCIAL_ICONS[s.label];
                 return (
-                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="hover:text-amber">
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-card/30 hover:border-volt hover:text-volt"
+                  >
                     {Icon ? <Icon /> : s.label}
                   </a>
                 );
@@ -31,15 +41,21 @@ export default function Footer() {
           associated with the NCAA, any conference, any school or team, any player, or Polymarket. Team, conference and
           event names are used only to identify what the coins are about. Memecoins are highly speculative and can go to zero; nothing here is financial
           advice. Odds are live prices from{" "}
-          <a href={SITE.polymarketEvent} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-amber">
+          <a href={SITE.polymarketEvent} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-volt">
             Polymarket
           </a>
           , not predictions by this site.
         </p>
-        <Link href="/credits/" className="inline-block font-narrow font-bold uppercase tracking-[0.16em] text-chalk/80 hover:text-amber">
+        <Link href="/credits/" className="inline-block font-narrow text-base font-bold uppercase tracking-[0.06em] text-card hover:text-volt">
           Data &amp; credits →
         </Link>
       </Wrap>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none whitespace-nowrap text-center font-display text-[clamp(80px,19vw,280px)] font-extrabold leading-[0.78] tracking-[-0.06em] text-transparent [-webkit-text-stroke:2px_rgb(245_240_230/0.14)]"
+      >
+        MADNESS
+      </div>
     </footer>
   );
 }

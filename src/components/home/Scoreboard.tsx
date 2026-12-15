@@ -13,10 +13,10 @@ import FlipTile from "../FlipTile";
 import TeamBadge from "../TeamBadge";
 import { LiveDot } from "../ui";
 
-const PANELS = ["Next round", "Next burn", "Teams alive", "Up next"] as const;
+const PANELS = ["Next round", "Next burn", "Alive", "Up next"] as const;
 const ROTATE_MS = 9000;
 
-// The video board: one LED scoreboard that cycles through the tournament's key numbers.
+// The game card: one card with tabs that cycles through the tournament's key numbers.
 export default function Scoreboard() {
   const [panel, setPanel] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -36,26 +36,16 @@ export default function Scoreboard() {
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
-      className="relative overflow-hidden rounded-xl border-2 border-chalk/15 bg-ink/90 shadow-panel backdrop-blur-sm"
+      className="relative overflow-hidden rounded-3xl border-2 border-ink bg-card shadow-hard-lg lg:rotate-[0.6deg]"
     >
-      <div className="scanlines pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="relative flex items-center justify-between gap-3 border-b border-chalk/10 bg-night-2/80 px-4 py-2.5">
-        <span className="flex items-center gap-2 font-narrow text-sm font-bold uppercase tracking-[0.22em] text-amber">
-          <LiveDot /> ${SITE.ticker}
+      <div className="flex items-center justify-between gap-3 bg-ink px-4 py-2.5 text-card">
+        <span className="flex items-center gap-2 font-narrow text-sm font-bold uppercase tracking-[0.08em] text-volt">
+          <LiveDot color="var(--color-volt)" /> ${SITE.ticker} game card
         </span>
-        <span className="font-narrow text-xs font-bold uppercase tracking-[0.22em] text-chalk/70">{stageLabel(CURRENT_STAGE)}</span>
+        <span className="font-narrow text-xs font-bold uppercase tracking-[0.08em] text-card/70">{stageLabel(CURRENT_STAGE)}</span>
       </div>
 
-      <div className="relative min-h-[300px] p-5 sm:min-h-[280px] sm:p-6" aria-live="polite">
-        <div key={panel} className="animate-rise">
-          {panel === 0 && <NextRound />}
-          {panel === 1 && <NextBurn />}
-          {panel === 2 && <Remaining />}
-          {panel === 3 && <UpNext />}
-        </div>
-      </div>
-
-      <div className="relative flex items-center justify-center gap-2 border-t border-chalk/10 bg-night-2/80 px-4 py-2">
+      <div className="grid grid-cols-4 border-y-2 border-ink">
         {PANELS.map((name, i) => (
           <button
             key={name}
@@ -64,21 +54,41 @@ export default function Scoreboard() {
               setPanel(i);
               setPaused(true);
             }}
-            aria-label={`Show ${name}`}
             aria-pressed={i === panel}
-            className="flex h-8 items-center px-1.5"
+            className={`relative min-h-[44px] px-1 py-2 font-narrow text-[13px] font-bold uppercase leading-tight tracking-[0.03em] transition [&:not(:last-child)]:border-r-2 [&:not(:last-child)]:border-ink sm:text-sm ${
+              i === panel ? "bg-volt text-ink" : "bg-card text-ink/60 hover:bg-paper-2 hover:text-ink"
+            }`}
           >
-            <span className={`block h-1.5 rounded-full transition-all ${i === panel ? "w-7 bg-amber shadow-[0_0_8px_var(--color-amber)]" : "w-2 bg-chalk/35"}`} />
+            {name}
+            {i === panel && !paused && !reduced && (
+              <span
+                key={panel}
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-1 origin-left bg-ink"
+                style={{ animation: `step-progress ${ROTATE_MS}ms linear` }}
+              />
+            )}
           </button>
         ))}
+      </div>
+
+      <div className="relative min-h-[290px] p-5 sm:min-h-[270px] sm:p-6" aria-live="polite">
+        <div key={panel} className="animate-rise">
+          {panel === 0 && <NextRound />}
+          {panel === 1 && <NextBurn />}
+          {panel === 2 && <Remaining />}
+          {panel === 3 && <UpNext />}
+        </div>
       </div>
     </section>
   );
 }
 
 function PanelTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display text-[clamp(24px,3vw,32px)] uppercase leading-none tracking-[0.02em]">{children}</h2>;
+  return <h2 className="font-display text-[clamp(26px,3vw,34px)] font-extrabold leading-none tracking-[-0.035em]">{children}</h2>;
 }
+
+const caption = "mt-4 font-narrow text-base font-bold uppercase tracking-[0.06em] text-ink/65";
 
 function NextRound() {
   const now = useNow();
@@ -88,7 +98,7 @@ function NextRound() {
   return (
     <>
       <PanelTitle>
-        Next round <em className="not-italic text-amber">in</em>
+        Next round <span className="text-hoop-deep">in</span>
       </PanelTitle>
       <div className="mt-5 flex gap-2 sm:gap-3">
         <FlipTile size="lg" value={d ? String(d.days) : "—"} unit="Days" />
@@ -96,9 +106,7 @@ function NextRound() {
         <FlipTile size="lg" value={d ? pad2(d.mins) : "—"} unit="Mins" />
         <FlipTile size="lg" value={d ? pad2(d.secs) : "—"} unit="Secs" />
       </div>
-      <p className="mt-4 font-narrow text-base font-bold uppercase tracking-[0.18em] text-chalk/85">
-        {event ? `${event.title} · ${fmtDate(event.date!, true)}` : `${SITE.gameName} · Apr 3, 2027`}
-      </p>
+      <p className={caption}>{event ? `${event.title} · ${fmtDate(event.date!, true)}` : `${SITE.gameName} · Apr 3, 2027`}</p>
     </>
   );
 }
@@ -111,7 +119,7 @@ function NextBurn() {
   return (
     <>
       <PanelTitle>
-        Next <em className="not-italic text-red-hot">burn</em> in
+        Next <span className="text-hoop-deep">burn</span> in
       </PanelTitle>
       {d ? (
         <div className="mt-5 flex gap-2 sm:gap-3">
@@ -120,13 +128,11 @@ function NextBurn() {
           <FlipTile size="lg" value={pad2(d.secs)} unit="Secs" />
         </div>
       ) : (
-        <div className="mt-5 rounded-md border border-dashed border-chalk/30 px-4 py-6 text-center font-display text-2xl uppercase tracking-[0.04em] text-chalk/80">
+        <div className="hatch mt-5 rounded-xl border-2 border-dashed border-ink px-4 py-7 text-center font-display text-2xl font-extrabold tracking-[-0.03em]">
           Burns start at launch
         </div>
       )}
-      <p className="mt-4 font-narrow text-sm font-bold uppercase tracking-[0.18em] text-chalk/70">
-        Creator fees claimed &amp; routed on-chain every 5 minutes
-      </p>
+      <p className={caption}>Creator fees claimed &amp; routed on-chain every 5 minutes</p>
     </>
   );
 }
@@ -136,22 +142,22 @@ function Remaining() {
   return (
     <>
       <div className="flex items-end gap-3">
-        <span className="led-text font-display text-[clamp(60px,8vw,88px)] leading-[0.8]">{alive.length}</span>
+        <span className="font-display text-[clamp(64px,8vw,92px)] font-extrabold leading-[0.78] tracking-[-0.05em] text-hoop">{alive.length}</span>
         <PanelTitle>
-          Coin teams
+          coin teams
           <br />
           still alive
         </PanelTitle>
       </div>
-      <ul className="mt-5 grid grid-cols-6 gap-x-1 gap-y-2 sm:grid-cols-8">
+      <ul className="mt-5 grid grid-cols-6 gap-x-1 gap-y-2.5 sm:grid-cols-8">
         {alive.map((c) => (
-          <li key={c.id} className="flex flex-col items-center gap-0.5">
+          <li key={c.id} className="flex flex-col items-center gap-1">
             <TeamBadge c={c} size={34} />
-            <span className="max-w-full truncate font-narrow text-[10px] font-bold uppercase tracking-[0.06em] text-chalk/75">{c.abbr}</span>
+            <span className="max-w-full truncate font-narrow text-[11px] font-bold uppercase text-ink/70">{c.abbr}</span>
           </li>
         ))}
       </ul>
-      <p className="mt-3 font-narrow text-sm font-bold uppercase tracking-[0.22em] text-red-hot">Survive and advance</p>
+      <p className="mt-3 font-hand text-lg text-hoop-deep">survive and advance!</p>
     </>
   );
 }
@@ -164,11 +170,13 @@ function UpNext() {
       <PanelTitle>Up next</PanelTitle>
       <ul className="mt-4 space-y-2">
         {events.map((e) => (
-          <li key={e.id} className="flex items-center gap-3 rounded-md border border-chalk/10 bg-night-2 px-3 py-2">
-            <span className="w-20 shrink-0 font-narrow text-sm font-bold uppercase tracking-[0.12em] text-amber">{e.date ? fmtDate(e.date) : "TBD"}</span>
+          <li key={e.id} className="flex items-center gap-3 rounded-xl border-2 border-ink bg-paper px-3 py-2">
+            <span className="w-20 shrink-0 rounded-md bg-ink px-1.5 py-1 text-center font-narrow text-sm font-bold uppercase text-volt">
+              {e.date ? fmtDate(e.date) : "TBD"}
+            </span>
             <span className="min-w-0">
-              <span className="block truncate font-bold">{e.title}</span>
-              <span className="block truncate font-narrow text-xs uppercase tracking-[0.14em] text-chalk/60">
+              <span className="block truncate font-semibold">{e.title}</span>
+              <span className="block truncate font-narrow text-xs font-bold uppercase tracking-[0.06em] text-ink/55">
                 {e.date ? new Date(e.date).getUTCFullYear() : e.when} · {e.place}
               </span>
             </span>

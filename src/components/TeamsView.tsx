@@ -66,17 +66,17 @@ export default function TeamsView() {
   return (
     <>
       <PageHero
-        variant="court"
+        variant="hoop"
         kicker={`${TEAMS.length} coins · one champion`}
         title="The Teams"
         titleClass="text-[clamp(48px,7vw,104px)]"
         subtitle={`The ${TEAMS.length} title favorites, ${alive} still alive. Every coin feeds $${SITE.ticker}.`}
         aside={
           <div className="grid auto-rows-fr grid-cols-2 gap-3 md:w-[440px]">
-            <StatBlock tone="led" label="Still alive" value={`${alive}/${TEAMS.length}`} valueClass="text-[clamp(26px,3vw,38px)]" />
+            <StatBlock tone="ink" label="Still alive" value={`${alive}/${TEAMS.length}`} valueClass="text-[clamp(26px,3vw,38px)]" />
             <StatBlock label="Total market cap" value={pre ? (loaded ? "Pre-launch" : "—") : fmtUsdShort(totalCap)} valueClass="text-[clamp(22px,2.6vw,34px)]" />
-            <StatBlock tone="chalk" label="Avg 24h change" value={fmtPct(avgChange)} valueClass="text-[clamp(22px,2.6vw,34px)]" />
-            <StatBlock tone="red" label="24h volume" value={pre ? "—" : fmtUsdShort(totalVol)} valueClass="text-[clamp(22px,2.6vw,34px)]" />
+            <StatBlock tone="volt" label="Avg 24h change" value={fmtPct(avgChange)} valueClass="text-[clamp(22px,2.6vw,34px)]" />
+            <StatBlock tone="hoop" label="24h volume" value={pre ? "—" : fmtUsdShort(totalVol)} valueClass="text-[clamp(22px,2.6vw,34px)]" />
           </div>
         }
       />
@@ -92,7 +92,7 @@ export default function TeamsView() {
               { v: "cards", l: "Cards" },
             ]}
           />
-          <span className="font-narrow text-xs font-bold uppercase tracking-[0.2em] text-chalk/60">Ranked by {byMcap ? "market cap" : "Polymarket title odds"}</span>
+          <span className="font-narrow text-xs font-bold uppercase tracking-[0.08em] text-ink/60">Ranked by {byMcap ? "market cap" : "Polymarket title odds"}</span>
         </div>
 
         {view === "table" ? (
@@ -105,9 +105,9 @@ export default function TeamsView() {
           </div>
         )}
 
-        <p className="mt-5 font-narrow text-sm font-bold uppercase tracking-[0.16em] text-chalk/55">
+        <p className="mt-5 font-narrow text-sm font-bold uppercase tracking-[0.06em] text-ink/55">
           Odds: live from{" "}
-          <a href={SITE.polymarketEvent} target="_blank" rel="noopener noreferrer" className="text-amber underline-offset-2 hover:underline">
+          <a href={SITE.polymarketEvent} target="_blank" rel="noopener noreferrer" className="text-hoop-deep underline-offset-2 hover:underline">
             Polymarket ↗
           </a>
         </p>
@@ -131,19 +131,19 @@ function Board({ rows, byMcap, ready }: { rows: Ranked[]; byMcap: boolean; ready
     ? "md:grid-cols-[44px_46px_minmax(0,1fr)_76px_96px_92px_96px_84px]"
     : "md:grid-cols-[44px_46px_minmax(0,1fr)_76px_96px_92px_96px]";
   const grid = `grid grid-cols-[22px_minmax(0,1fr)_58px_58px] items-center gap-2 px-2.5 md:gap-3 md:px-4 ${cols}`;
-  const th = "font-narrow text-[10px] font-bold uppercase tracking-[0.22em]";
+  const th = "font-narrow text-[12px] font-bold uppercase tracking-[0.06em]";
 
   return (
-    <div className="panel rounded-xl">
-      <div className={`${grid} sticky top-[124px] z-20 rounded-t-xl border-b border-amber/40 bg-ink py-2.5 text-chalk/60 lg:top-[68px]`}>
+    <div className="panel rounded-2xl">
+      <div className={`${grid} sticky top-[124px] z-20 rounded-t-[14px] bg-ink py-2.5 text-card/65 lg:top-[68px]`}>
         <span className={th}>
           <span className="md:hidden">#</span>
           <span className="hidden md:inline">Pos</span>
         </span>
         <span className={`${th} hidden md:block`}>Mv</span>
         <span className={th}>Team</span>
-        <span className={`${th} text-right ${byMcap ? "hidden md:block" : "text-amber"}`}>Odds</span>
-        <span className={`${th} text-right ${byMcap ? "text-amber" : "hidden md:block"}`}>Mkt cap</span>
+        <span className={`${th} text-right ${byMcap ? "hidden md:block" : "text-volt"}`}>Odds</span>
+        <span className={`${th} text-right ${byMcap ? "text-volt" : "hidden md:block"}`}>Mkt cap</span>
         <span className={`${th} text-right`}>
           <span className="md:hidden">{byMcap ? "24H" : "7D"}</span>
           <span className="hidden md:inline">24H</span>
@@ -158,21 +158,21 @@ function Board({ rows, byMcap, ready }: { rows: Ranked[]; byMcap: boolean; ready
           const sub = r.status === "running" ? CONFERENCES[r.conference].short : statusLabel(r);
           const cells = (
             <>
-              <span className={`font-display text-lg md:text-[22px] ${r.rank < 3 ? "text-amber" : "text-chalk/90"}`}>{r.rank + 1}</span>
+              <span className={`flex h-6 w-6 items-center justify-center rounded-md font-mono text-[12px] font-bold md:h-7 md:w-7 md:text-sm ${r.rank < 3 ? "bg-ink text-volt" : "bg-paper-2"}`}>{r.rank + 1}</span>
               <span className="hidden font-mono text-xs font-bold md:block">
-                {!ready ? "" : r.move > 0 ? <span className="text-lime">▲{r.move}</span> : r.move < 0 ? <span className="text-red-hot">▼{-r.move}</span> : <span className="text-chalk/40">–</span>}
+                {!ready ? "" : r.move > 0 ? <span className="text-up">▲{r.move}</span> : r.move < 0 ? <span className="text-down">▼{-r.move}</span> : <span className="text-ink/55">–</span>}
               </span>
               <span className="flex min-w-0 items-center gap-2.5">
                 <TeamBadge c={r} size={34} square dim={false} />
                 <span className="min-w-0">
-                  <span className="block truncate text-sm font-bold uppercase leading-tight md:text-base" title={r.name}>
+                  <span className="block truncate text-sm font-semibold leading-tight md:text-base" title={r.name}>
                     <span className="md:hidden">{r.school}</span>
                     <span className="hidden md:inline">{r.name}</span>
                   </span>
-                  <span className="block truncate font-narrow text-[11px] font-bold uppercase tracking-[0.12em]">
-                    <span className="text-amber">${r.ticker}</span>
+                  <span className="block truncate font-narrow text-[11px] font-bold uppercase tracking-[0.05em]">
+                    <span className="text-hoop-deep">${r.ticker}</span>
                     <span
-                      className={tone === "out" ? "text-red-hot/80" : tone === "gold" ? "text-amber" : ""}
+                      className={tone === "out" ? "text-down" : tone === "gold" ? "text-hoop-deep" : ""}
                       style={tone === "alive" ? { color: CONFERENCES[r.conference].text } : undefined}
                     >
                       {" "}
@@ -181,10 +181,10 @@ function Board({ rows, byMcap, ready }: { rows: Ranked[]; byMcap: boolean; ready
                   </span>
                 </span>
               </span>
-              <span className={`text-right font-mono text-xs font-bold tabular-nums md:text-sm ${byMcap ? "hidden md:block" : "text-amber"}`}>
+              <span className={`text-right font-mono text-xs font-bold tabular-nums md:text-sm ${byMcap ? "hidden md:block" : "text-ink"}`}>
                 {ready || byMcap ? fmtOdds(r.odds) : <span className="skeleton ml-auto block h-4 w-10" />}
               </span>
-              <span className={`text-right font-mono text-xs tabular-nums md:text-sm ${byMcap ? "" : "hidden text-chalk/50 md:block"}`}>
+              <span className={`text-right font-mono text-xs tabular-nums md:text-sm ${byMcap ? "" : "hidden text-ink/55 md:block"}`}>
                 {r.market ? fmtUsdShort(r.market.marketCap) : "Soon"}
               </span>
               <span className={`text-right font-mono text-xs tabular-nums md:text-sm ${changeColor(byMcap ? r.market?.change24h : r.oddsWeek)}`}>
@@ -197,9 +197,9 @@ function Board({ rows, byMcap, ready }: { rows: Ranked[]; byMcap: boolean; ready
               {anyHolders && <span className="hidden text-right font-mono text-sm tabular-nums md:block">{r.holders ? fmtCompact(r.holders.count) : "—"}</span>}
             </>
           );
-          const cls = `${grid} absolute inset-x-0 border-b border-chalk/10 hover:bg-chalk/[0.06] target:bg-amber/15 scroll-mt-48 ${
+          const cls = `${grid} absolute inset-x-0 border-b border-ink/15 hover:bg-ink/[0.06] target:bg-volt/40 scroll-mt-48 ${
             animate ? "transition-[transform,background-color] duration-700 ease-[cubic-bezier(.34,.9,.3,1)]" : ""
-          } ${tone === "out" ? "opacity-55" : ""} ${r.rank % 2 ? "bg-chalk/[0.025]" : ""}`;
+          } ${tone === "out" ? "opacity-55" : ""} ${r.rank % 2 ? "bg-ink/[0.025]" : ""}`;
           const style = { height: ROW_H, transform: `translateY(${r.rank * ROW_H}px)` };
           return r.mint ? (
             <a key={r.id} id={r.id} href={pumpUrl(r.mint)} target="_blank" rel="noopener noreferrer" aria-label={`${r.name}: buy $${r.ticker} on pump.fun`} className={cls} style={style}>

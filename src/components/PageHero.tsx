@@ -1,22 +1,22 @@
 import { Wrap } from "./ui";
 
-// Full-bleed hero at the top of every page: a spotlit court in a dark arena. Shapes are decorative.
-const FIELDS = {
-  night: "from-night-2 via-night to-ink",
-  court: "from-court-2 via-court to-ink",
-  red: "from-[#3a0a14] via-night to-ink",
+// Top of every inner page: a big title on graph paper, an accent blob and a bracket drawn in the corner.
+const ACCENTS = {
+  hoop: "var(--color-hoop)",
+  volt: "var(--color-volt)",
+  cobalt: "var(--color-cobalt)",
 } as const;
 
 export default function PageHero({
-  variant = "night",
+  variant = "volt",
   kicker,
   title,
   subtitle,
   children,
   aside,
-  titleClass = "text-[clamp(44px,9vw,120px)]",
+  titleClass = "text-[clamp(48px,9vw,124px)]",
 }: {
-  variant?: keyof typeof FIELDS;
+  variant?: keyof typeof ACCENTS;
   kicker?: React.ReactNode;
   title: React.ReactNode;
   subtitle?: React.ReactNode;
@@ -24,29 +24,28 @@ export default function PageHero({
   aside?: React.ReactNode;
   titleClass?: string;
 }) {
+  const accent = ACCENTS[variant];
   return (
-    <section className={`relative overflow-hidden border-b border-amber/40 bg-gradient-to-b ${FIELDS[variant]}`}>
+    <section className="relative overflow-hidden border-b-2 border-ink">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        {/* Spotlights and their glow. */}
-        <div className="absolute -left-24 -top-32 h-[420px] w-[420px] rounded-full bg-flood/10 blur-3xl" />
-        <div className="absolute -right-24 -top-32 h-[420px] w-[420px] rounded-full bg-flood/10 blur-3xl" />
-        {/* The court in perspective along the bottom edge. */}
-        <div className="absolute inset-x-0 bottom-0 h-[52%] [mask-image:linear-gradient(to_bottom,transparent_45%,#000_100%)] [perspective:600px]">
-          <div className="court absolute inset-x-[-30%] bottom-[-40%] top-0 origin-bottom [transform:rotateX(62deg)]">
-            <div className="courtlines absolute inset-0" />
-          </div>
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_50%_100%,rgb(255_241_214/0.14),transparent_70%)]" />
-        </div>
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink/70 to-transparent" />
+        <div className="absolute -right-24 -top-28 h-[380px] w-[380px] rounded-full border-2 border-ink opacity-90" style={{ background: accent }} />
+        <svg viewBox="0 0 240 200" className={`absolute -right-6 bottom-4 w-[300px] text-ink/25 ${aside ? "hidden" : "hidden md:block"}`} fill="none" stroke="currentColor" strokeWidth="3">
+          <path d="M0 20h60v40H0M60 40h50M0 100h60v40H0M60 120h50M110 40v80M110 80h60M170 80v-0M0 170h60" />
+          <path d="M170 60h70v40h-70z" strokeDasharray="6 6" />
+        </svg>
       </div>
-      <Wrap className="relative grid gap-8 py-12 sm:py-20 lg:grid-cols-[1fr_auto] lg:items-end">
+      <Wrap className="relative grid gap-8 py-12 sm:py-16 lg:grid-cols-[1fr_auto] lg:items-end">
         <div className="min-w-0">
-          {kicker && <div className="font-narrow text-sm font-bold uppercase tracking-[0.32em] text-amber">{kicker}</div>}
-          <h1 className={`flood-text mt-2 break-words font-display uppercase leading-[0.9] ${titleClass}`}>{title}</h1>
-          {subtitle && <p className="mt-5 max-w-xl text-lg text-chalk/85">{subtitle}</p>}
+          {kicker && (
+            <div className="inline-flex rounded-full border-2 border-ink bg-card px-3 py-1 font-narrow text-sm font-bold uppercase tracking-[0.06em]">
+              {kicker}
+            </div>
+          )}
+          <h1 className={`mt-4 break-words font-display font-extrabold leading-[0.88] tracking-[-0.045em] ${titleClass}`}>{title}</h1>
+          {subtitle && <p className="mt-5 max-w-xl text-lg text-ink/75">{subtitle}</p>}
           {children}
         </div>
-        {aside && <div className="min-w-0">{aside}</div>}
+        {aside && <div className="relative min-w-0">{aside}</div>}
       </Wrap>
     </section>
   );

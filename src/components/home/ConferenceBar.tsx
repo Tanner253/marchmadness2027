@@ -34,33 +34,33 @@ export default function ConferenceBar() {
   const capLead = capTotal ? CONFERENCE_ORDER.reduce((a, b) => (caps[b] > caps[a] ? b : a)) : null;
 
   const oddsBar: Segment[] = conf
-    ? [...CONFERENCE_ORDER.map((c) => ({ key: c, share: conf[c], color: CONFERENCES[c].color })), { key: "OTHER", share: conf.OTHER, color: "var(--color-night-3)" }]
+    ? [...CONFERENCE_ORDER.map((c) => ({ key: c, share: conf[c], color: CONFERENCES[c].color })), { key: "OTHER", share: conf.OTHER, color: "transparent" }]
     : [];
   const capBar: Segment[] = capTotal ? CONFERENCE_ORDER.map((c) => ({ key: c, share: caps[c] / capTotal, color: CONFERENCES[c].color })) : [];
 
   return (
-    <section className="py-14 sm:py-20">
+    <section className="border-b-2 border-ink bg-paper-2/60 py-14 sm:py-20">
       <Wrap>
         <SectionTitle
           kicker="Where the title is headed"
           title="The conference race"
           aside={
-            <a href={SITE.polymarketEvent} target="_blank" rel="noopener noreferrer" className="font-narrow font-bold uppercase tracking-[0.16em] text-amber hover:text-chalk">
+            <a href={SITE.polymarketEvent} target="_blank" rel="noopener noreferrer" className="font-narrow text-lg font-bold uppercase tracking-[0.04em] underline decoration-2 underline-offset-4 hover:text-hoop-deep">
               Title odds on Polymarket ↗
             </a>
           }
         />
 
-        <div className="panel rounded-xl p-4 sm:p-6">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="panel rounded-3xl p-4 sm:p-6">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {CONFERENCE_ORDER.map((c) => (
-              <div key={c} className="min-w-0">
-                <div className="flex items-center gap-2 font-narrow text-sm font-bold uppercase tracking-[0.18em]" style={{ color: CONFERENCES[c].text }}>
-                  <span aria-hidden="true" className="h-2.5 w-2.5 rounded-sm" style={{ background: CONFERENCES[c].color }} />
+              <div key={c} className="relative min-w-0 rounded-2xl border-2 border-ink p-3" style={{ background: `color-mix(in srgb, ${CONFERENCES[c].color} 14%, var(--color-card))` }}>
+                <div className="flex items-center gap-2 font-narrow text-sm font-bold uppercase tracking-[0.06em]">
+                  <span aria-hidden="true" className="h-3 w-3 rounded-full border-2 border-ink" style={{ background: CONFERENCES[c].color }} />
                   {CONFERENCES[c].short}
-                  {lead === c && <span className="rounded-sm bg-amber px-1.5 py-0.5 text-[11px] tracking-[0.14em] text-ink">Leads</span>}
+                  {lead === c && <span className="rounded-full border-2 border-ink bg-volt px-1.5 text-[11px] tracking-[0.04em]">Leads</span>}
                 </div>
-                <div className="font-display text-[clamp(36px,5vw,60px)] leading-none tabular-nums" style={{ color: CONFERENCES[c].text }}>
+                <div className="mt-1 font-display text-[clamp(34px,4.6vw,56px)] font-extrabold leading-none tracking-[-0.04em] tabular-nums" style={{ color: CONFERENCES[c].text }}>
                   {conf ? pct1(conf[c]) : "—"}
                 </div>
               </div>
@@ -76,8 +76,8 @@ export default function ConferenceBar() {
             rightNote={capLead ? `${CONFERENCES[capLead].short} leads · ${fmtUsdShort(caps[capLead])}` : undefined}
           />
 
-          <p className="mt-4 font-narrow text-xs font-bold uppercase tracking-[0.16em] text-chalk/50">
-            Summed title odds of all {TEAMS.length + OTHER_TEAMS.length} teams on Polymarket&apos;s title market · grey is the rest of the field
+          <p className="mt-4 font-narrow text-sm font-bold uppercase tracking-[0.05em] text-ink/55">
+            Summed title odds of all {TEAMS.length + OTHER_TEAMS.length} teams on Polymarket&apos;s title market · hatched is the rest of the field
           </p>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -95,14 +95,13 @@ function StackBar({ label, segments, empty, rightNote }: { label: string; segmen
   let left = 0;
   return (
     <div className="mt-6">
-      <div className="mb-1.5 flex flex-wrap justify-between gap-x-3 gap-y-1 font-narrow text-[11px] font-bold uppercase tracking-[0.2em] text-chalk/60">
+      <div className="mb-1.5 flex flex-wrap justify-between gap-x-3 gap-y-1 font-narrow text-[13px] font-bold uppercase tracking-[0.05em] text-ink/65">
         <span>{label}</span>
         {rightNote && <span className="tabular-nums">{rightNote}</span>}
       </div>
-      <div className="court relative h-10 overflow-hidden rounded-md border border-chalk/20">
-        <div aria-hidden="true" className="courtlines absolute inset-0 opacity-70" />
+      <div className="hatch relative h-11 overflow-hidden rounded-full border-2 border-ink bg-card">
         {empty ? (
-          <div className="relative flex h-full items-center justify-center font-narrow text-xs font-bold uppercase tracking-[0.18em] text-chalk/70">{empty}</div>
+          <div className="relative flex h-full items-center justify-center font-hand text-lg text-ink/60">{empty}</div>
         ) : (
           segments.map((s) => {
             const style = { left: `${left * 100}%`, width: `${s.share * 100}%`, background: s.color };
@@ -110,7 +109,7 @@ function StackBar({ label, segments, empty, rightNote }: { label: string; segmen
             return (
               <div
                 key={s.key}
-                className="absolute inset-y-0 border-r border-ink/60 transition-[left,width] duration-1000 ease-out"
+                className="absolute inset-y-0 border-r-2 border-ink transition-[left,width] duration-1000 ease-out last:border-r-0"
                 style={style}
                 title={s.key === "OTHER" ? "Rest of the field" : CONFERENCES[s.key as Conference].short}
               />
@@ -125,18 +124,15 @@ function StackBar({ label, segments, empty, rightNote }: { label: string; segmen
 function Favorite({ r, conf }: { r?: TeamRow; conf: Conference }) {
   if (!r) return null;
   return (
-    <Link
-      href={`/teams/#${r.id}`}
-      className="flex items-center gap-3 rounded-md border border-chalk/10 bg-ink px-3 py-2 transition hover:-translate-y-0.5 hover:border-amber/50"
-    >
+    <Link href={`/teams/#${r.id}`} className="press flex items-center gap-3 rounded-2xl border-2 border-ink bg-card px-3 py-2 shadow-hard-sm">
       <TeamBadge c={r} size={40} />
       <span className="min-w-0 flex-1">
-        <span className="block font-narrow text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: CONFERENCES[conf].text }}>
+        <span className="block font-narrow text-[12px] font-bold uppercase tracking-[0.06em]" style={{ color: CONFERENCES[conf].text }}>
           {CONFERENCES[conf].short} favorite
         </span>
-        <span className="block truncate font-bold uppercase">{r.school}</span>
+        <span className="block truncate font-semibold">{r.school}</span>
       </span>
-      <span className="led-text font-display text-xl tabular-nums">{fmtOdds(r.odds)}</span>
+      <span className="font-display text-xl font-extrabold tracking-[-0.03em] tabular-nums">{fmtOdds(r.odds)}</span>
     </Link>
   );
 }
