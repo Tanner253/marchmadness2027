@@ -9,11 +9,11 @@
 // arrows, so emoji only go in the caption and arrows are drawn.
 const fs = require("node:fs");
 const path = require("node:path");
-const { C, placeBadge, arena, headline, label, render } = require("./render.js");
+const { C, DISPLAY, MONO, esc, placeBadge, sheet, headline, label, note, panel, pill, render } = require("./render.js");
 
 const SITE = "https://www.marchmadness2027.fun";
 const OUT = path.join(__dirname, "out");
-const CONSTS = { CHALK: "#f6f3ec", INK: "#070b14" };
+const CONSTS = { CHALK: "#f6f3ec", INK: "#070b14" }; // the on-colour names in candidates.ts
 
 // Teams from the site config: name, ticker and colours.
 function teams() {
@@ -45,59 +45,46 @@ async function players() {
   return list;
 }
 
-const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-
 // One player card in team colours: shoulder stripes, first name, last name, ticker, initials
 // watermark, and the team coin it trades against along the bottom.
 function card(i, p, x, y, w, h) {
   const t = p.team;
   const id = `c${i}`;
   const last = p.last.toUpperCase();
-  const size = Math.min(40, (w - 28) / (last.length * 0.54));
+  const size = Math.min(36, (w - 28) / (last.length * 0.6));
   const initials = `${p.first.slice(0, 1)}${p.last.slice(0, 1)}`.toUpperCase();
   const tick = `$${p.ticker}`;
-  const barH = 50;
+  const barH = 54;
   return `
-  <defs>
-    <clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12"/></clipPath>
-    <linearGradient id="${id}-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.45"/></linearGradient>
-  </defs>
-  <rect x="${x + 4}" y="${y + 8}" width="${w}" height="${h}" rx="12" fill="#000" opacity="0.45"/>
+  <defs><clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18"/></clipPath></defs>
+  <rect x="${x + 6}" y="${y + 6}" width="${w}" height="${h}" rx="18" fill="${C.ink}"/>
   <g clip-path="url(#${id})">
     <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${t.color}"/>
     <rect x="${x}" y="${y}" width="${w}" height="9" fill="${t.stripe}"/>
-    <rect x="${x}" y="${y + 13}" width="${w}" height="4" fill="${t.stripe}" opacity="0.7"/>
-    <text x="${x + w + 4}" y="${y + h - barH + 14}" text-anchor="end" font-family="Anton" font-size="118" fill="${t.on}" opacity="0.15">${initials}</text>
-    <rect x="${x}" y="${y}" width="${w}" height="${h - barH}" fill="url(#${id}-g)"/>
-    <text x="${x + 14}" y="${y + 44}" font-family="Barlow Condensed" font-weight="700" font-size="15" letter-spacing="3.5" fill="${t.on}" opacity="0.85">${esc(p.first.toUpperCase())}</text>
-    <text x="${x + 14}" y="${y + 44 + size * 1.02}" font-family="Anton" font-size="${size.toFixed(1)}" fill="${t.on}">${esc(last)}</text>
-    <rect x="${x + 14}" y="${y + 96}" width="${tick.length * 8.6 + 14}" height="22" rx="3" fill="${C.ink}"/>
-    <text x="${x + 21}" y="${y + 112}" font-family="Barlow Condensed" font-weight="700" font-size="14" letter-spacing="1.5" fill="${C.amber}">${esc(tick)}</text>
-    <rect x="${x}" y="${y + h - barH}" width="${w}" height="${barH}" fill="${C.ink}"/>
-    <rect x="${x}" y="${y + h - barH}" width="${w}" height="1.5" fill="${C.chalk}" opacity="0.18"/>
-    <text x="${x + w / 2}" y="${y + h - barH + 19}" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="12" letter-spacing="2.6" fill="${C.chalk}" opacity="0.6">PAIRED TO</text>
-    <text x="${x + w / 2}" y="${y + h - 10}" text-anchor="middle" font-family="Anton" font-size="21" letter-spacing="0.5" fill="${C.amber}">$${esc(t.ticker)}</text>
+    <text x="${x + w + 4}" y="${y + h - barH + 10}" text-anchor="end" font-family="${DISPLAY}" font-weight="800" font-size="112" letter-spacing="-5" fill="${t.on}" opacity="0.14">${initials}</text>
+    <text x="${x + 14}" y="${y + 44}" font-family="${MONO}" font-weight="700" font-size="13" letter-spacing="1" fill="${t.on}" opacity="0.85">${esc(p.first.toUpperCase())}</text>
+    <text x="${x + 14}" y="${y + 44 + size * 1.02}" font-family="${DISPLAY}" font-weight="800" font-size="${size.toFixed(1)}" letter-spacing="${(-size * 0.03).toFixed(1)}" fill="${t.on}">${esc(last)}</text>
+    <rect x="${x + 14}" y="${y + 98}" width="${tick.length * 8.4 + 16}" height="24" rx="12" fill="${C.ink}"/>
+    <text x="${x + 22}" y="${y + 115}" font-family="${MONO}" font-weight="700" font-size="13" fill="${C.volt}">${esc(tick)}</text>
+    <rect x="${x}" y="${y + h - barH}" width="${w}" height="${barH}" fill="${C.card}"/>
+    <rect x="${x}" y="${y + h - barH}" width="${w}" height="3" fill="${C.ink}"/>
+    <text x="${x + w / 2}" y="${y + h - barH + 21}" text-anchor="middle" font-family="${MONO}" font-weight="700" font-size="11" letter-spacing="1.5" fill="${C.ink}" opacity="0.6">PAIRED TO</text>
+    <text x="${x + w / 2}" y="${y + h - 10}" text-anchor="middle" font-family="${DISPLAY}" font-weight="800" font-size="21" letter-spacing="-0.6" fill="${C.ink}">$${esc(t.ticker)}</text>
   </g>
-  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="none" stroke="${C.chalk}" stroke-opacity="0.2" stroke-width="1.5"/>`;
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="none" stroke="${C.ink}" stroke-width="3"/>`;
 }
 
-// PLAYER > TEAM > $MADNESS, with drawn arrows.
 function chain(x, y) {
-  const parts = [
-    ["PLAYER COIN", C.chalk],
-    ["TEAM COIN", C.chalk],
-    ["$MADNESS", C.amber],
-  ];
+  const parts = ["PLAYER COIN", "TEAM COIN", "$MADNESS"];
   let s = "";
   let cx = x;
-  parts.forEach(([t, fill], i) => {
-    const w = t.length * 13.2 + 30;
+  parts.forEach((t, i) => {
+    const w = t.length * 12 + 34;
     const main = i === 2;
-    s += `<rect x="${cx}" y="${y}" width="${w}" height="40" rx="6" fill="${main ? C.amber : C.ink}" fill-opacity="${main ? 1 : 0.85}" stroke="${main ? C.amber : C.chalk}" stroke-opacity="${main ? 1 : 0.3}" stroke-width="1.5"/>`;
-    s += `<text x="${cx + w / 2}" y="${y + 28}" text-anchor="middle" font-family="${main ? "Anton" : "Barlow Condensed"}" font-weight="700" font-size="${main ? 24 : 20}" letter-spacing="${main ? 1 : 3}" fill="${main ? C.ink : fill}">${t}</text>`;
+    s += pill(cx, y, w, 40, 17, t, { fill: main ? C.volt : C.card });
     cx += w;
     if (i < 2) {
-      s += `<path d="M${cx + 12} ${y + 20} H${cx + 34} M${cx + 26} ${y + 12} L${cx + 35} ${y + 20} L${cx + 26} ${y + 28}" fill="none" stroke="${C.amber}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      s += `<path d="M${cx + 12} ${y + 20} H${cx + 34} M${cx + 26} ${y + 12} L${cx + 35} ${y + 20} L${cx + 26} ${y + 28}" fill="none" stroke="${C.ink}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
       cx += 47;
     }
   });
@@ -105,23 +92,21 @@ function chain(x, y) {
 }
 
 function post(list) {
-  // Up to six across; more than six shows the first six (oldest first) and a count.
   const shown = list.slice(0, 6);
   const n = shown.length;
-  const gap = 14;
+  const gap = 16;
   const w = Math.min(176, (1096 - gap * (n - 1)) / n);
   const x0 = (1200 - (w * n + gap * (n - 1))) / 2;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
-  ${arena("p", 1200, 675, { horizon: 330, vx: 600, lights: [0.62, 0.985] })}
-  <rect width="1200" height="675" fill="${C.ink}" opacity="0.3"/>
-  ${label(58, 70, 22, "MARCH MADNESS 2027 · NEW ON THE COURT", C.amber)}
-  ${headline("ph", 54, 190, 112, "PLAYER COINS", C.chalk)}
-  ${headline("ph2", 58, 262, 64, "ARE LIVE", C.amber)}
-  ${chain(334, 222)}
-  ${placeBadge("pb", 1072, 128, 82)}
-  ${shown.map((p, i) => card(i, p, x0 + i * (w + gap), 300, w, 214)).join("")}
-  ${label(58, 572, 22, `${list.length} PLAYERS · EVERY PLAYER BUY FEEDS THE TEAM AND $MADNESS`, C.chalk, "start", 0.9)}
-  <text x="58" y="624" font-family="Anton" font-size="38" letter-spacing="3" fill="${C.amber}">MARCHMADNESS2027.FUN/PLAYERS</text>
+  ${sheet("p", 1200, 675, { discs: [[1110, 60, 170, C.volt], [1240, 700, 160, C.hoop]] })}
+  ${label(58, 70, 20, "MARCH MADNESS 2027 · NEW ON THE COURT", C.hoopDeep)}
+  ${headline("ph", 54, 180, 100, "Player coins")}
+  ${headline("ph2", 58, 250, 58, "are live", C.hoopDeep)}
+  ${chain(330, 214)}
+  ${placeBadge("pb", 1080, 128, 72, -8)}
+  ${shown.map((p, i) => card(i, p, x0 + i * (w + gap), 296, w, 220)).join("")}
+  ${note(58, 576, 26, `${list.length} players · every player buy feeds the team and $MADNESS`)}
+  ${label(58, 628, 30, "MARCHMADNESS2027.FUN/PLAYERS", C.ink)}
 </svg>`;
 }
 

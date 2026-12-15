@@ -39,7 +39,7 @@ export default function TitleFavorites() {
       <button
         type="button"
         onClick={() => setSort((s) => ({ col, desc: s.col === col ? !s.desc : !COLS[col].text }))}
-        className={`flex items-center gap-1 font-narrow text-[11px] font-bold uppercase tracking-[0.22em] ${active ? "text-amber" : "text-chalk/60 hover:text-chalk"} ${cls}`}
+        className={`flex items-center gap-1 font-narrow text-[13px] font-bold uppercase tracking-[0.06em] ${active ? "text-volt" : "text-card/65 hover:text-card"} ${cls}`}
         aria-label={`Sort by ${COLS[col].label}`}
       >
         {COLS[col].label}
@@ -57,14 +57,14 @@ export default function TitleFavorites() {
           kicker="Live from Polymarket"
           title="Title favorites"
           aside={
-            <a href={SITE.polymarketEvent} target="_blank" rel="noopener noreferrer" className="font-narrow font-bold uppercase tracking-[0.16em] text-amber hover:text-chalk">
+            <a href={SITE.polymarketEvent} target="_blank" rel="noopener noreferrer" className="font-narrow text-lg font-bold uppercase tracking-[0.04em] underline decoration-2 underline-offset-4 hover:text-hoop-deep">
               Polymarket ↗
             </a>
           }
         />
-        <div className="panel overflow-hidden rounded-xl">
-          <div className={`${grid} border-b border-amber/40 bg-ink px-4 py-2.5`}>
-            <span className="font-narrow text-[11px] font-bold uppercase tracking-[0.22em] text-chalk/60">#</span>
+        <div className="panel overflow-hidden rounded-3xl">
+          <div className={`${grid} bg-ink px-4 py-2.5`}>
+            <span className="font-narrow text-[13px] font-bold uppercase tracking-[0.06em] text-card/65">#</span>
             {head("name")}
             {head("odds", "justify-end")}
             {head("mcap", "hidden justify-end md:flex")}
@@ -72,7 +72,7 @@ export default function TitleFavorites() {
           </div>
           {!oddsLoaded
             ? Array.from({ length: 8 }, (_, i) => (
-                <div key={i} className={`${grid} border-b border-chalk/10 px-4 py-3 last:border-0`}>
+                <div key={i} className={`${grid} border-b-2 border-ink/10 px-4 py-3 last:border-0`}>
                   <span className="skeleton h-5 w-5" />
                   <span className="skeleton h-5 w-40" />
                   <span className="skeleton h-5 w-12 justify-self-end" />
@@ -82,22 +82,22 @@ export default function TitleFavorites() {
                 <Link
                   key={r.id}
                   href={`/teams/#${r.id}`}
-                  className={`${grid} border-b border-chalk/10 px-4 py-2.5 transition last:border-0 odd:bg-chalk/[0.03] hover:bg-chalk/[0.07]`}
+                  className={`${grid} border-b-2 border-ink/10 px-4 py-2.5 transition last:border-0 hover:bg-volt`}
                 >
-                  <span className={`font-display text-xl ${i < 3 ? "text-amber" : "text-chalk/60"}`}>{i + 1}</span>
+                  <span className={`flex h-7 w-7 items-center justify-center rounded-md font-mono text-sm font-bold ${i < 3 ? "bg-ink text-volt" : "bg-paper-2"}`}>{i + 1}</span>
                   <span className="flex min-w-0 items-center gap-3">
                     <TeamBadge c={r} size={36} />
                     <span className="min-w-0">
-                      <span className="block truncate font-bold uppercase">
+                      <span className="block truncate font-semibold">
                         <span className="sm:hidden">{r.school}</span>
                         <span className="hidden sm:inline">{r.name}</span>
                       </span>
-                      <span className="block font-narrow text-xs font-bold uppercase tracking-[0.14em]" style={{ color: CONFERENCES[r.conference].text }}>
+                      <span className="block font-narrow text-[13px] font-bold uppercase tracking-[0.04em]" style={{ color: CONFERENCES[r.conference].text }}>
                         {CONFERENCES[r.conference].short} · ${r.ticker}
                       </span>
                     </span>
                   </span>
-                  <span className="led-text text-right font-display text-xl tabular-nums">{fmtOdds(r.odds)}</span>
+                  <span className="text-right font-display text-xl font-extrabold tracking-[-0.03em] tabular-nums">{fmtOdds(r.odds)}</span>
                   <span className="hidden text-right font-mono text-sm tabular-nums md:block">{r.market ? fmtUsdShort(r.market.marketCap) : "Soon"}</span>
                   <span className={`hidden text-right font-mono text-sm tabular-nums md:block ${changeColor(r.market?.change24h)}`}>
                     {r.market ? fmtDir(r.market.change24h) : "—"}
@@ -106,7 +106,7 @@ export default function TitleFavorites() {
               ))}
         </div>
         <div className="mt-5 text-center">
-          <Link href="/teams/" className="font-narrow font-bold uppercase tracking-[0.16em] text-amber hover:text-chalk">
+          <Link href="/teams/" className="font-narrow text-lg font-bold uppercase tracking-[0.04em] underline decoration-2 underline-offset-4 hover:text-hoop-deep">
             All {rows.length} teams →
           </Link>
         </div>

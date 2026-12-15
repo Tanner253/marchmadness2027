@@ -17,17 +17,17 @@ export default function TeamBadge({
   const ring = Math.max(2, Math.round(size * 0.07));
   return (
     <span
-      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden font-display leading-none ${
-        square ? "rounded" : "rounded-full shadow-[0_2px_0_rgba(0,0,0,0.45)] transition-transform duration-200 hover:-rotate-[8deg] hover:scale-105"
+      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden font-display font-extrabold leading-none ${
+        square ? "rounded-md ring-2 ring-ink" : "rounded-full transition-transform duration-200 hover:-rotate-[8deg] hover:scale-105"
       } ${dim && c.status === "out" ? "grayscale" : ""}`}
       style={{
         width: size,
         height: size,
         background: `linear-gradient(135deg, ${c.color} 0 58%, ${c.stripe} 58% 70%, ${c.color} 70%)`,
-        boxShadow: square ? undefined : `inset 0 0 0 ${ring}px ${c.stripe}`,
+        boxShadow: square ? undefined : `inset 0 0 0 ${ring}px ${c.stripe}, 0 0 0 2px var(--color-ink)`,
         color: c.on,
         fontSize: size * (c.abbr.length > 2 ? 0.34 : 0.42),
-        letterSpacing: "0.02em",
+        letterSpacing: "-0.02em",
       }}
     >
       <span className="relative [text-shadow:0_1px_0_rgba(0,0,0,0.45)]">{c.abbr}</span>
@@ -46,7 +46,7 @@ export function ConferenceTag({ conference }: { conference: Conference }) {
   const p = CONFERENCES[conference];
   return (
     <span
-      className="inline-block rounded-sm px-1.5 py-0.5 font-narrow text-[11px] font-bold tracking-[0.14em]"
+      className="inline-block rounded-full border-2 border-ink px-2 py-0.5 font-narrow text-[12px] font-bold tracking-[0.04em]"
       style={{ background: p.color, color: p.on }}
       title={p.name}
     >

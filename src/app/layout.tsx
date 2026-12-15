@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Barlow_Condensed, Inter, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono, Permanent_Marker } from "next/font/google";
 import BurnCelebration from "@/components/BurnCelebration";
 import Footer from "@/components/Footer";
 import { GameProvider } from "@/components/game/GameProvider";
@@ -12,10 +12,10 @@ import { share } from "@/lib/og";
 import { ENTERED_SCRIPT } from "@/lib/splash";
 import "./globals.css";
 
-const display = Anton({ weight: "400", subsets: ["latin"], variable: "--ff-display" });
-const narrow = Barlow_Condensed({ weight: ["500", "600", "700"], subsets: ["latin"], variable: "--ff-narrow" });
-const inter = Inter({ subsets: ["latin"], variable: "--ff-inter" });
-const mono = JetBrains_Mono({ weight: ["500", "700"], subsets: ["latin"], variable: "--ff-mono" });
+const display = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz", "wdth"], variable: "--ff-display" });
+const sans = Geist({ subsets: ["latin"], variable: "--ff-sans" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--ff-mono" });
+const hand = Permanent_Marker({ weight: "400", subsets: ["latin"], variable: "--ff-hand" });
 
 const description = `The 2027 tournament on-chain. One memecoin per title contender, all feeding $${SITE.ticker} on the road to the ${SITE.gameName}. Exclusively on pump.fun.`;
 
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   ...share(`${SITE.name} | $${SITE.ticker}`, description),
 };
 
-export const viewport: Viewport = { themeColor: "#070b14", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#f5f0e6", colorScheme: "light" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -34,11 +34,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: ENTERED_SCRIPT }} />
       </head>
-      <body className={`${display.variable} ${narrow.variable} ${inter.variable} ${mono.variable} font-sans antialiased`}>
+      <body className={`${display.variable} ${sans.variable} ${mono.variable} ${hand.variable} font-sans antialiased`}>
         <MarketProvider>
           <GameProvider>
             {DEMO && (
-              <div className="bg-amber px-4 py-1.5 text-center font-narrow text-sm font-bold uppercase tracking-[0.16em] text-ink">
+              <div className="border-b-2 border-ink bg-volt px-4 py-1.5 text-center font-narrow text-sm font-bold uppercase tracking-[0.08em] text-ink">
                 Preview mode · demo numbers, not real market data
               </div>
             )}

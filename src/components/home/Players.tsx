@@ -12,13 +12,13 @@ export default function Players() {
   const rows = usePlayerRows();
   if (!rows.length) return null;
   return (
-    <section className="border-t border-chalk/10 py-14 sm:py-20">
+    <section className="border-b-2 border-ink py-14 sm:py-20">
       <Wrap>
         <SectionTitle
           kicker={`Paired to their teams · feeding $${SITE.ticker}`}
           title="The Players"
           aside={
-            <Link href="/players/" className="font-narrow font-bold uppercase tracking-[0.16em] text-amber hover:text-chalk">
+            <Link href="/players/" className="font-narrow text-lg font-bold uppercase tracking-[0.04em] underline decoration-2 underline-offset-4 hover:text-hoop-deep">
               All {rows.length} players →
             </Link>
           }

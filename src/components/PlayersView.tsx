@@ -25,17 +25,17 @@ export default function PlayersView() {
   return (
     <>
       <PageHero
-        variant="court"
+        variant="hoop"
         kicker="Paired to their teams"
         title="The Players"
         titleClass="text-[clamp(48px,7vw,104px)]"
         subtitle={`Player coins trade against their team's coin, and every team coin trades against $${SITE.ticker}. Every player buy is buy volume for the team and for $${SITE.ticker}.`}
         aside={
           <div className="grid auto-rows-fr grid-cols-2 gap-3 md:w-[440px]">
-            <StatBlock tone="led" label="Player coins" value={loaded ? rows.length : "—"} valueClass="text-[clamp(26px,3vw,38px)]" />
+            <StatBlock tone="ink" label="Player coins" value={loaded ? rows.length : "—"} valueClass="text-[clamp(26px,3vw,38px)]" />
             <StatBlock label="Teams with players" value={loaded ? teams : "—"} valueClass="text-[clamp(22px,2.6vw,34px)]" />
-            <StatBlock tone="chalk" label="Total market cap" value={live.length ? fmtUsdShort(totalCap) : "—"} valueClass="text-[clamp(22px,2.6vw,34px)]" />
-            <StatBlock tone="red" label="24h volume" value={live.length ? fmtUsdShort(totalVol) : "—"} valueClass="text-[clamp(22px,2.6vw,34px)]" />
+            <StatBlock tone="volt" label="Total market cap" value={live.length ? fmtUsdShort(totalCap) : "—"} valueClass="text-[clamp(22px,2.6vw,34px)]" />
+            <StatBlock tone="hoop" label="24h volume" value={live.length ? fmtUsdShort(totalVol) : "—"} valueClass="text-[clamp(22px,2.6vw,34px)]" />
           </div>
         }
       />
@@ -58,12 +58,12 @@ export default function PlayersView() {
           </div>
         ) : (
           <div className="panel mt-8 rounded-xl p-8 text-center">
-            <div className="font-display text-3xl uppercase">No player coins yet</div>
-            <p className="mt-2 text-chalk/75">They show up here as soon as they launch.</p>
+            <div className="font-display font-extrabold text-3xl ">No player coins yet</div>
+            <p className="mt-2 text-ink/75">They show up here as soon as they launch.</p>
           </div>
         )}
 
-        <p className="mt-5 font-narrow text-sm font-bold uppercase tracking-[0.16em] text-chalk/55">
+        <p className="mt-5 font-narrow text-sm font-bold uppercase tracking-[0.06em] text-ink/55">
           Player coin fees are paid in the team coin and burned.
         </p>
       </Wrap>
@@ -84,12 +84,12 @@ function PairingChain({ example }: { example?: PlayerRow }) {
     <ol className="panel grid gap-3 rounded-xl p-4 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:items-center sm:p-5" aria-label="How player coins are paired">
       {steps.map((s, i) => (
         <li key={s.k} className="contents">
-          <div className={`rounded-md border px-4 py-3 ${i === 2 ? "border-amber/60 bg-amber/10" : "border-chalk/15 bg-ink/60"}`}>
-            <div className="font-narrow text-[11px] font-bold uppercase tracking-[0.28em] text-chalk/60">{s.k}</div>
-            <div className={`truncate font-display text-[clamp(24px,2.6vw,32px)] uppercase leading-tight ${i === 2 ? "text-amber" : ""}`}>{s.v}</div>
+          <div className={`rounded-md border px-4 py-3 ${i === 2 ? "border-ink bg-volt/40" : "border-ink bg-card"}`}>
+            <div className="font-narrow text-[11px] font-bold uppercase tracking-[0.11em] text-ink/60">{s.k}</div>
+            <div className={`truncate font-display font-extrabold text-[clamp(24px,2.6vw,32px)] leading-tight ${i === 2 ? "text-hoop-deep" : ""}`}>{s.v}</div>
           </div>
           {s.note && (
-            <div aria-hidden="true" className="flex items-center justify-center gap-2 font-narrow text-xs font-bold uppercase tracking-[0.2em] text-amber">
+            <div aria-hidden="true" className="flex items-center justify-center gap-2 font-narrow text-xs font-bold uppercase tracking-[0.08em] text-hoop-deep">
               <span className="sm:hidden">↓</span>
               <span className="hidden sm:inline">→</span>
               <span className="sm:hidden">{s.note}</span>
@@ -116,11 +116,11 @@ function ByTeam({ rows }: { rows: PlayerRow[] }) {
               <li key={t.id} className="panel flex items-center gap-3 rounded-xl p-3">
                 <TeamBadge c={t} size={44} />
                 <div className="min-w-0 flex-1">
-                  <Link href={`/teams/#${t.id}`} className="block font-bold uppercase leading-tight hover:text-amber">
+                  <Link href={`/teams/#${t.id}`} className="block font-bold uppercase leading-tight hover:text-hoop-deep">
                     {t.name}
                   </Link>
-                  <div className="mt-0.5 font-narrow text-[12px] font-bold uppercase tracking-[0.12em] text-chalk/70">
-                    <span className="text-amber">${t.ticker}</span> · {ps.map((p) => `$${p.ticker}`).join(" · ")}
+                  <div className="mt-0.5 font-narrow text-[12px] font-bold uppercase tracking-[0.05em] text-ink/70">
+                    <span className="text-hoop-deep">${t.ticker}</span> · {ps.map((p) => `$${p.ticker}`).join(" · ")}
                   </div>
                 </div>
               </li>

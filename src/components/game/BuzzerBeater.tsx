@@ -227,19 +227,19 @@ export default function BuzzerBeater({ view, setView }: { view: GameView; setVie
   return (
     <>
       {view === "mini" && (
-        <div className="fixed bottom-4 right-4 z-[55] mb-[env(safe-area-inset-bottom)] flex items-center gap-1 rounded-full border border-amber/50 bg-ink/95 py-1 pl-1 pr-1.5 shadow-glow backdrop-blur-md">
-          <button type="button" onClick={() => setView("open")} className="flex items-center gap-2.5 rounded-full py-1.5 pl-2 pr-3 hover:bg-chalk/10">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber text-lg text-ink">
+        <div className="fixed bottom-4 right-4 z-[55] text-card mb-[env(safe-area-inset-bottom)] flex items-center gap-1 rounded-full border border-card/30 bg-ink/95 py-1 pl-1 pr-1.5 shadow-hard backdrop-blur-md">
+          <button type="button" onClick={() => setView("open")} className="flex items-center gap-2.5 rounded-full py-1.5 pl-2 pr-3 hover:bg-card/10">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-hoop text-lg text-ink">
               <IconBasketball />
             </span>
             <span className="text-left leading-tight">
-              <span className="block font-display text-[15px] uppercase tracking-[0.04em]">Buzzer Beater</span>
-              <span className="block font-narrow text-[11px] font-bold uppercase tracking-[0.16em] text-chalk/60">
-                {scoreNow !== null ? `Paused · ${scoreNow} pts` : `Best ${best} pts`} · <span className="text-amber">Resume</span>
+              <span className="block font-display font-extrabold text-[15px] tracking-[-0.03em]">Buzzer Beater</span>
+              <span className="block font-narrow text-[11px] font-bold uppercase tracking-[0.06em] text-card/60">
+                {scoreNow !== null ? `Paused · ${scoreNow} pts` : `Best ${best} pts`} · <span className="text-volt">Resume</span>
               </span>
             </span>
           </button>
-          <button type="button" onClick={() => setView("closed")} aria-label="Close the game" className="rounded-full p-2 text-chalk/60 hover:bg-chalk/10 hover:text-chalk">
+          <button type="button" onClick={() => setView("closed")} aria-label="Close the game" className="rounded-full p-2 text-card/60 hover:bg-card/10 hover:text-card">
             <IconClose />
           </button>
         </div>
@@ -254,23 +254,23 @@ export default function BuzzerBeater({ view, setView }: { view: GameView; setVie
         onKeyDown={(e) => key(e, true)}
         onKeyUp={(e) => key(e, false)}
         style={pos ? { left: pos.x, top: pos.y, right: "auto", bottom: "auto" } : undefined}
-        className="fixed inset-0 z-[55] flex flex-col overflow-hidden bg-ink outline-none sm:inset-auto sm:bottom-4 sm:right-4 sm:h-[min(680px,calc(100dvh-96px))] sm:w-[420px] sm:rounded-2xl sm:border sm:border-amber/40 sm:shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,166,43,0.15)]"
+        className="fixed inset-0 z-[55] text-card flex flex-col overflow-hidden bg-ink outline-none sm:inset-auto sm:bottom-4 sm:right-4 sm:h-[min(680px,calc(100dvh-96px))] sm:w-[420px] sm:rounded-2xl sm:border sm:border-card/30 sm:shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,166,43,0.15)]"
       >
         <div
           onPointerDown={moveWindow}
-          className="flex shrink-0 select-none items-center gap-2.5 border-b border-chalk/10 bg-gradient-to-b from-night-3 to-night-2 px-3 pb-2 pt-[max(8px,env(safe-area-inset-top))] sm:cursor-grab sm:active:cursor-grabbing"
+          className="flex shrink-0 select-none items-center gap-2.5 border-b border-card/10 bg-gradient-to-b from-ink-3 to-ink-2 px-3 pb-2 pt-[max(8px,env(safe-area-inset-top))] sm:cursor-grab sm:active:cursor-grabbing"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-amber text-base text-ink">
+          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-hoop text-base text-ink">
             <IconBasketball />
           </span>
-          <span className="font-display text-lg uppercase tracking-[0.05em]">Buzzer Beater</span>
-          <span className="ml-auto rounded-md border border-amber/25 bg-ink px-2 py-1 font-narrow text-[11px] font-bold uppercase tracking-[0.16em] text-chalk/60">
-            Best <span className="led-text">{best}</span>
+          <span className="font-display font-extrabold text-lg tracking-[-0.03em]">Buzzer Beater</span>
+          <span className="ml-auto rounded-md border border-card/30 bg-ink px-2 py-1 font-narrow text-[11px] font-bold uppercase tracking-[0.06em] text-card/60">
+            Best <span className="text-volt">{best}</span>
           </span>
-          <button type="button" onClick={() => setView("mini")} aria-label="Minimize the game" className="rounded-md p-1.5 text-chalk/70 hover:bg-chalk/10 hover:text-chalk">
+          <button type="button" onClick={() => setView("mini")} aria-label="Minimize the game" className="rounded-md p-1.5 text-card/70 hover:bg-card/10 hover:text-card">
             <IconMinus />
           </button>
-          <button type="button" onClick={() => setView("closed")} aria-label="Close the game" className="rounded-md p-1.5 text-chalk/70 hover:bg-chalk/10 hover:text-chalk">
+          <button type="button" onClick={() => setView("closed")} aria-label="Close the game" className="rounded-md p-1.5 text-card/70 hover:bg-card/10 hover:text-card">
             <IconClose />
           </button>
         </div>
@@ -279,7 +279,7 @@ export default function BuzzerBeater({ view, setView }: { view: GameView; setVie
           <canvas ref={canvas} className="absolute inset-0 h-full w-full" />
 
           {live && (
-            <div className="pointer-events-none absolute bottom-[max(10px,env(safe-area-inset-bottom))] left-0 right-0 text-center font-narrow text-[11px] font-bold uppercase tracking-[0.18em] text-chalk/50">
+            <div className="pointer-events-none absolute bottom-[max(10px,env(safe-area-inset-bottom))] left-0 right-0 text-center font-narrow text-[11px] font-bold uppercase tracking-[0.07em] text-card/50">
               {touch ? "Drag back · let go to shoot" : "Drag back and let go · or ↑↓ ←→ and Space"}
             </div>
           )}
@@ -289,10 +289,10 @@ export default function BuzzerBeater({ view, setView }: { view: GameView; setVie
               <div className="flex min-h-full flex-col justify-end gap-4 p-4 sm:p-5">
                 {screen === "over" && last ? (
                   <div className="text-center">
-                    <div className={`font-narrow text-xs font-bold uppercase tracking-[0.28em] ${last.reason === "Buzzer beater!" ? "text-red-hot" : "text-chalk/75"}`}>{last.reason}</div>
-                    <div className="led-text mt-1 font-display text-[64px] leading-none tracking-[0.02em]">
+                    <div className={`font-narrow text-xs font-bold uppercase tracking-[0.11em] ${last.reason === "Buzzer beater!" ? "text-down-hot" : "text-card/75"}`}>{last.reason}</div>
+                    <div className="text-volt mt-1 font-display font-extrabold text-[64px] leading-none tracking-[-0.03em]">
                       {last.score}
-                      <span className="ml-2 text-2xl text-chalk/70 [text-shadow:none]">pts</span>
+                      <span className="ml-2 text-2xl text-card/70 [text-shadow:none]">pts</span>
                     </div>
                     <div className="mt-3 flex flex-wrap justify-center gap-2">
                       {[
@@ -300,30 +300,30 @@ export default function BuzzerBeater({ view, setView }: { view: GameView; setVie
                         ["Best streak", String(last.streak)],
                         ["Best", String(best)],
                       ].map(([k, v]) => (
-                        <span key={k} className="rounded-md border border-chalk/15 bg-ink/80 px-3 py-1.5 font-narrow text-xs font-bold uppercase tracking-[0.16em]">
-                          <span className="text-chalk/55">{k}</span> <span className="text-amber">{v}</span>
+                        <span key={k} className="rounded-md border border-card/15 bg-ink/80 px-3 py-1.5 font-narrow text-xs font-bold uppercase tracking-[0.06em]">
+                          <span className="text-card/55">{k}</span> <span className="text-volt">{v}</span>
                         </span>
                       ))}
                     </div>
                     {last.record && (
-                      <div className="mx-auto mt-3 w-fit rounded-sm bg-amber px-2.5 py-1 font-narrow text-xs font-bold uppercase tracking-[0.2em] text-ink shadow-glow-sm">New personal best</div>
+                      <div className="mx-auto mt-3 w-fit rounded-sm bg-hoop px-2.5 py-1 font-narrow text-xs font-bold uppercase tracking-[0.08em] text-ink shadow-hard-sm">New personal best</div>
                     )}
                   </div>
                 ) : (
                   <div className="flex items-end gap-4">
                     <TeamBadge c={team} size={92} />
                     <div className="min-w-0 pb-1">
-                      <div className="font-narrow text-[11px] font-bold uppercase tracking-[0.3em] text-amber">Signature game</div>
-                      <div className="flood-text font-display text-[42px] uppercase leading-[0.9] tracking-[0.02em]">Buzzer Beater</div>
-                      <p className="mt-1.5 text-sm text-chalk/80">Sixty seconds on the clock. Every shot from a new spot. Stack swishes, get hot, and beat the buzzer.</p>
+                      <div className="font-narrow text-[11px] font-bold uppercase tracking-[0.12em] text-volt">Signature game</div>
+                      <div className="font-display font-extrabold text-[42px] leading-[0.9] tracking-[-0.03em]">Buzzer Beater</div>
+                      <p className="mt-1.5 text-sm text-card/80">Sixty seconds on the clock. Every shot from a new spot. Stack swishes, get hot, and beat the buzzer.</p>
                     </div>
                   </div>
                 )}
 
-                <div className="rounded-xl border border-chalk/10 bg-ink/85 p-3">
-                  <div className="mb-2 flex items-center justify-between font-narrow text-[11px] font-bold uppercase tracking-[0.2em]">
-                    <span className="text-chalk/55">Your team</span>
-                    <span className="truncate pl-2 text-chalk">{team.name}</span>
+                <div className="rounded-xl border border-card/10 bg-ink/85 p-3">
+                  <div className="mb-2 flex items-center justify-between font-narrow text-[11px] font-bold uppercase tracking-[0.08em]">
+                    <span className="text-card/55">Your team</span>
+                    <span className="truncate pl-2 text-card">{team.name}</span>
                   </div>
                   <div className="grid grid-cols-4 gap-1.5">
                     {TEAMS.map((t) => (
@@ -337,11 +337,11 @@ export default function BuzzerBeater({ view, setView }: { view: GameView; setVie
                         aria-label={t.name}
                         aria-pressed={t.id === teamId}
                         className={`flex min-w-0 flex-col items-center gap-1 rounded-md border px-1 py-1.5 transition ${
-                          t.id === teamId ? "border-amber bg-amber/15" : "border-transparent bg-chalk/[0.04] hover:bg-chalk/10"
+                          t.id === teamId ? "border-volt bg-hoop/25" : "border-transparent bg-card/[0.04] hover:bg-card/10"
                         }`}
                       >
                         <TeamBadge c={t} size={26} />
-                        <span className="w-full truncate text-center font-narrow text-[10.5px] font-bold uppercase tracking-[0.02em]">{t.school}</span>
+                        <span className="w-full truncate text-center font-narrow text-[10.5px] font-bold uppercase tracking-[0.03em]">{t.school}</span>
                       </button>
                     ))}
                   </div>
@@ -350,12 +350,12 @@ export default function BuzzerBeater({ view, setView }: { view: GameView; setVie
                 <button
                   type="button"
                   onClick={start}
-                  className="w-full rounded-xl bg-amber py-4 font-display text-2xl uppercase tracking-[0.06em] text-ink shadow-glow transition hover:bg-flood active:scale-[0.99]"
+                  className="w-full rounded-xl bg-hoop py-4 font-display font-extrabold text-2xl tracking-[-0.03em] text-ink shadow-hard transition hover:bg-volt active:scale-[0.99]"
                 >
                   {screen === "over" ? "Run it back" : "Tip off"}
                 </button>
 
-                <div className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 pb-[env(safe-area-inset-bottom)] font-narrow text-[11px] font-bold uppercase tracking-[0.14em] text-chalk/55">
+                <div className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 pb-[env(safe-area-inset-bottom)] font-narrow text-[11px] font-bold uppercase tracking-[0.06em] text-card/55">
                   {touch ? (
                     <>
                       <span>Drag back to aim</span>
@@ -387,9 +387,9 @@ export default function BuzzerBeater({ view, setView }: { view: GameView; setVie
 
           {screen === "playing" && paused && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-ink/75 backdrop-blur-sm">
-              <div className="font-narrow text-xs font-bold uppercase tracking-[0.3em] text-amber">Paused</div>
-              <div className="flood-text font-display text-5xl uppercase">Timeout</div>
-              <button type="button" onClick={() => setPaused(false)} className="rounded-xl bg-amber px-10 py-3 font-display text-xl uppercase tracking-[0.06em] text-ink shadow-glow">
+              <div className="font-narrow text-xs font-bold uppercase tracking-[0.12em] text-volt">Paused</div>
+              <div className="font-display font-extrabold text-5xl ">Timeout</div>
+              <button type="button" onClick={() => setPaused(false)} className="rounded-xl bg-hoop px-10 py-3 font-display font-extrabold text-xl tracking-[-0.03em] text-ink shadow-hard">
                 Resume
               </button>
             </div>
@@ -404,5 +404,5 @@ export default function BuzzerBeater({ view, setView }: { view: GameView; setVie
 }
 
 function Kbd({ children }: { children: React.ReactNode }) {
-  return <kbd className="mr-1 inline-block min-w-[22px] rounded border border-chalk/25 bg-night-3 px-1.5 py-0.5 text-center font-narrow text-[11px] text-chalk">{children}</kbd>;
+  return <kbd className="mr-1 inline-block min-w-[22px] rounded border border-card/25 bg-ink-3 px-1.5 py-0.5 text-center font-narrow text-[11px] text-card">{children}</kbd>;
 }

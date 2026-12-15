@@ -42,9 +42,9 @@ Then search the copy for `marchmadness2027`, `MADNESS`, the main coin CA and the
 
 | File | What it holds |
 | --- | --- |
-| `src/app/globals.css` | Colour tokens (one per group), textures (`court`, `courtlines`, LED), keyframes, reduced-motion rules |
+| `src/app/globals.css` | Colour tokens (paper, ink, hoop, volt, cobalt, one per group), the graph-paper background, utility classes (`panel`, `press`, `hl`, `hatch`, `draw`), keyframes, reduced-motion rules |
 | `src/components/PageHero.tsx`, `ui.tsx`, `SectionTitle.tsx` | Shared look |
-| `src/components/CourtBackdrop.tsx` | The animated home background |
+| `src/components/home/TheField.tsx` | The self-drawing bracket on the home page |
 | `src/components/BurnCelebration.tsx` | What plays when a burn lands |
 | `src/components/game/*` | The signature game: `GameProvider` (lazy mount in the root layout), `BuzzerBeater` (window, menus, input), `hoops` (rules, physics and drawing) |
 | `src/components/Badge.tsx` | The inline logo |
@@ -53,7 +53,7 @@ Then search the copy for `marchmadness2027`, `MADNESS`, the main coin CA and the
 
 | File | Change |
 | --- | --- |
-| `brand/render.js`, `brand/xpost.js`, `brand/players.js`, `brand/fonts/` | Artwork, wording and fonts; then `node render.js` |
+| `brand/render.js`, `brand/xpost.js`, `brand/players.js`, `brand/package.json` | Artwork, wording and fonts (from `@fontsource`); then `node render.js` |
 | `src/lib/og.ts` | Bump `?v=` on the share card |
 
 ## Deploy

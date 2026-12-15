@@ -7,7 +7,7 @@
 // Brand fonts have no emoji, so emoji only ever go in the caption.
 const fs = require("node:fs");
 const path = require("node:path");
-const { C, placeBadge, arena, headline, label, render } = require("./render.js");
+const { C, DISPLAY, MONO, esc, placeBadge, sheet, headline, hl, label, note, panel, render } = require("./render.js");
 
 const SITE = "https://www.marchmadness2027.fun";
 const OUT = path.join(__dirname, "out");
@@ -42,32 +42,32 @@ async function live() {
   };
 }
 
-const tile = (x, y, w, h, value, name) => `
-  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${C.ink}" opacity="0.88"/>
-  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="none" stroke="${C.amber}" stroke-opacity="0.45" stroke-width="2"/>
-  <text x="${x + w / 2}" y="${y + 64}" text-anchor="middle" font-family="Anton" font-size="${value.length > 6 ? 32 : 40}" fill="${C.amber}">${value}</text>
-  <text x="${x + w / 2}" y="${y + 98}" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="18" letter-spacing="3" fill="${C.chalk}" opacity="0.75">${name}</text>`;
+const tile = (x, y, w, h, value, name, fill = C.card) => `
+  ${panel(x, y, w, h, { fill })}
+  <text x="${x + w / 2}" y="${y + 64}" text-anchor="middle" font-family="${DISPLAY}" font-weight="800" font-size="${value.length > 6 ? 34 : 42}" letter-spacing="-1.5" fill="${C.ink}">${esc(value)}</text>
+  <text x="${x + w / 2}" y="${y + 96}" text-anchor="middle" font-family="${MONO}" font-weight="700" font-size="15" letter-spacing="1" fill="${C.ink}" opacity="0.65">${name}</text>`;
 
 function xpost(d) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
-  ${arena("x", 1200, 675, { horizon: 420, vx: 1010, lights: [0.6, 0.97] })}
-  <rect width="1200" height="675" fill="${C.ink}" opacity="0.28"/>
-  ${label(62, 74, 24, d.kicker || "MARCH MADNESS 2027 · THE FEE ENGINE IS LIVE", C.amber)}
-  ${headline("xh", 56, 232, 156, d.burned, C.amber)}
-  ${headline("xs", 60, 300, 54, "$MADNESS BURNED", C.chalk)}
-  ${label(62, 350, 28, `${d.pct} OF THE SUPPLY · GONE FOR GOOD`, C.chalk, "start", 0.9)}
-  ${tile(60, 392, 160, 118, d.mcap, "MARKET CAP")}
-  ${tile(236, 392, 160, 118, d.vol, "24H VOLUME")}
-  ${tile(412, 392, 160, 118, d.holders, "HOLDERS")}
-  ${tile(588, 392, 160, 118, d.coins, "COINS LIVE")}
-  ${placeBadge("xb", 1010, 170, 112)}
-  <g font-family="Barlow Condensed" font-weight="700" font-size="30" letter-spacing="2" fill="${C.chalk}" text-anchor="middle">
-    <text x="1010" y="335">EVERY TEAM COIN</text>
-    <text x="1010" y="370">FEEDS THE BURN</text>
+  ${sheet("x", 1200, 675, { discs: [[1010, 200, 230, C.hoop], [1160, 640, 170, C.volt]] })}
+  ${label(62, 76, 22, d.kicker || "MARCH MADNESS 2027 · THE FEE ENGINE IS LIVE", C.hoopDeep)}
+  ${hl(54, 118, Math.max(220, d.burned.length * 92), 140)}
+  ${headline("xh", 62, 234, 150, d.burned)}
+  ${headline("xs", 62, 306, 56, "$MADNESS burned")}
+  ${label(64, 352, 22, `${d.pct} OF THE SUPPLY · GONE FOR GOOD`, C.ink, "start", 0.7)}
+  ${tile(62, 392, 160, 112, d.mcap, "MARKET CAP")}
+  ${tile(240, 392, 160, 112, d.vol, "24H VOLUME")}
+  ${tile(418, 392, 160, 112, d.holders, "HOLDERS")}
+  ${tile(596, 392, 160, 112, d.coins, "COINS LIVE", C.volt)}
+  ${placeBadge("xb", 1010, 190, 104, -8)}
+  ${panel(870, 352, 290, 120, { fill: C.ink })}
+  <g font-family="${MONO}" font-weight="700" font-size="18" letter-spacing="1" fill="${C.card}" text-anchor="middle">
+    <text x="1015" y="390">EVERY TEAM COIN</text>
+    <text x="1015" y="414">FEEDS THE BURN</text>
   </g>
-  <text x="1010" y="418" text-anchor="middle" font-family="Anton" font-size="34" fill="${C.amber}">EVERY 5 MINUTES</text>
-  ${label(62, 572, 22, d.lead || "16 TEAMS · 5 CONFERENCES · ONE CHAMPION · APR 5, 2027", C.chalk, "start", 0.85)}
-  <text x="62" y="622" font-family="Anton" font-size="38" letter-spacing="3" fill="${C.amber}">MARCHMADNESS2027.FUN</text>
+  <text x="1015" y="452" text-anchor="middle" font-family="${DISPLAY}" font-weight="800" font-size="30" letter-spacing="-1" fill="${C.volt}">every 5 minutes</text>
+  ${note(64, 574, 28, d.lead || "16 teams · 5 conferences · one champion · Apr 5, 2027")}
+  ${label(64, 626, 30, "MARCHMADNESS2027.FUN", C.ink)}
 </svg>`;
 }
 
