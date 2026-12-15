@@ -205,7 +205,7 @@ function banner() {
   ${headline("bh2", 466, 318, 100, "2027")}
   ${pill(722, 252, 380, 66, 30, "$MADNESS on pump.fun", { fill: C.snow, color: C.night })}
   ${dashes(452, 360, 12, 7)}
-  ${note(452, 420, 26, "16 team coins · 5 conferences · every trade burns $MADNESS")}
+  ${note(452, 424, 34, "Every trade burns $MADNESS")}
   ${placeBadge("bb", 1390, 250, 74)}
 </svg>`;
 }
