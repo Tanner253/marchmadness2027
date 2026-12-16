@@ -1,6 +1,6 @@
 # $MADNESS brand
 
-Every image here is drawn in code by `render.js` (our own artwork: the bracket-and-ball badge, blue
+Every image here is drawn in code by `render.js` (our own artwork: the $MADNESS wordmark, the bracket-and-ball badge, blue
 bracket lines, slanted plates and dashes on black), with the site's fonts from `@fontsource` (Archivo
 and Geist Mono, SIL Open Font License). No NCAA, conference, school or trophy artwork is used.
 
@@ -14,7 +14,7 @@ node render.js
 
 | File | Size | Use |
 | --- | --- | --- |
-| `public/brand/madness-pfp-1024.png`, `-400.png` | 1024, 400 | Profile picture (X, Telegram, pump.fun image) |
+| `public/brand/madness-pfp-1024.png`, `-400.png` | 1024, 400 | The $MADNESS wordmark: profile picture (X, Telegram, pump.fun image) |
 | `public/brand/madness-banner-1500x500.png`, `-1200x400`, `-600x200` | 3:1 | X header and smaller banners |
 | `public/brand/badge.png` | 512, transparent | The badge alone |
 | `public/og.png` | 1200x630 | Share card (bump `?v=` in `src/lib/og.ts` after changing it, or X keeps the old one) |
