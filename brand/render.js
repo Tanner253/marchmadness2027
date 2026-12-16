@@ -186,6 +186,55 @@ const pill = (x, y, w, h, size, text, { fill = C.royal, color = C.snow } = {}) =
   ${slant(x, y, w, h, fill, 0.22)}
   <text transform="translate(${x + w / 2} ${y + h / 2 + size * 0.36}) skewX(-10) scale(0.86 1)" text-anchor="middle" font-family="${DISPLAY}" font-weight="900" font-size="${size}" letter-spacing="${(size * 0.03).toFixed(1)}" fill="${color}">${esc(String(text).toUpperCase())}</text>`;
 
+// A basketball centred at cx,cy with seams in night black.
+function ball(id, cx, cy, r) {
+  const k = r / 50;
+  const X = (v) => cx + (v - 128) * k;
+  const Y = (v) => cy + (v - 100) * k;
+  return `
+  <defs><clipPath id="${id}-clip"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath></defs>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="${C.ball}"/>
+  <g clip-path="url(#${id}-clip)" fill="none" stroke="${C.night}" stroke-width="${7 * k}" stroke-linecap="round">
+    <path d="M${X(128)} ${Y(46)}V${Y(154)}"/><path d="M${X(74)} ${Y(100)}H${X(182)}"/>
+    <path d="M${X(94)} ${Y(58)}C${X(110)} ${Y(74)} ${X(115)} ${Y(88)} ${X(115)} ${Y(100)}S${X(110)} ${Y(126)} ${X(94)} ${Y(142)}"/>
+    <path d="M${X(162)} ${Y(58)}C${X(146)} ${Y(74)} ${X(141)} ${Y(88)} ${X(141)} ${Y(100)}S${X(146)} ${Y(126)} ${X(162)} ${Y(142)}"/>
+  </g>`;
+}
+
+// The $MADNESS wordmark: a slanted black plate with a grey rim, a ball sitting on its top edge,
+// "$MADNESS" in heavy italic capitals, and "2027" on a royal plate between two brackets that close
+// in on it. Drawn around 0,0 (the plate's centre); the plate is 844x420 and the ball rises 312 above
+// centre. Our own artwork, not anyone's tournament mark.
+function lockup(id, cx, cy, scale = 1) {
+  const w = 844;
+  const h = 420;
+  const s = 84;
+  const pts = `${-w / 2 + s},${-h / 2} ${w / 2},${-h / 2} ${w / 2 - s},${h / 2} ${-w / 2},${h / 2}`;
+  return `<g transform="translate(${cx} ${cy}) scale(${scale})">
+  <polygon points="${pts}" fill="${C.line}" stroke="${C.line}" stroke-width="22" stroke-linejoin="round"/>
+  <polygon points="${pts}" fill="${C.night}" stroke="${C.edge}" stroke-width="3"/>
+  ${slant(-300, -186, 120, 10, C.steel, 1)}${slant(-168, -186, 48, 10, C.steel, 1)}
+  ${slant(200, 186, 48, 10, C.steel, 1)}${slant(260, 186, 70, 10, C.steel, 1)}
+  <circle cx="0" cy="${-h / 2}" r="106" fill="${C.line}"/>
+  <circle cx="0" cy="${-h / 2}" r="96" fill="${C.night}"/>
+  ${ball(`${id}-ball`, 0, -h / 2, 84)}
+  ${headline(`${id}-w`, -6, 22, 160, "$Madness", C.snow, "middle")}
+  ${bracket(-372, 38, 196, 124, { width: 11 })}
+  ${bracket(140, 38, 180, 124, { width: 11, mirror: true })}
+  ${hl(-168, 48, 300, 102)}
+  ${headline(`${id}-y`, -20, 136, 100, "2027", C.snow, "middle")}
+</g>`;
+}
+
+// The profile picture / coin image: the wordmark on the site's background.
+function logo() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  ${sheet("l", 1024, 1024, { slabs: [[-330, 380, C.royal], [690, 40, C.steel], [800, 600, C.royal]], glow: [0.5, 0.45] })}
+  ${lockup("lk", 512, 548, 1)}
+</svg>`;
+}
+
+// The badge tile on the site's background: the site icons (tab, home screen).
 function pfp() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   ${sheet("p", 1024, 1024, { slabs: [[-260, 420, C.royal], [600, 90, C.royal2], [760, 600, C.royal]], glow: [0.5, 0.5] })}
@@ -198,15 +247,12 @@ function pfp() {
 function banner() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 500" width="1500" height="500">
   ${sheet("b", 1500, 500, { slabs: [[-200, 400, C.royal], [270, 14, C.steel]] })}
-  ${bracket(1180, 110, 136, 280)}
-  ${label(452, 112, 22, "FINAL FOUR · DETROIT · APR 3–5, 2027", C.sky)}
-  ${headline("bh1", 446, 214, 96, "March Madness")}
-  ${hl(440, 238, 250, 96)}
-  ${headline("bh2", 466, 318, 100, "2027")}
-  ${pill(722, 252, 380, 66, 30, "$MADNESS on pump.fun", { fill: C.snow, color: C.night })}
-  ${dashes(452, 360, 12, 7)}
-  ${note(452, 424, 34, "Every trade burns $MADNESS")}
-  ${placeBadge("bb", 1390, 250, 74)}
+  ${lockup("bl", 724, 282, 0.66)}
+  ${label(1064, 146, 20, "MARCH MADNESS 2027", C.sky)}
+  ${label(1064, 180, 17, "FINAL FOUR · DETROIT · APR 3–5", C.fog)}
+  ${pill(1056, 210, 372, 62, 28, "$MADNESS on pump.fun", { fill: C.snow, color: C.night })}
+  ${dashes(1066, 300, 11, 6)}
+  ${note(1064, 362, 25, "Every trade burns $MADNESS")}
 </svg>`;
 }
 
@@ -257,7 +303,7 @@ async function main() {
     render(svg, file, width);
     out.push(path.relative(ROOT, file));
   };
-  for (const w of [1024, 400]) put(pfp(), path.join(BRAND, `madness-pfp-${w}.png`), w);
+  for (const w of [1024, 400]) put(logo(), path.join(BRAND, `madness-pfp-${w}.png`), w);
   for (const [w, h] of [
     [1500, 500],
     [1200, 400],
@@ -282,4 +328,4 @@ if (require.main === module)
     process.exit(1);
   });
 
-module.exports = { C, DISPLAY, MONO, SQUEEZE, esc, badge, placeBadge, slant, sheet, bracket, dashes, headline, hl, label, note, panel, pill, render };
+module.exports = { logo, lockup, ball, banner, C, DISPLAY, MONO, SQUEEZE, esc, badge, placeBadge, slant, sheet, bracket, dashes, headline, hl, label, note, panel, pill, render };
