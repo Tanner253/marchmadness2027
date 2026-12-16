@@ -1,8 +1,8 @@
 # $MADNESS brand
 
 Every image here is drawn in code by `render.js` (our own artwork: the $MADNESS wordmark, the bracket-and-ball badge, blue
-bracket lines, slanted plates and dashes on black), with the site's fonts from `@fontsource` (Archivo, Geist Mono and, for the wordmark, Saira Condensed;
-and Geist Mono, SIL Open Font License). No NCAA, conference, school or trophy artwork is used.
+bracket lines, slanted plates and dashes on black), with the site's fonts from `@fontsource` (Archivo, Geist Mono and, for the wordmark,
+Saira Condensed; all SIL Open Font License). No NCAA, conference, school or trophy artwork is used.
 
 ```bash
 cd brand
