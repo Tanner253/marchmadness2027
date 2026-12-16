@@ -35,8 +35,11 @@ const FONT_SRC = [
   ["archivo", "archivo-latin-700-normal"],
   ["geist-mono", "geist-mono-latin-700-normal"],
   ["geist-mono", "geist-mono-latin-500-normal"],
+  ["saira-condensed", "saira-condensed-latin-900-normal"],
 ];
 const DISPLAY = "Archivo";
+// Squared-off condensed capitals for the wordmark only (Saira Condensed, SIL Open Font License).
+const BLOCK = "Saira Condensed Black";
 const MONO = "Geist Mono";
 // The site sets Archivo italic at about 72% width; resvg draws the static files upright and full
 // width, so the display text is slanted and squeezed here to match.
@@ -182,9 +185,9 @@ const panel = (x, y, w, h, { fill = C.plate, r = 14, rim = true, stroke = C.edge
   <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
 
 // A slanted button plate with italic capitals.
-const pill = (x, y, w, h, size, text, { fill = C.royal, color = C.snow } = {}) => `
+const pill = (x, y, w, h, size, text, { fill = C.royal, color = C.snow, font = DISPLAY, squeeze = 0.86 } = {}) => `
   ${slant(x, y, w, h, fill, 0.22)}
-  <text transform="translate(${x + w / 2} ${y + h / 2 + size * 0.36}) skewX(-10) scale(0.86 1)" text-anchor="middle" font-family="${DISPLAY}" font-weight="900" font-size="${size}" letter-spacing="${(size * 0.03).toFixed(1)}" fill="${color}">${esc(String(text).toUpperCase())}</text>`;
+  <text transform="translate(${x + w / 2} ${y + h / 2 + size * 0.36}) skewX(-10) scale(${squeeze} 1)" text-anchor="middle" font-family="${font}" font-weight="900" font-size="${size}" letter-spacing="${(size * 0.03).toFixed(1)}" fill="${color}">${esc(String(text).toUpperCase())}</text>`;
 
 // A basketball centred at cx,cy with seams in night black.
 function ball(id, cx, cy, r) {
@@ -205,24 +208,49 @@ function ball(id, cx, cy, r) {
 // "$MADNESS" in heavy italic capitals, and "2027" on a royal plate between two brackets that close
 // in on it. Drawn around 0,0 (the plate's centre); the plate is 844x420 and the ball rises 312 above
 // centre. Our own artwork, not anyone's tournament mark.
+// Points of a parallelogram leaning like italic type (see slant).
+const slantPts = (x, y, w, h, lean = 0.2) => {
+  const s = h * lean;
+  return `${x + s},${y} ${x + w},${y} ${x + w - s},${y + h} ${x},${y + h}`;
+};
+
+// Squared italic capitals for the wordmark, centred on x.
+const block = (x, y, size, text, fill = C.snow, anchor = "middle") =>
+  `<text transform="translate(${x} ${y}) skewX(-12)" text-anchor="${anchor}" font-family="${BLOCK}" font-weight="900" font-size="${size}" letter-spacing="${(size * 0.01).toFixed(1)}" fill="${fill}">${esc(String(text).toUpperCase())}</text>`;
+
+// The $MADNESS wordmark: a slanted black plate with a grey rim, a ball sitting on its top edge,
+// "$MADNESS" in squared italic capitals over a row of grey hatching, and "2027" on a royal plate
+// with brackets closing in on it from both sides, breaking out past the plate's edges. Drawn
+// around 0,0 (the plate's centre); the plate is 844x420 and the ball rises 312 above centre. Our
+// own artwork, not anyone's tournament mark.
 function lockup(id, cx, cy, scale = 1) {
   const w = 844;
   const h = 420;
-  const s = 84;
-  const pts = `${-w / 2 + s},${-h / 2} ${w / 2},${-h / 2} ${w / 2 - s},${h / 2} ${-w / 2},${h / 2}`;
+  const shapes = [
+    slantPts(-w / 2, -h / 2, w, h, 0.2),
+    slantPts(-470, 68, 132, 142, 0.2),
+    slantPts(318, 68, 98, 142, 0.2),
+  ];
+  const lens = [70, 30, 96, 30, 54, 120, 30, 70];
+  let hatch = "";
+  let hx = -312;
+  for (const len of lens) {
+    hatch += slant(hx, 52, len, 15, C.steel, 1);
+    hx += len + 16;
+  }
   return `<g transform="translate(${cx} ${cy}) scale(${scale})">
-  <polygon points="${pts}" fill="${C.line}" stroke="${C.line}" stroke-width="22" stroke-linejoin="round"/>
-  <polygon points="${pts}" fill="${C.night}" stroke="${C.edge}" stroke-width="3"/>
-  ${slant(-300, -186, 120, 10, C.steel, 1)}${slant(-168, -186, 48, 10, C.steel, 1)}
-  ${slant(200, 186, 48, 10, C.steel, 1)}${slant(260, 186, 70, 10, C.steel, 1)}
-  <circle cx="0" cy="${-h / 2}" r="106" fill="${C.line}"/>
+  ${shapes.map((p) => `<polygon points="${p}" fill="${C.line}" stroke="${C.line}" stroke-width="24" stroke-linejoin="miter"/>`).join("")}
+  ${shapes.map((p) => `<polygon points="${p}" fill="${C.night}"/>`).join("")}
+  ${slant(-318, -184, 40, 30, C.steel, 1)}${slant(-268, -184, 40, 30, C.steel, 1)}
+  <circle cx="0" cy="${-h / 2}" r="108" fill="${C.line}"/>
   <circle cx="0" cy="${-h / 2}" r="96" fill="${C.night}"/>
   ${ball(`${id}-ball`, 0, -h / 2, 84)}
-  ${headline(`${id}-w`, -6, 22, 160, "$Madness", C.snow, "middle")}
-  ${bracket(-372, 38, 196, 124, { width: 11 })}
-  ${bracket(140, 38, 180, 124, { width: 11, mirror: true })}
-  ${hl(-168, 48, 300, 102)}
-  ${headline(`${id}-y`, -20, 136, 100, "2027", C.snow, "middle")}
+  ${block(-6, 30, 176, "$Madness")}
+  ${hatch}
+  ${bracket(-450, 82, 280, 116, { width: 12 })}
+  ${bracket(114, 82, 280, 116, { width: 12, mirror: true })}
+  ${hl(-176, 88, 296, 104)}
+  ${block(-36, 177, 116, "2027")}
 </g>`;
 }
 
@@ -250,9 +278,9 @@ function banner() {
   ${lockup("bl", 724, 282, 0.66)}
   ${label(1064, 146, 20, "MARCH MADNESS 2027", C.sky)}
   ${label(1064, 180, 17, "FINAL FOUR · DETROIT · APR 3–5", C.fog)}
-  ${pill(1056, 210, 372, 62, 28, "$MADNESS on pump.fun", { fill: C.snow, color: C.night })}
+  ${pill(1056, 210, 372, 62, 32, "$MADNESS on pump.fun", { fill: C.snow, color: C.night, font: BLOCK, squeeze: 1 })}
   ${dashes(1066, 300, 11, 6)}
-  ${note(1064, 362, 25, "Every trade burns $MADNESS")}
+  ${block(1062, 364, 32, "Every trade burns $MADNESS", C.fog, "start")}
 </svg>`;
 }
 
