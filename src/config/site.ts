@@ -6,7 +6,7 @@ export const SITE = {
   ticker: "MADNESS",
   url: "https://www.marchmadness2027.fun",
   // Paste the $MADNESS contract address here once it's live on pump.fun.
-  mainMint: "",
+  mainMint: "2i1xvk2SmReQZ6Ute1PXmKTUSjArM2sLinWqDwhhpump",
   totalSupply: 1_000_000_000,
   // The Final Four, Saturday, April 3, 2027. Midnight Eastern until tip-off times are announced.
   // The national championship game follows on Monday, April 5 (titleDay).
